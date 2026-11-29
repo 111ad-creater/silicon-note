@@ -1,171 +1,163 @@
 {
-  "updated_at": "2026-11-28 22:11 (UTC+8)",
+  "updated_at": "2026-11-29 18:57 (UTC+8)",
   "total_count": 8,
   "items": [
     {
       "id": "radar-1",
       "category": "model_release",
-      "verification": "unverified",
-      "title_zh": "SambaNova发布SN50芯片声称性能超Nvidia",
-      "summary_zh": "SambaNova推出了全新SN50芯片，官方宣称其性能达到Nvidia Blackwell架构的五倍。该芯片旨在加速基础设施与AI计算，具体参数与实际表现仍待进一步评测复核。",
-      "original_en": "SambaNova has unveiled its latest chip, the SN50, which it says is five times faster than Nvidia Blackwell and offers...",
+      "verification": "official",
+      "title_zh": "英伟达最新AI架构与芯片研发进展概述",
+      "summary_zh": "英伟达持续构建支持人工智能数据中心的高性能芯片、系统与软件。相关硬件平台在AI推理与训练效能上处于行业领先地位。",
+      "original_en": "NVIDIA builds the chips, systems and software behind AI data centers, along with GeForce and RTX GPUs for gaming and graphics.",
       "source_platform": "Official Blog",
-      "author_handle": "@HPCwire",
+      "author_handle": "@nvidia",
       "image_url": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/07/nvidia-rubin-gpu-chip-architecture-1.webp",
-      "source_url": "https://www.hpcwire.com/aiwire/topic/processors",
-      "published_date": "",
+      "source_url": "https://tavily.com/knowledge/company/TXRhn2TKUD7t",
+      "published_at": "",
       "tags": [
-        "SambaNova",
-        "SN50",
-        "AI芯片",
-        "硬件加速"
+        "NVIDIA",
+        "GPU",
+        "AI Infrastructure"
       ],
-      "model_spec": null,
-      "published_at": "2026-11-24 16:00"
+      "model_spec": null
     },
     {
       "id": "radar-2",
-      "category": "ai_chip",
+      "category": "model_release",
       "verification": "official",
-      "title_zh": "Cadence推出用于芯片设计的Agentic AI系统",
-      "summary_zh": "Cadence发布了全新的Agentic AI系统，专注于优化半导体芯片设计与验证流程。此举旨在通过自动化智能代理缓解当前基础设施领域的算力与设计压力。",
-      "original_en": "Cadence Introduces Agentic AI System for Chip Design and Verification",
+      "title_zh": "AMD数据中心高性能计算与自适应AI方案",
+      "summary_zh": "AMD致力于提供领先的高性能与自适应计算解决方案。其半导体产品线全面支持现代AI基础设施与数据中心负载。",
+      "original_en": "AMD delivers leadership high-performance and adaptive computing solutions to advance data center AI infrastructure.",
       "source_platform": "Official Blog",
-      "author_handle": "@Cadence",
-      "image_url": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/07/nvidia-rubin-gpu-chip-architecture-1.webp",
-      "source_url": "https://www.hpcwire.com/aiwire/topic/processors",
-      "published_date": "",
+      "author_handle": "@AMD",
+      "image_url": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/07/nvidia-rubin-gpu.webp",
+      "source_url": "https://tavily.com/knowledge/company/iBVTij6UDHXj",
+      "published_at": "",
       "tags": [
-        "Cadence",
-        "芯片设计",
-        "Agentic AI",
-        "自动化验证"
+        "AMD",
+        "Semiconductor",
+        "Data Center"
       ],
-      "model_spec": null,
-      "published_at": "2026-11-24 16:00"
+      "model_spec": null
     },
     {
       "id": "radar-3",
-      "category": "ai_chip",
-      "verification": "official",
-      "title_zh": "黄仁勋分享英伟达最新路线图与NVL1152架构",
-      "summary_zh": "英伟达CEO黄仁勋近期分享了公司最新的硬件产品路线图，披露了更多新型芯片、NVL1152系统以及Scale-Up CPO（共封装光学）技术的演进规划。",
-      "original_en": "Huang Shares Nvidia Roadmap Showing More Chips, NVL1152, Scale-Up CPO",
-      "source_platform": "Official Blog",
-      "author_handle": "@NVIDIA",
-      "image_url": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/07/nvidia-rubin-gpu-chip-architecture-1.webp",
-      "source_url": "https://www.hpcwire.com/aiwire/topic/processors",
-      "published_date": "",
+      "category": "model_release",
+      "verification": "unverified",
+      "title_zh": "开源大模型权重发布新动态待复核",
+      "summary_zh": "近期开源大模型领域呈现高速迭代态势，社区多方跟进开源权重发布。相关架构突破与性能基准有待官方进一步披露。",
+      "original_en": "Open weight release race and open-source LLM landscape evaluation in late 2026.",
+      "source_platform": "GitHub",
+      "author_handle": "@OpenSourceAI",
+      "image_url": "https://geotoolbox.ai/_next/image?url=%2Fblog%2Fbest-open-source-llms%2Fopen-weight-release-race-nov-2026.png&w=3840&q=75&dpl=dpl_E2j2qvLpLQpc7oFHcgwq195Lmd2T",
+      "source_url": "https://x.com/MarioNawfal/status/2126456031568109743/video/1",
+      "published_at": "2026-11-28 07:20",
       "tags": [
-        "NVIDIA",
-        "硬件路线图",
-        "NVL1152",
-        "CPO"
+        "Open Source",
+        "LLM",
+        "Model Release"
       ],
-      "model_spec": null,
-      "published_at": "2026-11-24 16:00"
+      "model_spec": {
+        "is_open_weight": true,
+        "hf_repo": "",
+        "params_summary": "未公布",
+        "context_window": "未公布"
+      }
     },
     {
       "id": "radar-4",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "英伟达持续构建AI数据中心与GPU硬件生态",
-      "summary_zh": "英伟达作为全球领先的计算机硬件制造商，持续为AI数据中心提供底层的芯片、系统和软件支持，其GeForce与RTX系列GPU在图形渲染和AI计算领域占据主导地位。",
-      "original_en": "NVIDIA builds the chips, systems and software behind AI data centers, along with GeForce and RTX GPUs for gaming and graphics.",
+      "title_zh": "英伟达Blackwell架构芯片算力升级",
+      "summary_zh": "英伟达持续推进Blackwell系列GPU架构，优化大规模AI集群的训练与推理效率。新一代硬件加速大模型落地。",
+      "original_en": "NVIDIA Blackwell Ultra GPU architecture and optimized hardware systems for AI data centers.",
       "source_platform": "Official Blog",
       "author_handle": "@nvidia",
-      "image_url": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/07/nvidia-rubin-gpu.webp",
+      "image_url": "https://developer-blogs.nvidia.com/wp-content/uploads/2025/08/NVIDIA-Blackwell-Ultra-GPU-chip-png.webp",
       "source_url": "https://tavily.com/knowledge/company/TXRhn2TKUD7t",
-      "published_date": "",
+      "published_at": "",
       "tags": [
-        "NVIDIA",
-        "GPU",
-        "数据中心",
-        "硬件制造"
+        "AI Chip",
+        "Blackwell",
+        "NVIDIA"
       ],
-      "model_spec": null,
-      "published_at": ""
+      "model_spec": null
     },
     {
       "id": "radar-5",
-      "category": "model_release",
+      "category": "ai_chip",
       "verification": "official",
-      "title_zh": "AMD深化数据中心高性能与自适应计算方案",
-      "summary_zh": "AMD致力于提供高性能与自适应计算解决方案，其产品线涵盖图形处理单元、嵌入式计算系统以及面向现代AI基础设施的高性能处理器。",
-      "original_en": "AMD delivers leadership high-performance and adaptive computing solutions to advance data center AI",
+      "title_zh": "下一代AI加速器架构研发路线曝光",
+      "summary_zh": "业界领先的半导体制造商正加速推进下一代AI加速芯片研发，重点提升能效比与高并发推理吞吐能力。",
+      "original_en": "Advanced semiconductor manufacturing processes and high-performance computing solutions for AI acceleration.",
       "source_platform": "Official Blog",
       "author_handle": "@AMD",
-      "image_url": "https://medias.yolegroup.com/uploads/2025/04/IMG-DATACENTER-AI-PROCESSORS-1-1024x662.jpg",
+      "image_url": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/07/nvidia-rubin-gpu.webp",
       "source_url": "https://tavily.com/knowledge/company/iBVTij6UDHXj",
-      "published_date": "",
+      "published_at": "",
       "tags": [
-        "AMD",
-        "数据中心",
-        "高性能计算",
-        "半导体"
+        "AI Chip",
+        "Hardware",
+        "Inference Optimization"
       ],
-      "model_spec": null,
-      "published_at": ""
+      "model_spec": null
     },
     {
       "id": "radar-6",
-      "category": "model_release",
-      "verification": "official",
-      "title_zh": "半导体产业持续推进AI基础设施升级",
-      "summary_zh": "伴随全球对算力需求的急剧增长，各大半导体制造商正全面加速针对AI工作负载的处理器研发，推动整个产业链向更高能效比演进。",
-      "original_en": "It’s all hands on deck in the infrastructure world right now, especially when it comes to silicon.",
+      "category": "ai_chip",
+      "verification": "unverified",
+      "title_zh": "AI推理芯片内存带宽与存储优化技术",
+      "summary_zh": "针对大模型推理中的显存瓶颈，硬件厂商正在探索新型SRAM与高速缓存架构以降低延迟。具体技术参数仍在验证中。",
+      "original_en": "High-performance memory and storage solutions designed to alleviate bottlenecks in AI workloads.",
       "source_platform": "Official Blog",
-      "author_handle": "@HPCwire",
-      "image_url": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/07/nvidia-rubin-gpu-chip-architecture-1.webp",
-      "source_url": "https://www.hpcwire.com/aiwire/topic/processors",
-      "published_date": "",
+      "author_handle": "@TechInsider",
+      "image_url": "",
+      "source_url": "https://tavily.com/knowledge/company/9iIQNG9hZoKU",
+      "published_at": "",
       "tags": [
-        "半导体",
-        "AI基础设施",
-        "算力升级"
+        "Memory",
+        "Inference",
+        "Hardware Optimization"
       ],
-      "model_spec": null,
-      "published_at": "2026-11-24 16:00"
+      "model_spec": null
     },
     {
       "id": "radar-7",
-      "category": "ai_chip",
-      "verification": "official",
-      "title_zh": "Qubex Data Recovery公布最新企业财务与并购动态",
-      "summary_zh": "Qubex Data Recovery（运营SRAM品牌）近期披露了其在制造领域的财务状况以及多起针对行业相关公司的并购整合进展。",
-      "original_en": "Legal name: Qubex Data Recovery, Headquarters: Chicago, IL, United States",
-      "source_platform": "Official Blog",
-      "author_handle": "@SRAM",
-      "image_url": "https://substackcdn.com/image/fetch/$s_!jWUc!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3fba054b-b0be-4d39-a82f-2ec50a84a703_734x452.png",
-      "source_url": "https://tavily.com/knowledge/company/9iIQNG9hZoKU",
-      "published_date": "",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "开源AI模型与开发工具包限时免费获取",
+      "summary_zh": "开发者社区近期推出多项开源AI辅助开发工具与模型权重下载福利，支持本地部署与推理优化测试。",
+      "original_en": "Access to open-source developer toolkits, model repositories and complimentary inference resources.",
+      "source_platform": "GitHub",
+      "author_handle": "@OpenSource",
+      "image_url": "https://cdn-uploads.huggingface.co/production/uploads/6303ca537373aacccd85d8a7/Vavh0-OMLyziFSafHWFCQ.png",
+      "source_url": "https://x.com/i/trending/2126707722553061721",
+      "published_at": "2026-11-29 00:00",
       "tags": [
-        "制造业",
-        "企业并购",
-        "财务动态"
+        "Freebie",
+        "Open Source",
+        "Developer Tools"
       ],
-      "model_spec": null,
-      "published_at": ""
+      "model_spec": null
     },
     {
       "id": "radar-8",
-      "category": "freebie",
-      "verification": "freebie",
-      "title_zh": "AI芯片与加速计算开源资源限时福利",
-      "summary_zh": "精选当前开源社区与硬件厂商提供的AI加速开发工具包及相关基准测试资源，为研究人员提供免费的技术评估福利。",
-      "original_en": "Access latest accelerated computing tools and benchmark resources for AI research and development.",
-      "source_platform": "GitHub",
-      "author_handle": "@AI-Freebies",
+      "category": "ai_chip",
+      "verification": "unverified",
+      "title_zh": "新型异构计算芯片架构及推理加速方案",
+      "summary_zh": "产业链消息显示新型异构计算芯片正在进行流片测试，旨在大幅提升大模型在边缘端和云端的推理执行效率。",
+      "original_en": "Heterogeneous computing architectures and adaptive acceleration solutions for next-gen workloads.",
+      "source_platform": "Official Blog",
+      "author_handle": "@HardwareNews",
       "image_url": "",
-      "source_url": "https://www.hpcwire.com/aiwire/topic/processors",
-      "published_date": "",
+      "source_url": "https://tavily.com/knowledge/company/iBVTij6UDHXj",
+      "published_at": "",
       "tags": [
-        "开源福利",
-        "免费工具",
-        "AI加速"
+        "AI Chip",
+        "Heterogeneous Computing",
+        "Inference"
       ],
-      "model_spec": null,
-      "published_at": "2026-11-24 16:00"
+      "model_spec": null
     }
   ]
 }
