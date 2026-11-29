@@ -27,9 +27,10 @@ const FALLBACK_ENGINES = {
 
 const CATEGORY_TABS = [
   { id: 'all', label: '全部' },
-  { id: 'model_release', label: '新模型发布 (40%)' },
-  { id: 'ai_chip', label: 'AI 芯片与推理 (40%)' },
-  { id: 'freebie', label: '工具羊毛 (20%)' },
+  { id: 'model_release', label: '新模型发布' },
+  { id: 'ai_chip', label: 'AI 芯片与推理' },
+  { id: 'ai_science', label: 'AI 科学突破' },
+  { id: 'freebie', label: '工具羊毛' },
 ];
 
 const VERIFICATION_BADGES = {
@@ -54,8 +55,17 @@ const VERIFICATION_BADGES = {
 const CATEGORY_LABELS = {
   model_release: '新模型发布',
   ai_chip: 'AI 芯片与推理',
+  ai_science: 'AI 科学突破',
   freebie: '工具羊毛',
 };
+
+const CATEGORY_TAG_STYLES = {
+  ai_science:
+    'bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-500/35',
+};
+
+const DEFAULT_CATEGORY_TAG_STYLE =
+  'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800';
 
 export default function AiRadarPage({ onSendToChipLadder }) {
   const [subTab, setSubTab] = useState('radar'); // 'radar' | 'engines'
@@ -120,13 +130,13 @@ export default function AiRadarPage({ onSendToChipLadder }) {
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 text-xs font-mono text-amber-600 dark:text-[#F59E0B]">
             <Radio className="w-4 h-4" />
-            <span>16:00 ZERO-BUILD AI RADAR · 零构建 CDN 动态情报台</span>
+            <span>16:17 ZERO-BUILD AI RADAR · 零构建 CDN 动态情报台</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             AI 雷达 & 开源引擎追踪
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 max-w-3xl">
-            每日 16:00 自动双核精选（40% 新模型发布 + 40% AI 芯片与推理 + 20% 免费算力羊毛），开源模型自动抓取 HuggingFace <code className="font-mono text-sky-500">config.json</code> 并支持一键送入芯片天梯算成本。
+            每日 16:17 自动多路精选 10~12 条（新模型发布 + AI 芯片与推理 + AI 科学突破 + 工具羊毛），开源模型自动抓取 HuggingFace <code className="font-mono text-sky-500">config.json</code> 并支持一键送入芯片天梯算成本。
           </p>
         </div>
 
@@ -162,7 +172,7 @@ export default function AiRadarPage({ onSendToChipLadder }) {
             }`}
           >
             <Radio className="w-4 h-4" />
-            <span>16:00 AI 雷达情报 ({radarState.data?.items?.length || 0})</span>
+            <span>16:17 AI 雷达情报 ({radarState.data?.items?.length || 0})</span>
           </button>
           <button
             type="button"
@@ -270,7 +280,11 @@ export default function AiRadarPage({ onSendToChipLadder }) {
                           <span className={`px-2 py-0.5 rounded border font-semibold ${vBadge.cls}`}>
                             {vBadge.label}
                           </span>
-                          <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
+                          <span
+                            className={`px-2 py-0.5 rounded border ${
+                              CATEGORY_TAG_STYLES[item.category] || DEFAULT_CATEGORY_TAG_STYLE
+                            }`}
+                          >
                             {CATEGORY_LABELS[item.category] || item.category}
                           </span>
                         </div>

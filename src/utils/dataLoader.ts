@@ -22,8 +22,9 @@ export async function fetchDynamicDataWithSource<T>(
 
   const urls: Array<{ url: string; kind: DataSourceKind }> = [];
   if (!isUnconfiguredRepo) {
+    const cacheBucket = Math.floor(Date.now() / 300000);
     urls.push({
-      url: `https://cdn.jsdelivr.net/gh/${GITHUB_REPO}@main/public/data/${filename}`,
+      url: `https://cdn.jsdelivr.net/gh/${GITHUB_REPO}@main/public/data/${filename}?t=${cacheBucket}`,
       kind: 'cdn',
     });
   }

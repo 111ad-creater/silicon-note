@@ -2,7 +2,8 @@ name: Update AI Radar & Engines (Zero Netlify Build)
 
 on:
   schedule:
-    - cron: '45 7 * * *'   # UTC 08:00 = 北京时间每天下午 16:00 自动执行（免 VPN）
+    # UTC 08:17 = 北京时间每天下午 16:17（错开整点高峰，避免 GitHub 免费队列漏发）
+    - cron: '17 8 * * *'
   workflow_dispatch:
 
 permissions:
@@ -28,6 +29,6 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "SiliconNote Bot"
           git add public/data/ai-radar.json public/data/engine-releases.json
-          git diff --staged --quiet || (git commit -m "chore(data): auto-update 16:00 radar [skip netlify]" && git push)
+          git diff --staged --quiet || (git commit -m "chore(data): auto-update 16:17 radar [skip netlify]" && git push)
           curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/public/data/ai-radar.json" || true
           curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/public/data/engine-releases.json" || true
