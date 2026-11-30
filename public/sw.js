@@ -1,4 +1,4 @@
-const CACHE_NAME = 'silicon-note-pwa-v1';
+const CACHE_NAME = 'silicon-note-pwa-v3';
 const CORE_ASSETS = ['/', '/index.html', '/manifest.json'];
 
 self.addEventListener('install', (event) => {
@@ -22,11 +22,19 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  // Dynamic CDN/JSON data uses network-first so 16:00 updates stay fresh
-  if (url.hostname.includes('cdn.jsdelivr.net') || url.pathname.startsWith('/data/')) {
-    event.respondWith(
-      fetch(request).catch(() => caches.match(request))
-    );
+
+  // Network-Only for all dynamic JSON & upstream data sources (never read or write SW cache)
+  const isDynamicDataRequest =
+    request.url.includes('.json') ||
+    url.pathname.includes('/data/') ||
+    url.hostname.includes('cdn.jsdelivr.net') ||
+    url.hostname.includes('fastly.jsdelivr.net') ||
+    url.hostname.includes('gcore.jsdelivr.net') ||
+    url.hostname.includes('api.github.com') ||
+    url.hostname.includes('raw.githubusercontent.com');
+
+  if (isDynamicDataRequest) {
+    event.respondWith(fetch(request));
     return;
   }
 

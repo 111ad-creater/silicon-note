@@ -52,14 +52,23 @@ async function main() {
     monthCount = lines.filter((l) => l.startsWith(month)).length;
   }
 
+  try {
+    runCapture('git fetch origin main --quiet');
+  } catch {
+    // ignore offline fetch error; will still check local git state
+  }
+
   const porcelain = runCapture('git status --porcelain');
   const hasChanges = porcelain.length > 0;
 
   let aheadCount = 0;
+  let behindCount = 0;
   try {
     aheadCount = Number.parseInt(runCapture('git rev-list --count origin/main..HEAD'), 10) || 0;
+    behindCount = Number.parseInt(runCapture('git rev-list --count HEAD..origin/main'), 10) || 0;
   } catch {
     aheadCount = 0;
+    behindCount = 0;
   }
 
   let unpushedNonDataCommits = 0;
@@ -134,6 +143,15 @@ async function main() {
     }
   } else if (willDeploy) {
     console.log('[1/4] 没有未提交改动，跳过构建和提交。');
+  }
+
+  if (behindCount > 0) {
+    console.log(`[同步] 检测到远端已有 ${behindCount} 个自动数据提交，正在 rebase 同步 ...`);
+    if (runInherit('git', ['pull', '--rebase', 'origin', 'main']) !== 0) {
+      runInherit('git', ['rebase', '--abort']);
+      console.error('\n[错误] 自动 rebase 冲突，请先手动执行 git pull --rebase origin main 解决冲突后再发布。\n');
+      process.exit(1);
+    }
   }
 
   console.log('[3/4] 推送到 GitHub ...');

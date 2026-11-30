@@ -192,20 +192,32 @@ export const PRESET_MODELS_LADDER = [
 export function parseModelConfigJson(rawTextOrObj, customName = '自定义解析模型') {
   const cfg =
     typeof rawTextOrObj === 'string' ? JSON.parse(rawTextOrObj) : rawTextOrObj;
-  if (!cfg || typeof cfg !== 'object') {
+  if (!cfg || typeof cfg !== 'object' || Array.isArray(cfg)) {
     throw new Error('config.json 必须是一个合法的 JSON 对象');
   }
 
-  const L = Number(cfg.num_hidden_layers || cfg.n_layer || 32);
-  const H = Number(cfg.hidden_size || cfg.n_embd || 4096);
-  const I = Number(cfg.intermediate_size || H * 4);
-  const Nq = Number(cfg.num_attention_heads || cfg.n_head || 32);
-  const Nkv = Number(cfg.num_key_value_heads || Nq);
-  const vocab = Number(cfg.vocab_size || 32000);
-  const experts = Number(cfg.num_local_experts || cfg.n_routed_experts || 1);
-  const activeExperts = Number(cfg.num_experts_per_tok || 1);
-  const maxCtx = Number(cfg.max_position_embeddings || 32768);
-  const headDim = Number(cfg.head_dim || Math.floor(H / Math.max(Nq, 1)));
+  const textCfg =
+    cfg.text_config && typeof cfg.text_config === 'object' ? cfg.text_config : cfg;
+  const pick = (key, fallback = undefined) =>
+    textCfg[key] !== undefined ? textCfg[key] : cfg[key] !== undefined ? cfg[key] : fallback;
+
+  const rawL = Number(pick('num_hidden_layers') ?? pick('n_layer') ?? 0);
+  const rawH = Number(pick('hidden_size') ?? pick('n_embd') ?? 0);
+  if (!(rawL > 0 && rawH > 0)) {
+    throw new Error('config.json 缺少有效的 num_hidden_layers 或 hidden_size 字段');
+  }
+
+  const L = rawL;
+  const H = rawH;
+  const I = Number(pick('intermediate_size', H * 4));
+  const Nq = Number(pick('num_attention_heads') ?? pick('n_head') ?? 32);
+  const Nkv = Number(pick('num_key_value_heads', Nq));
+  const vocab = Number(pick('vocab_size', 32000));
+  const experts = Number(pick('num_local_experts') ?? pick('n_routed_experts') ?? 1);
+  const activeExperts = Number(pick('num_experts_per_tok', 1));
+  const maxCtx = Number(pick('max_position_embeddings', 32768));
+  const headDim = Number(pick('head_dim', Math.floor(H / Math.max(Nq, 1))));
+  const isMla = Boolean(pick('kv_lora_rank'));
 
   // Estimate transformer total & active params (in Billions)
   const attnPerLayer = 2 * H * H + 2 * H * (Nkv * headDim);
@@ -231,7 +243,12 @@ export function parseModelConfigJson(rawTextOrObj, customName = '自定义解析
     numHeads: Nq,
     numKvHeads: Nkv,
     maxContext: maxCtx,
-    kvNote: isMoe ? `MoE ${experts}选${activeExperts} · GQA ${gqaRatio}:1` : `GQA ${gqaRatio}:1`,
+    isMla,
+    kvNote: isMoe
+      ? `MoE ${experts}选${activeExperts} · ${isMla ? 'MLA 低秩压缩' : `GQA ${gqaRatio}:1`}`
+      : isMla
+      ? 'MLA 低秩压缩'
+      : `GQA ${gqaRatio}:1`,
     rawConfig: cfg,
   };
 }

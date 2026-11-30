@@ -1,51 +1,142 @@
 import os
+import re
+import sys
 import json
 import time
+import html as html_lib
 import urllib.request
 import urllib.error
+import urllib.parse
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 
 TAVILY_API_KEY = os.environ.get("TAVILY_API_KEY", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
+SKIP_IF_FRESH = os.environ.get("SKIP_IF_FRESH", "").strip() == "1"
 OUTPUT_PATH = "public/data/ai-radar.json"
 BJ_TZ = timezone(timedelta(hours=8))
+MAX_AGE_DAYS = 14
 
-# 7 路全网定向抓取：(category, query, days_window) — 移除 site:x.com 防止被爬虫屏蔽
+# (category, query, days_window, topic)
 SEARCH_QUERIES = [
-    ("model_release", "new AI model release open weights benchmark OpenAI Anthropic Claude Google Gemini DeepSeek Qwen Llama", 4),
-    ("model_release", "new reasoning LLM release technical report HuggingFace weights launch architecture", 4),
-    ("ai_chip", "vLLM SGLang TensorRT-LLM Triton TileLang KV cache quantization inference optimization benchmark", 5),
-    ("ai_chip", "NVIDIA Blackwell Rubin AMD MI350 Ascend NPU TPU SambaNova Groq AI chip architecture EDA release", 5),
-    ("ai_science", "AI proves mathematical theorem conjecture Lean 4 formal proof breakthrough arXiv Nature", 7),
-    ("ai_science", "AI scientific discovery physics chemistry theorem proof verified OR unverified paper", 7),
-    ("freebie", "AI coding tool IDE free tier Pro access open beta free API credits developers", 5),
+    ("model_release", "new AI model release open weights benchmark OpenAI Anthropic Claude Google Gemini DeepSeek Qwen Llama", 4, "news"),
+    ("model_release", "new reasoning LLM release technical report HuggingFace weights launch architecture", 4, "general"),
+    ("ai_chip", "vLLM SGLang TensorRT-LLM Triton TileLang KV cache quantization inference optimization", 5, "general"),
+    ("ai_chip", "NVIDIA Blackwell Rubin AMD MI350 Ascend NPU TPU SambaNova Groq AI chip architecture release", 5, "news"),
+    ("ai_science", "AI proves mathematical theorem conjecture Lean 4 formal proof breakthrough arXiv Nature", 7, "general"),
+    ("ai_science", "AI scientific discovery physics chemistry theorem proof verified paper Nature Science", 7, "news"),
+    ("freebie", "AI coding tool IDE free tier Pro access open beta free API credits developers", 5, "news"),
 ]
+
+BLOCKED_URL_FRAGMENTS = (
+    "release_history_and_timeline",
+    "best-free-ai-coding-tools",
+    "/tag/",
+    "/category/",
+)
+
+BLOCKED_IMAGE_DOMAINS = (
+    "lookaside.fbsbx.com",
+    "pbs.twimg.com",
+    "1min.ai/_next/image",
+    "facebook.com",
+    "fbcdn.net",
+)
+
+MONTH_MAP = {
+    "jan": 1, "january": 1,
+    "feb": 2, "february": 2,
+    "mar": 3, "march": 3,
+    "apr": 4, "april": 4,
+    "may": 5,
+    "jun": 6, "june": 6,
+    "jul": 7, "july": 7,
+    "aug": 8, "august": 8,
+    "sep": 9, "sept": 9, "september": 9,
+    "oct": 10, "october": 10,
+    "nov": 11, "november": 11,
+    "dec": 12, "december": 12,
+}
+
+
+def should_skip_fresh_run(now_bj: datetime) -> bool:
+    """Only used by backup cron slots so duplicate runs on the same day don't burn quota."""
+    if not SKIP_IF_FRESH or not os.path.exists(OUTPUT_PATH):
+        return False
+    try:
+        with open(OUTPUT_PATH, "r", encoding="utf-8") as f:
+            existing = json.load(f)
+        updated_str = str(existing.get("updated_at") or "")
+        m = re.search(r"(\d{4}-\d{2}-\d{2})\s+(\d{2}):(\d{2})", updated_str)
+        if not m:
+            return False
+        prev_dt = datetime.strptime(f"{m.group(1)} {m.group(2)}:{m.group(3)}", "%Y-%m-%d %H:%M").replace(tzinfo=BJ_TZ)
+        if prev_dt.date() == now_bj.date() and len(existing.get("items") or []) >= 6:
+            print(f"[Skip] Already updated today at {updated_str}; backup cron skipped.")
+            return True
+    except Exception:
+        return False
+    return False
 
 
 def parse_bj_time(raw_str: str, now_bj: datetime) -> str:
-    """纯 Python 解析源站发布时间并转为北京时间，严格拦截未来时间"""
+    """Parse date/datetime string to Beijing time, strictly rejecting future or stale dates."""
     if not raw_str or not isinstance(raw_str, str):
         return ""
     s = raw_str.strip()
     dt = None
-    try:
-        dt = parsedate_to_datetime(s)
-    except Exception:
-        pass
-    if dt is None:
+    has_time = False
+
+    # Pure YYYY-MM-DD or YYYY/MM/DD
+    m_date_only = re.fullmatch(r"(\d{4})[-/](\d{1,2})[-/](\d{1,2})", s)
+    if m_date_only:
         try:
-            iso = s.replace("Z", "+00:00")
-            dt = datetime.fromisoformat(iso)
-        except Exception:
+            dt = datetime(int(m_date_only.group(1)), int(m_date_only.group(2)), int(m_date_only.group(3)), tzinfo=BJ_TZ)
+        except ValueError:
             return ""
+    else:
+        try:
+            dt = parsedate_to_datetime(s)
+            has_time = True
+        except Exception:
+            pass
+        if dt is None:
+            try:
+                iso = s.replace("Z", "+00:00")
+                dt = datetime.fromisoformat(iso)
+                has_time = ("T" in s or " " in s)
+            except Exception:
+                pass
+
+    if dt is None:
+        # Try "Mon DD, YYYY" or "DD Mon YYYY"
+        m_en1 = re.search(r"\b([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})\b", s)
+        m_en2 = re.search(r"\b(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})\b", s)
+        if m_en1 and m_en1.group(1).lower() in MONTH_MAP:
+            try:
+                dt = datetime(int(m_en1.group(3)), MONTH_MAP[m_en1.group(1).lower()], int(m_en1.group(2)), tzinfo=BJ_TZ)
+            except ValueError:
+                return ""
+        elif m_en2 and m_en2.group(2).lower() in MONTH_MAP:
+            try:
+                dt = datetime(int(m_en2.group(3)), MONTH_MAP[m_en2.group(2).lower()], int(m_en2.group(1)), tzinfo=BJ_TZ)
+            except ValueError:
+                return ""
+
+    if dt is None:
+        return ""
     if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
+        dt = dt.replace(tzinfo=timezone.utc if has_time else BJ_TZ)
+
     dt_bj = dt.astimezone(BJ_TZ)
-    # 防未来时间拦截：如果源站时区写错导致超过当前时间，拒绝返回未来时间
+    # Reject future dates (>10 min ahead of current Beijing time)
     if dt_bj > now_bj + timedelta(minutes=10):
         return ""
-    return dt_bj.strftime("%Y-%m-%d %H:%M")
+    # Reject stale dates older than MAX_AGE_DAYS
+    if dt_bj < now_bj - timedelta(days=MAX_AGE_DAYS):
+        return ""
+    return dt_bj.strftime("%Y-%m-%d %H:%M" if has_time else "%Y-%m-%d")
 
 
 def post_json(url, payload, headers=None, timeout=50):
@@ -56,6 +147,146 @@ def post_json(url, payload, headers=None, timeout=50):
     req = urllib.request.Request(url, data=data, headers=req_headers, method="POST")
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+
+def get_json(url, headers=None, timeout=15):
+    req_headers = {"User-Agent": "SiliconNote-Bot"}
+    if headers:
+        req_headers.update(headers)
+    req = urllib.request.Request(url, headers=req_headers)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def is_valid_image_url(img_url: str) -> bool:
+    if not img_url or not isinstance(img_url, str):
+        return False
+    low = img_url.strip().lower()
+    if not (low.startswith("https://") or low.startswith("http://")):
+        return False
+    if any(b in low for b in BLOCKED_IMAGE_DOMAINS):
+        return False
+    if any(bad in low for bad in ("favicon", ".svg", "avatar", "logo-icon", "sprite")):
+        return False
+    return True
+
+
+def extract_github_issue_or_release_time(url: str, now_bj: datetime) -> str:
+    m_issue = re.match(r"https?://github\.com/([^/]+/[^/]+)/(?:issues|pull)/(\d+)", url)
+    if m_issue:
+        api = f"https://api.github.com/repos/{m_issue.group(1)}/issues/{m_issue.group(2)}"
+        headers = {"Accept": "application/vnd.github+json"}
+        if GITHUB_TOKEN:
+            headers["Authorization"] = f"Bearer {GITHUB_TOKEN}"
+        try:
+            data = get_json(api, headers=headers, timeout=10)
+            return parse_bj_time(data.get("created_at") or data.get("updated_at") or "", now_bj)
+        except Exception:
+            return ""
+    m_rel = re.match(r"https?://github\.com/([^/]+/[^/]+)/releases/tag/([^/?#]+)", url)
+    if m_rel:
+        api = f"https://api.github.com/repos/{m_rel.group(1)}/releases/tags/{m_rel.group(2)}"
+        headers = {"Accept": "application/vnd.github+json"}
+        if GITHUB_TOKEN:
+            headers["Authorization"] = f"Bearer {GITHUB_TOKEN}"
+        try:
+            data = get_json(api, headers=headers, timeout=10)
+            return parse_bj_time(data.get("published_at") or data.get("created_at") or "", now_bj)
+        except Exception:
+            return ""
+    return ""
+
+
+def fetch_page_date_and_image(url: str, now_bj: datetime):
+    """Fetch exact publication date and article-own og:image from target HTML/API."""
+    parsed_date = extract_github_issue_or_release_time(url, now_bj)
+    page_image = ""
+
+    # arXiv dateline check via abs page if html/pdf link
+    target_url = url
+    m_arxiv = re.match(r"https?://arxiv\.org/(?:html|pdf)/(\d{4}\.\d+)", url)
+    if m_arxiv:
+        target_url = f"https://arxiv.org/abs/{m_arxiv.group(1)}"
+
+    # HuggingFace model page API check
+    m_hf = re.match(r"https?://huggingface\.co/([^/?#]+/[^/?#]+)(?:$|/)", url)
+    if m_hf and not url.startswith("https://huggingface.co/blog/") and not parsed_date:
+        try:
+            hf_info = get_json(f"https://huggingface.co/api/models/{m_hf.group(1)}", timeout=10)
+            parsed_date = parse_bj_time(hf_info.get("createdAt") or hf_info.get("lastModified") or "", now_bj)
+        except Exception:
+            pass
+
+    try:
+        req = urllib.request.Request(
+            target_url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (compatible; SiliconNote-Bot/1.0)",
+                "Accept": "text/html,application/xhtml+xml",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            ctype = (resp.headers.get("Content-Type") or "").lower()
+            if "html" in ctype or "xml" in ctype or not ctype:
+                raw_bytes = resp.read(65536)
+                head_html = raw_bytes.decode("utf-8", errors="ignore")
+
+                # Extract og:image / twitter:image belonging to this article
+                for img_pat in (
+                    r'<meta[^>]+(?:property|name)=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
+                    r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']og:image["\']',
+                    r'<meta[^>]+(?:property|name)=["\']twitter:image["\'][^>]+content=["\']([^"\']+)["\']',
+                ):
+                    m_img = re.search(img_pat, head_html, re.I)
+                    if m_img:
+                        cand_img = urllib.parse.urljoin(target_url, html_lib.unescape(m_img.group(1).strip()))
+                        if is_valid_image_url(cand_img):
+                            page_image = cand_img
+                            break
+
+                # Extract exact publication date from HTML metadata if not resolved yet
+                if not parsed_date:
+                    meta_patterns = (
+                        r'<meta[^>]+(?:property|name)=["\'](?:article:published_time|og:published_time|citation_publication_date|citation_date|publishdate|pubdate|date|DC\.date\.issued)["\'][^>]+content=["\']([^"\']+)["\']',
+                        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\'](?:article:published_time|og:published_time|citation_publication_date|citation_date|publishdate|pubdate|date|DC\.date\.issued)["\']',
+                        r'"datePublished"\s*:\s*"([^"]+)"',
+                        r'<time[^>]+datetime=["\']([^"\']+)["\']',
+                        r'\[Submitted on\s+(\d{1,2}\s+[A-Za-z]+\s+\d{4})',
+                    )
+                    for pat in meta_patterns:
+                        m_d = re.search(pat, head_html, re.I)
+                        if m_d:
+                            cand_d = parse_bj_time(html_lib.unescape(m_d.group(1)), now_bj)
+                            if cand_d:
+                                parsed_date = cand_d
+                                break
+    except Exception:
+        pass
+
+    # Fallback: URL path date like /2026/11/28/ or /2026-11-28
+    if not parsed_date:
+        m_url_d = re.search(r"/(20\d{2})[-/](\d{2})[-/](\d{2})(?:/|$|-)", url)
+        if m_url_d:
+            parsed_date = parse_bj_time(f"{m_url_d.group(1)}-{m_url_d.group(2)}-{m_url_d.group(3)}", now_bj)
+
+    return parsed_date, page_image
+
+
+def extract_date_from_snippet(text: str, now_bj: datetime) -> str:
+    """Extract an explicit recent date from title/snippet text if page metadata was blocked."""
+    if not text:
+        return ""
+    head = text[:360]
+    for pat in (
+        r"\b(20\d{2}[-/]\d{1,2}[-/]\d{1,2})\b",
+        r"\b([A-Za-z]+\s+\d{1,2},\s+20\d{2})\b",
+        r"\b(\d{1,2}\s+[A-Za-z]+\s+20\d{2})\b",
+    ):
+        for m in re.finditer(pat, head):
+            cand = parse_bj_time(m.group(1), now_bj)
+            if cand:
+                return cand
+    return ""
 
 
 def list_gemini_flash_models():
@@ -77,13 +308,10 @@ def list_gemini_flash_models():
 
 
 def call_gemini_with_fallback(payload):
-    """使用 x-goog-api-key 请求头并支持快速模型自动降级重试，避免 503/超时导致任务失败"""
+    """Use x-goog-api-key header with resilient fallback across available Flash models."""
     models = [
         "gemini-2.5-flash",
-        "gemini-3.8-flash",
-        "gemini-3.7-flash",
-        "gemini-3.8-flash-lite",
-        "gemini-3.5-flash-lite",
+        "gemini-2.5-flash-lite",
         "gemini-2.0-flash",
     ]
     tried = set()
@@ -140,21 +368,66 @@ def call_gemini_with_fallback(payload):
     raise RuntimeError(f"All Gemini models failed: {last_err}")
 
 
-def enrich_open_model_spec(hf_repo: str):
-    """自动拉取开源模型 HuggingFace config.json 并算出核心物理参数，供前端一键送入芯片天梯"""
-    if not hf_repo or "/" not in hf_repo:
-        return None
+def fetch_hf_config(hf_repo: str):
     url = f"https://huggingface.co/{hf_repo}/raw/main/config.json"
+    req = urllib.request.Request(url, headers={"User-Agent": "SiliconNote-Bot"})
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def resolve_hf_repo(hf_repo: str) -> str:
+    if not hf_repo:
+        return ""
+    if "/" in hf_repo:
+        try:
+            fetch_hf_config(hf_repo)
+            return hf_repo
+        except Exception:
+            pass
+    # Search HuggingFace API by repo leaf name to recover exact weight repo
+    query_name = hf_repo.split("/")[-1].strip()
+    if not query_name:
+        return ""
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "SiliconNote-Bot"})
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            cfg = json.loads(resp.read().decode("utf-8"))
-        L = cfg.get("num_hidden_layers", 0)
-        H = cfg.get("hidden_size", 0)
-        Nq = cfg.get("num_attention_heads", 1)
-        Nkv = cfg.get("num_key_value_heads", Nq)
-        head_dim = cfg.get("head_dim", H // max(Nq, 1))
-        experts = cfg.get("num_local_experts") or cfg.get("n_routed_experts") or 1
+        api_url = f"https://huggingface.co/api/models?search={urllib.parse.quote(query_name)}&sort=downloads&direction=-1&limit=3"
+        candidates = get_json(api_url, timeout=10)
+        for c in candidates:
+            cid = c.get("id") or ""
+            if cid:
+                try:
+                    fetch_hf_config(cid)
+                    return cid
+                except Exception:
+                    continue
+    except Exception:
+        pass
+    return ""
+
+
+def enrich_open_model_spec(hf_repo: str):
+    """Fetch HuggingFace config.json (including multimodal text_config) and compute physical metrics."""
+    resolved_repo = resolve_hf_repo(hf_repo)
+    if not resolved_repo:
+        return {"config_verified": False}
+    try:
+        cfg = fetch_hf_config(resolved_repo)
+        text_cfg = cfg.get("text_config") if isinstance(cfg.get("text_config"), dict) else cfg
+
+        def pick(key, default=0):
+            val = text_cfg.get(key)
+            if val is None:
+                val = cfg.get(key)
+            return val if val is not None else default
+
+        L = int(pick("num_hidden_layers") or pick("n_layer") or 0)
+        H = int(pick("hidden_size") or pick("n_embd") or 0)
+        Nq = int(pick("num_attention_heads") or pick("n_head") or 0)
+        Nkv = int(pick("num_key_value_heads") or Nq or 0)
+        if L <= 0 or H <= 0 or Nq <= 0:
+            return {"hf_repo": resolved_repo, "config_verified": False}
+
+        head_dim = int(pick("head_dim") or (H // max(Nq, 1)))
+        experts = int(pick("num_local_experts") or pick("n_routed_experts") or 1)
         kv_bytes_bf16 = 2 * L * Nkv * head_dim * 2
         keys = [
             "num_hidden_layers",
@@ -166,66 +439,92 @@ def enrich_open_model_spec(hf_repo: str):
             "num_local_experts",
             "num_experts_per_tok",
             "max_position_embeddings",
+            "head_dim",
+            "kv_lora_rank",
         ]
+        raw_subset = {}
+        for k in keys:
+            v = text_cfg.get(k) if k in text_cfg else cfg.get(k)
+            if v is not None:
+                raw_subset[k] = v
+
         return {
             "is_open_weight": True,
-            "hf_repo": hf_repo,
+            "config_verified": True,
+            "hf_repo": resolved_repo,
             "is_moe": experts > 1,
             "num_layers": L,
             "hidden_size": H,
             "gqa_ratio": round(Nq / max(Nkv, 1), 1),
             "kv_kb_per_token_bf16": round(kv_bytes_bf16 / 1024, 2),
-            "max_context": cfg.get("max_position_embeddings", 0),
-            "raw_config": {k: cfg[k] for k in keys if k in cfg},
+            "max_context": int(pick("max_position_embeddings") or 0),
+            "raw_config": raw_subset,
         }
     except Exception:
-        return None
+        return {"config_verified": False}
 
 
 def fetch_tavily_news(now_bj: datetime):
-    raw_items = []
+    dated_items = []
+    undated_items = []
     url_to_time = {}
+    url_to_image = {}
     seen_urls = set()
-    for cat, query, days_window in SEARCH_QUERIES:
+
+    for cat, query, days_window, topic in SEARCH_QUERIES:
         payload = {
             "api_key": TAVILY_API_KEY,
             "query": query,
             "search_depth": "basic",
-            "topic": "general",
+            "topic": topic,
             "days": days_window,
             "max_results": 6,
-            "include_images": True,
+            "include_images": False,
         }
         try:
             res = post_json("https://api.tavily.com/search", payload, timeout=40)
-            images = res.get("images", [])
-            for idx, r in enumerate(res.get("results", [])):
+            for r in res.get("results", []):
                 u = (r.get("url") or "").strip()
                 if not u or u in seen_urls:
                     continue
+                if any(frag in u.lower() for frag in BLOCKED_URL_FRAGMENTS):
+                    continue
                 seen_urls.add(u)
+
                 parsed_t = parse_bj_time(r.get("published_date", ""), now_bj)
-                url_to_time[u] = parsed_t
-                url_to_time[u.rstrip("/")] = parsed_t
-                img = images[idx] if idx < len(images) else ""
-                if isinstance(img, dict):
-                    img = img.get("url", "")
-                raw_items.append(
-                    {
-                        "suggested_category": cat,
-                        "title": r.get("title", ""),
-                        "url": u,
-                        "published_at_parsed": parsed_t,
-                        "content": (r.get("content") or "")[:650],
-                        "image_url": img if str(img).startswith("http") else "",
-                    }
-                )
+                page_t, page_img = fetch_page_date_and_image(u, now_bj)
+                snip_t = ""
+                if not parsed_t and not page_t:
+                    snip_t = extract_date_from_snippet(
+                        f"{r.get('title', '')} {r.get('content', '')}", now_bj
+                    )
+                final_t = parsed_t or page_t or snip_t
+
+                url_to_time[u] = final_t
+                url_to_time[u.rstrip("/")] = final_t
+                url_to_image[u] = page_img
+                url_to_image[u.rstrip("/")] = page_img
+
+                item = {
+                    "suggested_category": cat,
+                    "title": r.get("title", ""),
+                    "url": u,
+                    "published_at_parsed": final_t,
+                    "content": (r.get("content") or "")[:650],
+                    "image_url": page_img,
+                }
+                if final_t:
+                    dated_items.append(item)
+                else:
+                    undated_items.append(item)
         except Exception as e:
             print(f"[Warn] Tavily failed for {cat}: {e}")
-    return raw_items, url_to_time
+
+    print(f"[Info] Collected {len(dated_items)} dated items, skipped {len(undated_items)} undated items.")
+    return dated_items, url_to_time, url_to_image
 
 
-def summarize_with_gemini(raw_items, url_to_time, now_bj: datetime):
+def summarize_with_gemini(raw_items, url_to_time, url_to_image, now_bj: datetime):
     bj_time = now_bj.strftime("%Y-%m-%d %H:%M (UTC+8)")
     prompt = f"""你是一名极其严谨的 AI 科技与科学情报官。请从以下原始素材中去重精选 10~12 条高信噪比资讯，输出合法 JSON（禁止 Markdown 代码块）：
 - 新模型发布与架构突破（category="model_release"）：3~4 条
@@ -238,10 +537,10 @@ def summarize_with_gemini(raw_items, url_to_time, now_bj: datetime):
    - 经 Lean/Coq 形式化验证、Nature/Science 顶刊或权威官方实锤的标 verification="official"；
    - 刚发布在 arXiv 等平台尚未同行评审的标 verification="preprint"；
    - 仅社媒/厂商单方宣称但缺乏独立复核的标 verification="unverified"，并在摘要中客观说明待证实之处。
-2. 彻底剔除娱乐八卦、搞笑玩梗、名人情绪口水战和低质震惊体！
+2. 彻底剔除娱乐八卦、搞笑玩梗、名人情绪口水战、年度盘点汇总文和低质震惊体！
 3. verification 仅允许："official" | "freebie" | "preprint" | "unverified"。标题/摘要/标签中严禁任何 Emoji 表情。
 4. 新模型自动解析字段：若为新模型发布，补充 `model_spec`（开源模型填 is_open_weight=true、hf_repo、params_summary、context_window；闭源模型填 is_open_weight=false、context_window、api_pricing、highlights）；其他新闻填 null。
-5. source_url 必须原样保留输入素材中的原始 url，严禁改写或编造链接。
+5. source_url 必须原样保留输入素材中的原始 url，严禁改写或编造链接；published_at 必须原样保留输入素材中的 published_at_parsed。
 
 输出 JSON 结构：
 {{
@@ -253,7 +552,7 @@ def summarize_with_gemini(raw_items, url_to_time, now_bj: datetime):
     "original_en": "1~2 句原汁原味英文原文摘录",
     "source_platform": "Official Blog | GitHub | arXiv | Nature | X (Twitter) | Tech Media",
     "author_handle": "@来源机构或媒体", "image_url": "有效图片链接或 ''",
-    "source_url": "原始链接", "published_at": "", "tags": ["标签1", "标签2", "标签3"],
+    "source_url": "原始链接", "published_at": "YYYY-MM-DD 或 YYYY-MM-DD HH:MM", "tags": ["标签1", "标签2", "标签3"],
     "model_spec": null
   }}]
 }}"""
@@ -285,12 +584,17 @@ def summarize_with_gemini(raw_items, url_to_time, now_bj: datetime):
             continue
         if it.get("category") not in valid_c:
             it["category"] = "ai_chip"
-        it["id"] = f"radar-{idx:03d}"
-        # 硬性用 Python 解析的真实发布时间覆盖，彻底杜绝 AI 编造未来时间
+
         src_url = (it.get("source_url") or "").strip()
-        it["published_at"] = url_to_time.get(
-            src_url, url_to_time.get(src_url.rstrip("/"), "")
-        )
+        resolved_time = url_to_time.get(src_url, url_to_time.get(src_url.rstrip("/"), ""))
+        if not resolved_time:
+            # Strict requirement: drop items without an explicit verified date
+            continue
+
+        it["id"] = f"radar-{len(cleaned) + 1:03d}"
+        it["published_at"] = resolved_time
+        it["image_url"] = url_to_image.get(src_url, url_to_image.get(src_url.rstrip("/"), ""))
+
         spec = it.get("model_spec")
         if (
             isinstance(spec, dict)
@@ -301,6 +605,7 @@ def summarize_with_gemini(raw_items, url_to_time, now_bj: datetime):
             if enriched:
                 spec.update(enriched)
         cleaned.append(it)
+
     parsed["items"] = cleaned
     parsed["updated_at"] = bj_time
     parsed["total_count"] = len(cleaned)
@@ -308,12 +613,25 @@ def summarize_with_gemini(raw_items, url_to_time, now_bj: datetime):
 
 
 if __name__ == "__main__":
-    if TAVILY_API_KEY and GEMINI_API_KEY:
-        now_bj = datetime.now(BJ_TZ)
-        raw, url_to_time = fetch_tavily_news(now_bj)
-        if raw:
-            digest = summarize_with_gemini(raw, url_to_time, now_bj)
-            os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-            with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-                json.dump(digest, f, ensure_ascii=False, indent=2)
-            print(f"[OK] Saved {digest['total_count']} items to {OUTPUT_PATH}")
+    if not TAVILY_API_KEY or not GEMINI_API_KEY:
+        print("[Error] Missing TAVILY_API_KEY or GEMINI_API_KEY.", file=sys.stderr)
+        sys.exit(1)
+
+    now_bj = datetime.now(BJ_TZ)
+    if should_skip_fresh_run(now_bj):
+        sys.exit(0)
+
+    raw, url_to_time, url_to_image = fetch_tavily_news(now_bj)
+    if not raw:
+        print("[Error] No dated news items collected from Tavily.", file=sys.stderr)
+        sys.exit(1)
+
+    digest = summarize_with_gemini(raw, url_to_time, url_to_image, now_bj)
+    if not digest.get("items"):
+        print("[Error] Gemini produced 0 valid dated items.", file=sys.stderr)
+        sys.exit(1)
+
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+        json.dump(digest, f, ensure_ascii=False, indent=2)
+    print(f"[OK] Saved {digest['total_count']} items to {OUTPUT_PATH}")

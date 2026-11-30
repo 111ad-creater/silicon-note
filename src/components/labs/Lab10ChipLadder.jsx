@@ -54,9 +54,11 @@ export default function Lab10ChipLadder({ preset, presetNonce }) {
         );
         setSelectedModel(parsed);
         setConfigError('');
-      } catch {
-        // ignore malformed external config
+      } catch (err) {
+        setConfigError(err?.message || '外部模型 config.json 缺少关键维度字段，已保持当前模型');
       }
+    } else {
+      setConfigError('该模型缺少完整 config.json 参数，已保持当前模型');
     }
   }, [preset, presetNonce]);
 
@@ -169,6 +171,19 @@ export default function Lab10ChipLadder({ preset, presetNonce }) {
             <span>粘贴任意模型 config.json X 光解剖</span>
           </button>
         </div>
+
+        {!configModalOpen && configError && (
+          <div className="rounded-xl border border-amber-500/35 bg-amber-500/10 px-3.5 py-2 text-xs font-mono text-amber-700 dark:text-amber-300 flex items-center justify-between gap-2">
+            <span>{configError}</span>
+            <button
+              type="button"
+              onClick={() => setConfigError('')}
+              className="text-amber-600 dark:text-amber-400 hover:underline shrink-0"
+            >
+              关闭
+            </button>
+          </div>
+        )}
 
         {/* Model Presets + Precision + Workload */}
         <div className="grid md:grid-cols-4 gap-4 pt-2 border-t border-slate-100 dark:border-slate-800">
