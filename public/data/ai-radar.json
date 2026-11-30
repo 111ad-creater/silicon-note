@@ -1,180 +1,80 @@
 {
-  "updated_at": "2026-11-30 20:12 (UTC+8)",
-  "total_count": 9,
+  "updated_at": "2026-12-01 05:29 (UTC+8)",
+  "total_count": 4,
   "items": [
     {
       "id": "radar-001",
       "category": "model_release",
       "verification": "official",
-      "title_zh": "大模型数据分析能力两年演进报告发布",
-      "summary_zh": "Plotly 评估了 2024 年至 2026 年间大语言模型在数据分析任务上的表现。测试涵盖从 GPT-4o 到 Claude Opus 4.6 与 GPT-5.4 等新一代模型，结果表明其在复杂推理与综合成本方面均取得显著突破。",
-      "original_en": "Since September we've run every new model through DataAnalyticsBench, our exam of 43 data analysis questions. That told us which model is best today, but not how far LLMs have progressed over the years.",
+      "title_zh": "Plotly 发布两年来大模型数据分析进展评估",
+      "summary_zh": "Plotly 对比了两年来多款大模型在 43 道数据分析测试题上的表现。测试显示 Claude Opus 4.6 与 GPT-5.4 在准确率和运行耗时上均有显著演进。",
+      "original_en": "Since September we've run every new model through DataAnalyticsBench, our exam of 43 data analysis questions. That told us which model is best today, but not how fast they progressed.",
       "source_platform": "Tech Media",
-      "author_handle": "@Plotly",
+      "author_handle": "@Plotly Blog",
       "image_url": "https://plotly.com/cms/img/-36daoBRuWVWBSyJ_grades-by-season-v9.png?auto=compress&fm=webp",
       "source_url": "https://plotly.com/blog/llm-progress-data-analysis-2024-2026",
-      "published_at": "2026-11-25 20:00",
+      "published_at": "2026-11-26 05:00",
       "tags": [
-        "模型评测",
-        "数据分析",
-        "大模型演进"
+        "LLM",
+        "Data Analysis",
+        "Benchmark"
       ],
-      "model_spec": {
-        "is_open_weight": false,
-        "context_window": "128k+",
-        "api_pricing": "按 Token 计费",
-        "highlights": "在多个数据分析综合测试中大幅降低了运行成本并缩短了推理耗时。"
-      }
+      "model_spec": null
     },
     {
       "id": "radar-002",
-      "category": "ai_science",
-      "verification": "preprint",
-      "title_zh": "AI 辅助完成黎曼猜想证明引发数学界关注",
-      "summary_zh": "数学家 Levent Alpöge 与 Anthropic 的 Claude 协作，宣称完成了黎曼猜想及相关广义黎曼猜想的形式化证明。目前该成果已在 Lean 和 Mathlib 社区流传，正处于独立同行复核阶段。",
-      "original_en": "Mathematician says he and AI solved Riemann hypothesis — the field’s biggest outstanding challenge. Lean verification of the Riemann Hypothesis is currently under independent community review.",
-      "source_platform": "Nature",
-      "author_handle": "@Nature",
-      "image_url": "https://data.the-innovation.org//innovation-data/insights/newcreate/TIIS-2026-0098-1_online.jpg",
-      "source_url": "https://www.the-innovation.org/article/doi/10.59717/j.tiis.2026.100023",
-      "published_at": "2026-11-24 15:00",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "SambaNova 与英特尔联合推出异构推理架构方案",
+      "summary_zh": "双方公布了异构推理蓝图，通过组合英特尔 GPU 与 SambaNova RDU 来优化大模型推理。其中 GPU 负责高并行预填充阶段，RDU 负责解码阶段。",
+      "original_en": "SambaNova and Intel Announce Blueprint for Heterogeneous Inference: GPUs For Prefill, SambaNova RDUs for Decode, GPUs handle the highly parallel prefill phase.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Hollow Elm Nook",
+      "image_url": "",
+      "source_url": "https://www.hollowelmnook.space/main/article/582120/Weather-In-London-157c-This-Moment",
+      "published_at": "2026-11-29 05:00",
       "tags": [
-        "AI科学",
-        "黎曼猜想",
-        "形式化验证"
+        "AI Chip",
+        "Inference",
+        "Heterogeneous Computing"
       ],
       "model_spec": null
     },
     {
       "id": "radar-003",
       "category": "ai_science",
-      "verification": "unverified",
-      "title_zh": "GPT-6 Astra 理论物理测试表现引发讨论",
-      "summary_zh": "有报道称新型大模型在高级理论物理问题测试中展现出极高的解题准确率，并在复核过程中协助纠正了人类出题者最初的计算失误。相关宣称目前正等待更多独立学术机构的严格复现。",
-      "original_en": "Recently, the influence of AI in academia has grown further, as verification results were announced supporting the correctness of complex theoretical physics solutions.",
-      "source_platform": "Tech Media",
-      "author_handle": "@DongA Science",
-      "image_url": "https://image.dongascience.com/Photo/2025/05/4a39d39ffe93f95cc1b0b1f203d7e2ea.jpg",
-      "source_url": "https://www.dongascience.com/en/news/81122",
-      "published_at": "2026-11-29 09:46",
+      "verification": "official",
+      "title_zh": "独立数学家确认 AI 黎曼猜想相关证明有效",
+      "summary_zh": "麻省理工学院等机构的独立数学家成功在 Lean 中独立编译并复核了 Alpöge 的相关证明代码。复核结果表明 Lean 核心验证无误，证实该形式化数学推理的可靠性。",
+      "original_en": "The Lean proof has been compiled and independently rechecked by the Lean kernel with only the three standard axioms. Honestly the chance that anything is fishy here is approximately zero.",
+      "source_platform": "Nature",
+      "author_handle": "@Scientific American",
+      "image_url": "https://static.scientificamerican.com/dam/asset/64e45f50-d1c5-4a9f-ad48-60b52541abcc/riemann-proven.jpg?m=1795211310.647&w=1200",
+      "source_url": "https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest",
+      "published_at": "2026-11-21 05:00",
       "tags": [
-        "理论物理",
-        "模型评测",
-        "AI科学"
+        "AI Science",
+        "Formal Verification",
+        "Mathematics"
       ],
       "model_spec": null
     },
     {
       "id": "radar-004",
-      "category": "ai_science",
-      "verification": "preprint",
-      "title_zh": "Lean 社区对黎曼猜想形式化证明展开评议",
-      "summary_zh": "针对近期流传的 AI 辅助黎曼猜想 Lean 4 证明，数学与形式化验证社区指出，虽然机器能进行句法检查，但人类对证明整体结构的深度理解仍需时间，目前该宣称处于待最终确立状态。",
-      "original_en": "Posts say Anthropic mathematician Levent Alpöge, working with Claude, produced a formal Lean proof of the Riemann hypothesis, reportedly checked by Lean/Mathlib. Mathematicians say the proof is verified more than understood.",
-      "source_platform": "Tech Media",
-      "author_handle": "@Digg",
-      "image_url": "",
-      "source_url": "https://digg.com/science/mzp8veny",
-      "published_at": "2026-11-29 18:03",
-      "tags": [
-        "Lean 4",
-        "形式化验证",
-        "数学定理"
-      ],
-      "model_spec": null
-    },
-    {
-      "id": "radar-005",
-      "category": "ai_science",
-      "verification": "official",
-      "title_zh": "科学AI代理在自然科学研究中的责任与协作",
-      "summary_zh": "Allen AI 发布了关于科学智能体在研发中扮演角色的最新调查报告。报告探讨了 AI 代理在处理数学定理证明和自动化科学发现时，如何与人类研究者建立更负责任的协作机制。",
-      "original_en": "Scientific discovery in the age of artificial intelligence. Surveying how scientific AI agents can work alongside researchers and maintain rigorous verification standards.",
-      "source_platform": "Official Blog",
-      "author_handle": "@AllenAI",
-      "image_url": "",
-      "source_url": "https://allenai.org/papers/responsible-ai-survey",
-      "published_at": "2026-11-25 20:00",
-      "tags": [
-        "科学智能",
-        "AI Agent",
-        "研究报告"
-      ],
-      "model_spec": null
-    },
-    {
-      "id": "radar-006",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "JetBrains AI 与多款编程助手免费额度方案",
-      "summary_zh": "开发者工具盘点显示，JetBrains AI 以及 Kiro 等编程助手均提供了包含基础免费额度或按需试用的方案，支持接入主流的大模型与代码补全功能，方便开发者进行低成本体验。",
-      "original_en": "AI Free gives 3 credits every 30 days. Kiro gives 50 credits a month on its free tier. It supports unlimited completion and various coding models for development.",
-      "source_platform": "Tech Media",
-      "author_handle": "@Better Design",
-      "image_url": "https://better-design.com/guides/seo/github-copilot-alternatives-cover.webp",
-      "source_url": "https://better-design.com/blog/github-copilot-alternatives",
-      "published_at": "2026-11-27 08:00",
-      "tags": [
-        "开发者福利",
-        "编程助手",
-        "免费额度"
-      ],
-      "model_spec": null
-    },
-    {
-      "id": "radar-007",
-      "category": "freebie",
-      "verification": "freebie",
-      "title_zh": "GitHub Copilot Free 提供基础免费额度",
-      "summary_zh": "最新发布的编程助手替代方案指南显示，GitHub Copilot 推出了包含 AI 额度及每月 2000 次代码补全的 Free 级别，为团队和个人开发者带来更多免费使用权益。",
-      "original_en": "GitHub Copilot Free includes an allowance of AI credits and 2,000 completions a month, with Pro and higher tiers available for advanced enterprise needs.",
-      "source_platform": "Tech Media",
-      "author_handle": "@Reason Machines",
-      "image_url": "https://reasonmachines.com/guides-og/claude-code-alternatives.png",
-      "source_url": "https://reasonmachines.com/guides/claude-code-alternatives",
-      "published_at": "2026-11-26 08:00",
-      "tags": [
-        "GitHub Copilot",
-        "开发者福利",
-        "免费工具"
-      ],
-      "model_spec": null
-    },
-    {
-      "id": "radar-008",
-      "category": "freebie",
-      "verification": "freebie",
-      "title_zh": "代码审查工具 Greptile 提供初创企业免费额度",
-      "summary_zh": "AI 代码审查工具 Greptile 公布了其 Starter 免费方案及针对早期初创企业的扶持政策，符合条件的小微团队可获得每月数百个免费审查额度。",
-      "original_en": "The Starter plan is free for one active developer with 50 credits a month and unlimited repositories. Pre-Series A startups get 500 free credits a month for six months.",
+      "title_zh": "Greptile 推出开发者免费额度与初创企业扶持计划",
+      "summary_zh": "Greptile 的 Starter 基础版面向单活跃开发者免费提供每月 50 积分与无限代码库。同时针对符合条件的初创企业提供为期六个月的每月 500 免费积分支持。",
+      "original_en": "The Starter plan is free for one active developer with 50 credits a month and unlimited repositories. Pro has no seat fees. Pre-Series A startups get 500 free credits a month for six months.",
       "source_platform": "Tech Media",
       "author_handle": "@Shattered",
       "image_url": "https://shattered.io/wp-content/uploads/2026/11/ai-code-review-tools-coderabbit-qodo-greptile-copilot-graphite-24-seat-vs-1-credit-2026-img13.webp",
       "source_url": "https://shattered.io/ai-code-review-tools-coderabbit-qodo-greptile-copilot-graphite-24-seat-vs-1-credit-2026",
       "published_at": "2026-11-28 22:55",
       "tags": [
-        "代码审查",
-        "开发者福利",
-        "初创企业"
-      ],
-      "model_spec": null
-    },
-    {
-      "id": "radar-009",
-      "category": "freebie",
-      "verification": "freebie",
-      "title_zh": "Kiro 平台集成 Grok 4.7 模型与超长上下文支持",
-      "summary_zh": "开发平台 Kiro 宣布在其多端环境中支持 xAI 的 Grok 4.7 模型，提供高达 50 万 Token 的上下文窗口，满足长文本复杂编程与多小时任务处理需求。",
-      "original_en": "Grok 4.7 is xAI's most capable model for coding and knowledge work, available across the Kiro IDE, CLI, Crew, and Web with a 500K-token context window.",
-      "source_platform": "Official Blog",
-      "author_handle": "@Kiro Docs",
-      "image_url": "https://kiro.dev/images/docs/models/available-models.png",
-      "source_url": "https://kiro.dev/docs/models/available-models",
-      "published_at": "2026-11-27 19:00",
-      "tags": [
-        "Grok 4.7",
-        "上下文窗口",
-        "开发者福利"
+        "Freebie",
+        "Developer Tools",
+        "Code Review"
       ],
       "model_spec": null
     }
