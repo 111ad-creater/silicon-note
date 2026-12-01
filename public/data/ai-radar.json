@@ -1,80 +1,199 @@
 {
-  "updated_at": "2026-12-01 05:29 (UTC+8)",
-  "total_count": 4,
+  "updated_at": "2026-12-01 16:17 (UTC+8)",
+  "total_count": 10,
   "items": [
     {
       "id": "radar-001",
       "category": "model_release",
       "verification": "official",
-      "title_zh": "Plotly 发布两年来大模型数据分析进展评估",
-      "summary_zh": "Plotly 对比了两年来多款大模型在 43 道数据分析测试题上的表现。测试显示 Claude Opus 4.6 与 GPT-5.4 在准确率和运行耗时上均有显著演进。",
+      "title_zh": "Plotly 发布两年来大模型数据分析基准演进报告",
+      "summary_zh": "Plotly 评估了从 2024 年 11 月至 2026 年 3 月期间多款主流大模型在 DataAnalyticsBench 上的表现。测试显示 Claude Opus 4.6 与 GPT-5.4 等前沿模型在数据分析任务上的准确率和成本效益发生了显著变化。",
       "original_en": "Since September we've run every new model through DataAnalyticsBench, our exam of 43 data analysis questions. That told us which model is best today, but not how fast they progressed.",
       "source_platform": "Tech Media",
-      "author_handle": "@Plotly Blog",
+      "author_handle": "@Plotly",
       "image_url": "https://plotly.com/cms/img/-36daoBRuWVWBSyJ_grades-by-season-v9.png?auto=compress&fm=webp",
       "source_url": "https://plotly.com/blog/llm-progress-data-analysis-2024-2026",
-      "published_at": "2026-11-26 05:00",
+      "published_at": "2026-11-25 16:00",
       "tags": [
-        "LLM",
-        "Data Analysis",
-        "Benchmark"
+        "模型评测",
+        "数据分析",
+        "大模型基准"
       ],
-      "model_spec": null
+      "model_spec": {
+        "is_open_weight": false,
+        "context_window": "未知",
+        "api_pricing": "按 OpenRouter 实际调用费率计费",
+        "highlights": "涵盖多代顶尖闭源模型在结构化数据分析上的多维度能力对比"
+      }
     },
     {
       "id": "radar-002",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "SambaNova 与英特尔联合推出异构推理架构方案",
-      "summary_zh": "双方公布了异构推理蓝图，通过组合英特尔 GPU 与 SambaNova RDU 来优化大模型推理。其中 GPU 负责高并行预填充阶段，RDU 负责解码阶段。",
-      "original_en": "SambaNova and Intel Announce Blueprint for Heterogeneous Inference: GPUs For Prefill, SambaNova RDUs for Decode, GPUs handle the highly parallel prefill phase.",
+      "title_zh": "四大科技巨头自研 AI 芯片全面布局以打破英伟达垄断",
+      "summary_zh": "Google、AWS、微软和 Meta 正加速部署自研 AI 硅片以降低 fleet 运营成本并摆脱单一供应商依赖。Google 将 TPU v8 细分为四种系统，AWS 扩展 3nm Trainium3，微软推出大容量内存 Maia 200，Meta 则保持每半年一次的 MTIA 迭代节奏。",
+      "original_en": "Google, AWS, Microsoft, and Meta still buy millions of GPUs. But all four now deploy custom AI silicon to break Nvidia's single vendor monopoly and cut fleet operating costs.",
       "source_platform": "Tech Media",
-      "author_handle": "@Hollow Elm Nook",
+      "author_handle": "@YouTube",
       "image_url": "",
-      "source_url": "https://www.hollowelmnook.space/main/article/582120/Weather-In-London-157c-This-Moment",
-      "published_at": "2026-11-29 05:00",
+      "source_url": "https://www.youtube.com/watch?v=wy2H0gdtgnQ",
+      "published_at": "2026-11-26 08:00",
       "tags": [
-        "AI Chip",
-        "Inference",
-        "Heterogeneous Computing"
+        "AI芯片",
+        "硬件架构",
+        "云计算"
       ],
       "model_spec": null
     },
     {
       "id": "radar-003",
-      "category": "ai_science",
+      "category": "ai_chip",
       "verification": "official",
-      "title_zh": "独立数学家确认 AI 黎曼猜想相关证明有效",
-      "summary_zh": "麻省理工学院等机构的独立数学家成功在 Lean 中独立编译并复核了 Alpöge 的相关证明代码。复核结果表明 Lean 核心验证无误，证实该形式化数学推理的可靠性。",
-      "original_en": "The Lean proof has been compiled and independently rechecked by the Lean kernel with only the three standard axioms. Honestly the chance that anything is fishy here is approximately zero.",
-      "source_platform": "Nature",
-      "author_handle": "@Scientific American",
-      "image_url": "https://static.scientificamerican.com/dam/asset/64e45f50-d1c5-4a9f-ad48-60b52541abcc/riemann-proven.jpg?m=1795211310.647&w=1200",
-      "source_url": "https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest",
-      "published_at": "2026-11-21 05:00",
+      "title_zh": "Revolut 迁移至自研托管开源模型使 AI 编程成本缩减九成",
+      "summary_zh": "金融科技公司 Revolut 将约 2000 名工程师从 Anthropic 的 Claude Code 迁移至其自有服务器上运行的开源模型（如 GLM-5.3 搭配 Nvidia B200），成功将 AI 编程账单削减了大约 90%。",
+      "original_en": "Revolut slashed AI coding costs by 90% after migrating from Anthropic to self-hosted open-weight models. In October 2026 Revolut said it had moved about 2,000 engineers from Claude Code to an open model on its own servers.",
+      "source_platform": "Tech Media",
+      "author_handle": "@TalkMarkets",
+      "image_url": "https://agcoltwfivlzpiwvpapy.supabase.co/storage/v1/object/public/article-images/09e2c4c2-c4a5-460d-a51a-ec8b304ce55e/articles/0dd00f58-dcdb-4ebb-b153-c41c31d8e020/894abb67-b777-4c91-af16-574f6867c222-preferred-thumbnail-crop-v2.png",
+      "source_url": "https://t.co/GOPK0TBleW",
+      "published_at": "2026-11-26 22:40",
       "tags": [
-        "AI Science",
-        "Formal Verification",
-        "Mathematics"
+        "AI芯片",
+        "开源模型",
+        "成本优化"
       ],
       "model_spec": null
     },
     {
       "id": "radar-004",
+      "category": "ai_science",
+      "verification": "preprint",
+      "title_zh": "网传 AI 协助生成黎曼猜想形式化证明引发数学界关注",
+      "summary_zh": "社交与学术平台近期流传 Anthropic 数学研究员 Levent Alpöge 联合 Claude 产出了黎曼猜想及其推广形式的 Lean 形式化证明。尽管该成果在机器校验层面引发轰动，但数学界同行评议和深入理解仍在进行中。",
+      "original_en": "Posts say Anthropic mathematician Levent Alpöge, working with Claude, produced a formal Lean proof of the Riemann hypothesis, reportedly checked by Lean/Mathlib. Mathematicians reportedly say the proof is verified more than understood.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Digg",
+      "image_url": "",
+      "source_url": "https://digg.com/science/mzp8veny",
+      "published_at": "2026-11-29 18:03",
+      "tags": [
+        "AI科学",
+        "形式化数学",
+        "黎曼猜想"
+      ],
+      "model_spec": null
+    },
+    {
+      "id": "radar-005",
+      "category": "ai_science",
+      "verification": "official",
+      "title_zh": "最新研究揭示基础模型规模化对科学发现中的语义压缩与物理准确率影响",
+      "summary_zh": "最新预印本论文探讨了从 7.5M 到 32.8B 参数量级的基础模型在多模态物理、化学模拟中的表征共享。研究表明，随着模型规模突破 4B 至 32B，语义压缩能力显著提升，非污染的三路本性物理准确率大幅跃升。",
+      "original_en": "First, decomposing entropy into syntax and world structure shows why scaling above 4B shifts from formatting to semantic compression. Uncontaminated 3-way constitutive-physics accuracy jumps from 34.6% to 96.7% at 32B.",
+      "source_platform": "arXiv",
+      "author_handle": "@alphaXiv",
+      "image_url": "",
+      "source_url": "https://www.alphaxiv.org/abs/2611.shared-representations-scientific-discovery.pdf",
+      "published_at": "2026-11-29 19:00",
+      "tags": [
+        "AI科学",
+        "基础模型",
+        "物理模拟"
+      ],
+      "model_spec": null
+    },
+    {
+      "id": "radar-006",
+      "category": "ai_science",
+      "verification": "official",
+      "title_zh": "艾伦研究所发布科学界对 AI 代理人责任与协作机制的专项调研",
+      "summary_zh": "艾伦人工智能研究所（Allen AI）发布了关于科学 AI 代理人在研究协作中角色的最新调查报告。报告探讨了科研人员如何看待自动化智能体在面对数学证明、前沿科学发现时的边界与责任归属。",
+      "original_en": "Scientific discovery in the age of artificial intelligence. All P12 source perception of AI issues or these like, you know, math proofs reference a news story that keep coming out with these like Lean verified solutions.",
+      "source_platform": "Official Blog",
+      "author_handle": "@AllenAI",
+      "image_url": "",
+      "source_url": "https://allenai.org/papers/responsible-ai-survey",
+      "published_at": "2026-11-25 16:00",
+      "tags": [
+        "AI科学",
+        "科研代理人",
+        "责任伦理"
+      ],
+      "model_spec": null
+    },
+    {
+      "id": "radar-007",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "Greptile 推出开发者免费额度与初创企业扶持计划",
-      "summary_zh": "Greptile 的 Starter 基础版面向单活跃开发者免费提供每月 50 积分与无限代码库。同时针对符合条件的初创企业提供为期六个月的每月 500 免费积分支持。",
-      "original_en": "The Starter plan is free for one active developer with 50 credits a month and unlimited repositories. Pro has no seat fees. Pre-Series A startups get 500 free credits a month for six months.",
+      "title_zh": "SpaceX 将 Cursor 更名为 Grok Build 并重构底层性能",
+      "summary_zh": "SpaceX 在完成对 Cursor 的收购后正式将其整合进 Grok Build 品牌，并由原工程团队对代码库进行从零开始的重构，重点优化了执行性能并延续了对多模型选择的支持。",
+      "original_en": "SpaceX is bringing Cursor and its existing AI coding products under one name. The company announced on Monday that it will merge Cursor into Grok Build after completing its acquisition of the AI coding company in August.",
       "source_platform": "Tech Media",
-      "author_handle": "@Shattered",
-      "image_url": "https://shattered.io/wp-content/uploads/2026/11/ai-code-review-tools-coderabbit-qodo-greptile-copilot-graphite-24-seat-vs-1-credit-2026-img13.webp",
-      "source_url": "https://shattered.io/ai-code-review-tools-coderabbit-qodo-greptile-copilot-graphite-24-seat-vs-1-credit-2026",
-      "published_at": "2026-11-28 22:55",
+      "author_handle": "@BusinessInsider",
+      "image_url": "https://i.insider.com/6b0df2e3d6c5d341c9b4eaaa?width=1200&format=jpeg",
+      "source_url": "https://www.businessinsider.com/spacex-rebrands-cursor-as-grokbuild-push-to-own-ai-coding-2026-11",
+      "published_at": "2026-12-01 07:08",
       "tags": [
-        "Freebie",
-        "Developer Tools",
-        "Code Review"
+        "开发者福利",
+        "AI编程",
+        "SpaceX"
+      ],
+      "model_spec": null
+    },
+    {
+      "id": "radar-008",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "OpenAI 修复计费折扣失误导致新模型使用额度消耗加快",
+      "summary_zh": "OpenAI 承认此前对 GPT-6.2 Astra 与 Sol 模型应用了错误的计费折扣。在漏洞修复后，用户在执行相同任务时将按标准费率扣除 Token，这意味着大部分用户的使用额度消耗速度将分别加快 40% 和 25%。",
+      "original_en": "The company made a billing mistake that incorrectly discounted GPT-6.2 Astra and Sol earlier this month. Now that it's been fixed, most users can expect to hit their usage limits 40% and 25% faster on Astra and Sol.",
+      "source_platform": "Tech Media",
+      "author_handle": "@BusinessInsider",
+      "image_url": "https://i.insider.com/6b081771d6c5d341c9b4d81b?width=1200&format=jpeg",
+      "source_url": "https://www.businessinsider.com/openai-token-billing-cost-discount-mistake-sol-astra-2026-11",
+      "published_at": "2026-11-26 21:15",
+      "tags": [
+        "开发者福利",
+        "OpenAI",
+        "API计费"
+      ],
+      "model_spec": null
+    },
+    {
+      "id": "radar-009",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "Webz.io 推出暗网监控自助 API 并提供每月免费额度",
+      "summary_zh": "Webz.io 推出了全新的自助式网络安全 API 服务，涵盖域名提及、泄露账户、被盗会话及非人类身份等五大方向。账户每月包含 5 美元的免费 API 额度，供安全团队进行威胁情报检测。",
+      "original_en": "Webz.io's new self-service cyber APIs help organizations find these exposures and investigate the dark-web activity around them. Accounts include $5 in free API credits every month, with pay-as-you-go access.",
+      "source_platform": "Tech Media",
+      "author_handle": "@BleepingComputer",
+      "image_url": "https://www.bleepstatic.com/content/posts/2026/11/26/webz-dark-web-monitoring-apis-v2.jpg",
+      "source_url": "https://www.bleepingcomputer.com/news/security/webzio-launches-self-service-dark-web-apis-with-free-monthly-credits/",
+      "published_at": "2026-11-29 22:20",
+      "tags": [
+        "免费工具",
+        "网络安全",
+        "API福利"
+      ],
+      "model_spec": null
+    },
+    {
+      "id": "radar-010",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "Bluehost 推出集成四大主流大模型的 AI All Access 订阅优惠",
+      "summary_zh": "Bluehost 推出全新订阅服务，在单一控制面板中整合了 ChatGPT、Claude、Gemini 和 Grok 四款主流 AI 模型。相比于单独订阅多款工具，该集成方案为企业和个人用户节省了超过 80 美元的订阅成本。",
+      "original_en": "When you get them all, you can save with Bluehost's AI All Access subscription deal. Complete with ChatGPT, Claude, Gemini, and Grok, it's a savings of over $80 to opt for Bluehost's all-in-one platform.",
+      "source_platform": "Tech Media",
+      "author_handle": "@BusinessInsider",
+      "image_url": "https://i.insider.com/6b0e27e50b69407d788a80f0?width=1200&format=jpeg",
+      "source_url": "https://www.businessinsider.com/guides/deals/bluehost-ai-all-access-subscription-deal-sale-2026-11-30",
+      "published_at": "2026-12-01 09:52",
+      "tags": [
+        "开发者福利",
+        "大模型聚合",
+        "订阅优惠"
       ],
       "model_spec": null
     }
