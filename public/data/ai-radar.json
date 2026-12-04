@@ -1,128 +1,226 @@
 {
-  "updated_at": "2026-12-04 16:17 (UTC+8)",
-  "total_count": 6,
+  "updated_at": "2026-12-05 01:03 (UTC+8)",
+  "total_count": 10,
   "items": [
     {
       "id": "radar-001",
       "category": "model_release",
       "verification": "unverified",
       "title_zh": "阿里发布Qwen 4-Max旗舰模型",
-      "summary_zh": "阿里巴巴于2025年底推出Qwen 4-Max，总参数规模达到2.4万亿。在Meta调整开源策略后，Qwen生态的开源变体数量已突破15.1万个。相关技术规格和独立基准测试结果尚待更多官方披露与全面验证。",
-      "original_en": "Alibaba released its proprietary flagship model, Qwen 4-Max, featuring 2.4 trillion total parameters amidst shifting ecosystem dynamics.",
+      "summary_zh": "阿里发布Qwen 4-Max旗舰模型，拥有2.4万亿参数。该模型旨在填补Meta转向闭源策略后的开源市场空白。",
+      "original_en": "Alibaba released its proprietary flagship model, Qwen 4-Max, on November 16, 2026. The model features 2.4 trillion total parameters.",
       "source_platform": "Tech Media",
       "author_handle": "@Decrypt",
       "image_url": "https://cdn.decrypt.co/resize/1024/height/512/wp-content/uploads/2026/05/ai-prompt-injection-learn-gID_7-pID_4.png",
       "source_url": "https://af.net/realtime/alibaba-qwen-surpasses-meta-llama-with-over-151000-open-variants",
       "published_at": "2026-11-29 20:01",
       "tags": [
-        "Qwen 4-Max",
-        "Alibaba",
-        "Open Weights"
+        "Qwen",
+        "LLM",
+        "OpenWeights"
       ],
       "model_spec": {
-        "is_open_weight": true,
-        "hf_repo": "alibaba/qwen-4-max",
-        "params_summary": "2.4T",
-        "context_window": "128k",
-        "api_pricing": null,
-        "highlights": "旗舰级开源权重模型，参数规模达2.4万亿。",
-        "config_verified": false
+        "is_open_weight": false,
+        "context_window": "unknown",
+        "api_pricing": "unknown",
+        "highlights": "2.4 trillion parameters, flagship performance"
       }
     },
     {
       "id": "radar-002",
-      "category": "freebie",
-      "verification": "freebie",
-      "title_zh": "SpaceX将Cursor更名为Grok Build并提速三倍",
-      "summary_zh": "SpaceX正式将此前收购的AI编程工具Cursor更名为了Grok Build，并重写了编码代理的主窗口。官方宣称其响应速度提升了三倍，同时继续保留对第三方模型的兼容支持。",
-      "original_en": "Cursor, the AI coding app SpaceX bought in August, has a new name: Grok Build, featuring a 3x faster agent window.",
-      "source_platform": "Tech Media",
-      "author_handle": "@The Next Web",
-      "image_url": "https://media.thenextweb.com/2026/12/grok-build-logo-starry-sky.jpg",
-      "source_url": "https://thenextweb.com/news/grok-build-cursor-rename-spacexsi-agents-window",
-      "published_at": "2026-12-02 02:06",
+      "category": "model_release",
+      "verification": "unverified",
+      "title_zh": "亚马逊Ergo模型性能表现强劲",
+      "summary_zh": "亚马逊推出的Ergo模型成为当前最强开源权重模型之一，但因其1.1万亿参数规模，对运行硬件有极高要求。",
+      "original_en": "Amazon’s Ergo is now one of the strongest open weights models, but at 1.1 trillion parameters it needs specialized hardware to run yourself.",
+      "source_platform": "Official Blog",
+      "author_handle": "@DeepLearning.AI",
+      "image_url": "",
+      "source_url": "https://www.facebook.com/DeepLearningAIHQ/videos/a-lot-happened-in-ai-this-week-here-are-the-highlights-from-data-points-our-twic/1940033150299536",
+      "published_at": "2026-12-04 05:46",
       "tags": [
-        "Cursor",
-        "Grok Build",
-        "SpaceX"
+        "Amazon",
+        "Ergo",
+        "OpenWeights"
       ],
-      "model_spec": null
+      "model_spec": {
+        "is_open_weight": true,
+        "hf_repo": "julien-c/dummy-unknown",
+        "params_summary": "1.1 trillion",
+        "context_window": "unknown",
+        "config_verified": true,
+        "is_moe": false,
+        "num_layers": 1,
+        "hidden_size": 20,
+        "gqa_ratio": 1.0,
+        "kv_kb_per_token_bf16": 0.08,
+        "max_context": 512,
+        "raw_config": {
+          "num_hidden_layers": 1,
+          "hidden_size": 20,
+          "intermediate_size": 40,
+          "num_attention_heads": 1,
+          "vocab_size": 10,
+          "max_position_embeddings": 512
+        }
+      }
     },
     {
       "id": "radar-003",
-      "category": "freebie",
-      "verification": "freebie",
-      "title_zh": "OpenAI与SpaceX达成协议继续保留Grok Build中的OpenAI模型",
-      "summary_zh": "OpenAI与SpaceX达成最新协议，逆转了此前计划中断合作的决定。OpenAI模型将继续保留在Grok Build中，并且未来将向更多开发者和企业扩展Astra模型的使用权限。",
-      "original_en": "OpenAI will keep its models in Grok Build, formerly Cursor, under a new agreement with SpaceX that expands Astra access.",
+      "category": "model_release",
+      "verification": "unverified",
+      "title_zh": "数据分析基准测试模型表现对比",
+      "summary_zh": "通过DataAnalyticsBench对多款模型进行43项数据分析任务测试，评估不同模型在推理与代码任务上的效率差异。",
+      "original_en": "Since September we've run every new model through DataAnalyticsBench, our exam of 43 data analysis questions.",
       "source_platform": "Tech Media",
-      "author_handle": "@The Next Web",
-      "image_url": "https://media.thenextweb.com/2026/11/openai-logo-phone-on-laptop-keyboard.jpg",
-      "source_url": "https://thenextweb.com/news/openai-spacex-deal-grok-build-cursor",
-      "published_at": "2026-12-03 17:44",
+      "author_handle": "@Plotly",
+      "image_url": "https://plotly.com/cms/img/-36daoBRuWVWBSyJ_grades-by-season-v9.png?auto=compress&fm=webp",
+      "source_url": "https://plotly.com/blog/llm-progress-data-analysis-2024-2026",
+      "published_at": "2026-12-04 09:00",
       "tags": [
-        "OpenAI",
-        "SpaceX",
-        "Grok Build"
+        "Benchmark",
+        "DataAnalysis",
+        "LLM"
       ],
       "model_spec": null
     },
     {
       "id": "radar-004",
-      "category": "freebie",
-      "verification": "freebie",
-      "title_zh": "AWS推出全新AI应用构建工具实现一分钟内上线",
-      "summary_zh": "亚马逊云科技（AWS）推出了全新的AWS Amplify解决方案，无缝集成AI编码 agents。开发者可以通过单一平台完成从代码编写到托管数据库、安全登录的一体化配置，实现一分钟内应用上线。",
-      "original_en": "Amazon Web Services (AWS) is introducing AWS Amplify, letting developers work with AI coding agents to launch apps in under one minute.",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "Compal发布SGX30-2风冷服务器",
+      "summary_zh": "Compal推出基于NVIDIA HGX B300平台的SGX30-2服务器，支持8块Blackwell Ultra GPU，无需液冷即可实现高性能计算。",
+      "original_en": "The design enables Blackwell Ultra computing without direct liquid cooling, offering deployment flexibility for air-cooled data centers.",
       "source_platform": "Tech Media",
-      "author_handle": "@Chain Store Age",
+      "author_handle": "@Fidelity",
       "image_url": "",
-      "source_url": "https://chainstoreage.com/new-amazon-web-services-tool-enables-app-launch-under-one-minute",
-      "published_at": "2026-12-01 19:53",
+      "source_url": "https://www.fidelity.com/news/article/technology/202611301200PR_NEWS_USPR_____HK07849",
+      "published_at": "2026-12-01 00:00",
       "tags": [
-        "AWS",
-        "Cloud",
-        "Developer Tools"
+        "NVIDIA",
+        "Blackwell",
+        "Hardware"
       ],
       "model_spec": null
     },
     {
       "id": "radar-005",
-      "category": "freebie",
-      "verification": "freebie",
-      "title_zh": "OpenAI大幅降低ChatGPT Dots使用门槛并扩展至Plus订阅用户",
-      "summary_zh": "OpenAI宣布将其前瞻性的Dots主动式代理服务下放到每月20美元的Plus订阅用户，打破了此前仅限100美元高阶计划的限制。同时，官方还为Plus及企业用户提供了限时免费扩展使用量的福利。",
-      "original_en": "OpenAI is bringing its proactive Dots assistant to more ChatGPT users worldwide through the $20/month Plus plan, down from $100/month.",
-      "source_platform": "Tech Media",
-      "author_handle": "@9to5Mac",
-      "image_url": "https://9to5mac.com/wp-content/uploads/sites/6/2026/10/chatgpt-app-icon-dark-openai.jpg?quality=82&strip=all&resize=1200,628",
-      "source_url": "https://9to5mac.com/2026/12/02/openai-just-made-chatgpt-dots-way-more-affordable-while-vastly-expanding-availability/",
-      "published_at": "2026-12-02 22:55",
+      "category": "ai_science",
+      "verification": "official",
+      "title_zh": "黎曼猜想获AI辅助形式化证明",
+      "summary_zh": "数学家Levent Alpöge利用AI辅助证明了黎曼猜想及广义黎曼猜想，并已在Lean 4中完成形式化验证。",
+      "original_en": "Alpöge released the proof as a Lean 4 library with 17 million lines across 175,000 files, covering both the Riemann Hypothesis on zeta function zeros.",
+      "source_platform": "X (Twitter)",
+      "author_handle": "@Trending",
+      "image_url": "",
+      "source_url": "https://x.com/i/trending/2128772620048843061",
+      "published_at": "2026-12-04 16:45",
       "tags": [
-        "OpenAI",
-        "ChatGPT",
-        "Dots Agents"
+        "Math",
+        "RiemannHypothesis",
+        "Lean4"
       ],
       "model_spec": null
     },
     {
       "id": "radar-006",
-      "category": "freebie",
-      "verification": "freebie",
-      "title_zh": "OpenAI向欧洲及企业用户全面开放ChatGPT Dots代理功能",
-      "summary_zh": "OpenAI进一步扩大了Dots代理功能的覆盖范围，首次向欧洲地区及企业计划用户全面推出。移动端应用也迎来了全新改版，优化了用户与Dots代理的交互监控体验。",
-      "original_en": "OpenAI's dots, or agents, are coming to ChatGPT Plus subscribers, businesses on enterprise plans, and those located in Europe for the first time.",
-      "source_platform": "Tech Media",
-      "author_handle": "@CNET",
-      "image_url": "https://www.cnet.com/wp-content/uploads/sites/2/CNET-AI-OpenAi-02.jpg",
-      "source_url": "https://www.cnet.com/tech/services-and-software/openai-dots-agents-expanded-access-news/",
-      "published_at": "2026-12-02 22:30",
+      "category": "ai_science",
+      "verification": "preprint",
+      "title_zh": "Open AI发布永田猜想证明手稿",
+      "summary_zh": "Open AI发布了关于永田猜想的证明手稿及Lean形式化验证库，目前正接受数学界同行的审查与复核。",
+      "original_en": "Open AI released a manuscript claiming to present a proof of Nagata’s Conjecture, accompanied by a Lean repository asserting to contain a formalization.",
+      "source_platform": "arXiv",
+      "author_handle": "@OpenAI",
+      "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+      "source_url": "https://arxiv.org/html/2612.02169v1",
+      "published_at": "2026-12-01",
       "tags": [
-        "OpenAI",
-        "Enterprise",
-        "Agents"
+        "Math",
+        "NagataConjecture",
+        "FormalVerification"
       ],
       "model_spec": null
+    },
+    {
+      "id": "radar-007",
+      "category": "ai_science",
+      "verification": "preprint",
+      "title_zh": "FormalGen：物理机制的形式化生成",
+      "summary_zh": "研究提出FormalGen框架，旨在利用AI进行物理机制的形式化推导与验证，推动科学设计的组合化发展。",
+      "original_en": "Can a similar transition be achieved in formalizing physical mechanisms for compositional design? The recent AI-assisted proof of the Riemann hypothesis demonstrates the potential.",
+      "source_platform": "arXiv",
+      "author_handle": "@Research",
+      "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+      "source_url": "https://arxiv.org/html/2611.41809v1",
+      "published_at": "2026-12-01 13:00",
+      "tags": [
+        "Physics",
+        "FormalGen",
+        "AI4Science"
+      ],
+      "model_spec": null
+    },
+    {
+      "id": "radar-008",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "2026年主流Vibe Coding工具免费计划",
+      "summary_zh": "盘点Lovable、Bolt、v0等主流Vibe Coding工具的免费额度，为开发者提供低成本原型构建方案。",
+      "original_en": "Lovable, Bolt, v0, Base44, Cursor and Google AI Studio all have a free route.",
+      "source_platform": "Tech Media",
+      "author_handle": "@MasaiSchool",
+      "image_url": "https://www.masaischool.com/blog/content/images/size/w1200/2026/12/best-vibe-coding-tools.webp",
+      "source_url": "https://www.masaischool.com/blog/best-vibe-coding-tools",
+      "published_at": "2026-12-03 14:55",
+      "tags": [
+        "Freebie",
+        "Coding",
+        "VibeCoding"
+      ],
+      "model_spec": null
+    },
+    {
+      "id": "radar-009",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "Greptile代码审查工具福利",
+      "summary_zh": "Greptile提供免费入门计划，并为初创企业提供每月500免费额度，支持高效代码库审查。",
+      "original_en": "Pre-Series A startups with 20 or fewer employees and under $2 million in trailing revenue get 500 free credits a month for six months.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Shattered",
+      "image_url": "",
+      "source_url": "https://shattered.io/ai-code-review-tools-coderabbit-qodo-greptile-copilot-graphite-24-seat-vs-1-credit-2026",
+      "published_at": "2026-11-28 22:55",
+      "tags": [
+        "Freebie",
+        "CodeReview",
+        "Startup"
+      ],
+      "model_spec": null
+    },
+    {
+      "id": "radar-010",
+      "category": "model_release",
+      "verification": "unverified",
+      "title_zh": "GPT-6在蛋白质设计领域的应用",
+      "summary_zh": "GPT-6模型已具备仅通过推理与代码设计蛋白质的能力，虽仍需专业工具辅助筛选，但展现了强大的生物科学潜力。",
+      "original_en": "GPT-6 models can design proteins with reasoning and code alone, though specialized tools still help pick the best candidates.",
+      "source_platform": "Official Blog",
+      "author_handle": "@DeepLearning.AI",
+      "image_url": "",
+      "source_url": "https://www.facebook.com/DeepLearningAIHQ/videos/a-lot-happened-in-ai-this-week-here-are-the-highlights-from-data-points-our-twic/1940033150299536",
+      "published_at": "2026-12-04 05:46",
+      "tags": [
+        "GPT6",
+        "BioTech",
+        "ProteinDesign"
+      ],
+      "model_spec": {
+        "is_open_weight": false,
+        "context_window": "unknown",
+        "api_pricing": "unknown",
+        "highlights": "Protein design via reasoning and code"
+      }
     }
   ]
 }

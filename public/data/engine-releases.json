@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04 16:19 (UTC+8)",
+  "updated_at": "2026-12-05 01:06 (UTC+8)",
   "engines": [
     {
       "id": "vllm",
@@ -45,11 +45,11 @@
       "id": "llama-cpp",
       "name": "llama.cpp",
       "repo": "ggml-org/llama.cpp",
-      "latest_version": "v1.1.0",
-      "released_at": "2026-11-26",
+      "latest_version": "v1.1.1",
+      "released_at": "2026-12-04",
       "category": "端侧 / GGUF 引擎",
-      "highlights_zh": "llama.cpp v1.1.0 扩展了多模态音频与新模型支持，升级 GGML 至 v1.1.1，重构批处理与量化 API 并优化服务端调度。",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.0"
+      "highlights_zh": "llama.cpp v1.1.1升级ggml至v1.2.0，新增多款大模型支持，重构批处理API，并优化了服务端工具与缓存机制。",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1"
     },
     {
       "id": "nano-vllm",
