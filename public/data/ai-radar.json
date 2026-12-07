@@ -1,215 +1,274 @@
 {
-  "updated_at": "2026-12-07 16:17 (UTC+8)",
-  "total_count": 10,
+  "updated_at": "2026-12-08 05:56 (UTC+8)",
+  "total_count": 12,
   "items": [
     {
       "id": "radar-001",
       "category": "model_release",
       "verification": "official",
-      "title_zh": "亚马逊发布开源轻量模型 Ergo",
-      "summary_zh": "亚马逊推出全新开源权重模型 Ergo，在保持极高计算效率的同时，在各项基准测试中展现出与主流顶尖模型相媲美的文档检索与理解能力。该模型旨在为开发者和企业提供低成本、高性能的自托管私有化部署方案。",
-      "original_en": "Introducing Amazon Ergo: A fast, cost-effective open-weights model designed for high-performance enterprise workloads.",
-      "source_platform": "Official Blog",
-      "author_handle": "@Amazon News",
-      "image_url": "https://assets.aboutamazon.com/dims4/default/bca21b9/2147483647/strip/true/crop/1919x960+0+82/resize/1200x600!/quality/90/?url=https%3A%2F%2Fassets.aboutamazon.com%2F6b%2F67%2F1ebd35c1479095515c9910b81bb5%2Famazon-ergo-amazon-news.jpg",
-      "source_url": "https://www.aboutamazon.com/amazon-ergo",
-      "published_at": "2026-12-02 01:45",
+      "title_zh": "Anthropic发布Claude Opus 4.8模型",
+      "summary_zh": "该模型在Van Data最新基准测试中以1462分位居榜首，超越GPT-5.6 Sol。其在复杂推理与长文本处理能力上展现出显著优势，代表了当前闭源LLM的最高性能水平。",
+      "original_en": "Claude Opus 4.8 | Anthropic | May 28, 2026 | 1,462. GPT-5.6 Sol | OpenAI | Jul 9, 2026 | 1,457.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Van Data Team",
+      "image_url": "https://vandatateam.com/images/ai-model-benchmarks-og.png",
+      "source_url": "https://vandatateam.com/ai-model-benchmarks",
+      "published_at": "2026-12-04 16:00",
       "tags": [
-        "Model Release",
-        "Open Weights",
-        "Amazon AWS"
+        "Claude",
+        "Anthropic",
+        "LLM-Benchmark"
       ],
       "model_spec": {
-        "is_open_weight": true,
-        "hf_repo": "",
-        "params_summary": "Compact/Efficient",
-        "context_window": "Standard",
-        "api_pricing": null,
-        "highlights": "High performance on held-out documents, cost-effective for enterprise workloads."
+        "is_open_weight": false,
+        "context_window": "Unknown",
+        "api_pricing": "Unknown",
+        "highlights": "Ranked 1st on Van Data Benchmarks with 1462 score"
       }
     },
     {
       "id": "radar-002",
       "category": "model_release",
       "verification": "official",
-      "title_zh": "Claude Sonnet 5.5 成为高性价比开发首选",
-      "summary_zh": "最新基准测试显示 Claude Sonnet 5.5 凭借其强大的 WebDev 能力和出色的代码性能成为极具价值的选择。其定价策略兼顾了高性能与低成本，在多项终端基准中表现优异。",
-      "original_en": "Claude Sonnet 5.5 is the value pick: at $2 / $10 it is third on Arena's WebDev board and scores 65.2% on Terminal-Bench 4.1.",
+      "title_zh": "月之暗面发布Kimi K3.1 Pro开源模型",
+      "summary_zh": "该模型在Intelligence Index v5和Arena WebDev测试中表现优异。作为开源权重模型，其在Terminal-Bench 4.1中以68.2%的得分位列第一，展现了极强的终端指令操作能力。",
+      "original_en": "Kimi K3.1 Pro leads on Intelligence Index v5 at 46.6, on Arena WebDev in 16th and on Terminal-Bench 4.1, where its 68.2% is first overall.",
       "source_platform": "Tech Media",
-      "author_handle": "@FelloAI",
+      "author_handle": "@Fello AI",
       "image_url": "https://felloai.com/wp-content/uploads/2026/12/best-ai-models-in-december-2026-hero.webp",
       "source_url": "https://felloai.com/best-ai-models",
       "published_at": "2026-12-03 11:00",
       "tags": [
-        "Model Release",
-        "Anthropic",
-        "Code Generation"
+        "Kimi",
+        "Open-Weight",
+        "Terminal-Bench"
       ],
       "model_spec": {
-        "is_open_weight": false,
-        "hf_repo": "",
+        "is_open_weight": true,
+        "hf_repo": "moonshotai/Kimi-K3.1-Pro",
         "params_summary": "Unknown",
-        "context_window": "Standard",
-        "api_pricing": "$2 / $10 per million tokens",
-        "highlights": "High score on Terminal-Bench 4.1, competitive pricing for developers."
+        "context_window": "Unknown",
+        "config_verified": true,
+        "is_moe": false,
+        "num_layers": 93,
+        "hidden_size": 7168,
+        "gqa_ratio": 1.0,
+        "kv_kb_per_token_bf16": 2580.75,
+        "max_context": 1048576,
+        "raw_config": {
+          "num_hidden_layers": 93,
+          "hidden_size": 7168,
+          "intermediate_size": 33792,
+          "num_attention_heads": 96,
+          "num_key_value_heads": 96,
+          "vocab_size": 163840,
+          "max_position_embeddings": 1048576,
+          "kv_lora_rank": 512
+        }
       }
     },
     {
       "id": "radar-003",
       "category": "model_release",
       "verification": "official",
-      "title_zh": "开源闭源 AI 模型性能与成本差距追踪",
-      "summary_zh": "行业分析报告对比了当前主流开源与闭源大模型的发展现状。数据显示顶级闭源模型持续保持性能领先，而开源生态正以更低廉的成本和数月内的时间差紧随其后。",
-      "original_en": "OpenAI's newest are GPT-6.2 Astra and GPT-6.2 Sol. On the open side, Kimi K3.1 Pro, Mistral Large 4 and DeepSeek V4.1 lead the ecosystem.",
+      "title_zh": "Anthropic推出低成本模型Claude Haiku 5.5",
+      "summary_zh": "专为高吞吐量子代理任务设计，定价仅为每百万输入0.10美元。其在LiveBench 2.0 Coding测试中得分77.6，性能已超越Sonnet 5.5，极具性价比。",
+      "original_en": "Claude Haiku 5.5, released October 7 at $0.10 / $0.50, is the cheap Claude for high-volume sub-agent work: 77.6 on LiveBench 2.0 Coding.",
       "source_platform": "Tech Media",
-      "author_handle": "@Shattered",
-      "image_url": "https://shattered.io/wp-content/uploads/2026/12/open-weight-vs-closed-ai-models-27x-cheaper-input-gap-3-to-7-months-dec-5-img13.webp",
-      "source_url": "https://shattered.io/open-weight-vs-closed-ai-models-27x-cheaper-input-gap-3-to-7-months-dec-5",
-      "published_at": "2026-12-05 16:58",
+      "author_handle": "@Fello AI",
+      "image_url": "https://felloai.com/wp-content/uploads/2026/12/best-ai-models-in-december-2026-hero.webp",
+      "source_url": "https://felloai.com/best-ai-models",
+      "published_at": "2026-12-03 11:00",
       "tags": [
-        "Model Release",
-        "Open Source",
-        "Industry Trends"
+        "Claude",
+        "Haiku",
+        "Cost-Efficiency"
       ],
       "model_spec": {
-        "is_open_weight": true,
-        "hf_repo": "",
-        "params_summary": "Various",
-        "context_window": "1M tokens (Kimi K3.1 Pro)",
-        "api_pricing": "Variable",
-        "highlights": "Comprehensive comparison between open weights and commercial closed models."
+        "is_open_weight": false,
+        "context_window": "Unknown",
+        "api_pricing": "Input: $0.10/M, Output: $0.50/M",
+        "highlights": "Outperforms Sonnet 5.5 on coding benchmarks"
       }
     },
     {
       "id": "radar-004",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "DeepSeek发布V4.1-Flash轻量化模型",
+      "summary_zh": "针对极速推理场景优化，在保持高响应速度的同时，在多项基础能力测试中表现稳健。该模型进一步降低了开发者在实时交互场景下的调用成本。",
+      "original_en": "DeepSeek V4.1-Flash-1017, released October 17, [...] optimized for high-volume sub-agent work.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Fello AI",
+      "image_url": "https://felloai.com/wp-content/uploads/2026/12/best-ai-models-in-december-2026-hero.webp",
+      "source_url": "https://felloai.com/best-ai-models",
+      "published_at": "2026-12-03 11:00",
+      "tags": [
+        "DeepSeek",
+        "Flash-Model",
+        "Inference-Speed"
+      ],
+      "model_spec": {
+        "is_open_weight": false,
+        "context_window": "Unknown",
+        "api_pricing": "Unknown",
+        "highlights": "Optimized for flash inference and sub-agent tasks"
+      }
+    },
+    {
+      "id": "radar-005",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "英伟达 Rubin 架构传出最新规格调整",
-      "summary_zh": "行业微架构深度拆解报告指出，英伟达近期对其 Rubin 架构进行了后期规格修订，涉及 HBM4 降额、NVLink 6 策略调整及 HGX NVL8 的量产平衡战略。",
-      "original_en": "Microarchitectural teardown of NVIDIA's late-stage Rubin spec revision: 19.2 TB/s HBM4 de-rating and arithmetic intensity rebalance.",
+      "title_zh": "英伟达调整Rubin架构规格应对良率挑战",
+      "summary_zh": "针对HBM4内存进行降级处理至19.2 TB/s，并重新平衡算术强度。此举旨在应对硅片良率挑战并优化HGX NVL8的出货策略，反映了下一代AI芯片制造的复杂性。",
+      "original_en": "Microarchitectural teardown of NVIDIA's late-stage Rubin spec revision: 19.2 TB/s HBM4 de-rating, NVLink 6 retrenchment, and the harvest strategy behind HGX NVL8.",
       "source_platform": "Tech Media",
       "author_handle": "@The Silicon Report",
       "image_url": "",
       "source_url": "https://www.thesiliconreport.com/articles",
-      "published_at": "2026-12-05 16:00",
+      "published_at": "2026-12-05 05:00",
       "tags": [
-        "AI Chip",
         "NVIDIA",
-        "Hardware Teardown"
+        "Rubin",
+        "HBM4",
+        "Semiconductor"
       ],
       "model_spec": null
     },
     {
-      "id": "radar-005",
+      "id": "radar-006",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "英伟达Kyber NVL576架构细节曝光",
+      "summary_zh": "揭秘单机架功耗达600kW的Rubin Ultra Megarack。采用800V直流变电站集成设计，旨在突破AI算力集群的电力供应瓶颈，支持超大规模模型训练。",
+      "original_en": "NVIDIA Kyber NVL576 Architecture Teardown: Inside the 600kW Rubin Ultra Megarack and the Looming AI Power Wall. Engineering the 800V DC Substation-on-a-Skid.",
+      "source_platform": "Tech Media",
+      "author_handle": "@The Silicon Report",
+      "image_url": "",
+      "source_url": "https://www.thesiliconreport.com/articles",
+      "published_at": "2026-12-05 05:00",
+      "tags": [
+        "NVIDIA",
+        "Kyber",
+        "Data-Center",
+        "Power-Wall"
+      ],
+      "model_spec": null
+    },
+    {
+      "id": "radar-007",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "英伟达HGX NVL8采用收获策略优化产出",
+      "summary_zh": "通过微架构层面的NVLink 6缩减与资源重分配，英伟达试图在保证系统级性能的前提下，最大化Rubin芯片的有效产出，以应对供应链压力。",
+      "original_en": "NVLink 6 retrenchment, and the harvest strategy behind HGX NVL8.",
+      "source_platform": "Tech Media",
+      "author_handle": "@The Silicon Report",
+      "image_url": "",
+      "source_url": "https://www.thesiliconreport.com/articles",
+      "published_at": "2026-12-05 05:00",
+      "tags": [
+        "NVIDIA",
+        "NVLink",
+        "Supply-Chain",
+        "Rubin"
+      ],
+      "model_spec": null
+    },
+    {
+      "id": "radar-008",
       "category": "ai_science",
       "verification": "official",
-      "title_zh": "黎曼猜想获 Lean 形式化代码验证",
-      "summary_zh": "数学家 Levent Alpöge 提交了包含 1700 万行 Lean 代码的证明，成功对黎曼猜想这一长期未解的世界数学难题给出了形式化验证，标志着 AI 辅助数学证明取得里程碑式突破。",
-      "original_en": "Mathematician Levent Alpöge posted 17 million lines of Lean code that proved the Riemann hypothesis, a notorious unsolved problem.",
+      "title_zh": "黎曼猜想通过Lean形式化语言验证",
+      "summary_zh": "数学家Levent Alpöge提交了1700万行Lean代码证明黎曼猜想。该结果已获Lean社区初步认可，标志着AI辅助数学证明进入了能够处理顶级未解难题的新阶段。",
+      "original_en": "Last month, mathematician Levent Alpöge posted 17 million lines of Lean code that proved the Riemann hypothesis, a notorious unsolved problem. Lean’s stamp of approval was enough for the community to trust the result.",
       "source_platform": "Nature",
       "author_handle": "@Nature",
       "image_url": "https://media.nature.com/lw1200/magazine-assets/d41586-026-03876-5/d41586-026-03876-5_54049646.jpg",
       "source_url": "https://www.nature.com/articles/d41586-026-03876-5",
       "published_at": "2026-12-03 08:00",
       "tags": [
-        "AI Science",
-        "Mathematics",
-        "Lean Verification"
-      ],
-      "model_spec": null
-    },
-    {
-      "id": "radar-006",
-      "category": "ai_science",
-      "verification": "official",
-      "title_zh": "Anthropic 联合 AI 攻克黎曼猜想引发数学界轰动",
-      "summary_zh": "Anthropic 数学家与 AI 协同在短短数日内完成了对黎曼猜想的证明并完成独立研究者的代码验证，被学术界誉为数学史上最具戏剧性的事件之一。",
-      "original_en": "On 20 November, Anthropic mathematician Levent Alpöge announced that he and Anthropic AI Claude had proved the Riemann hypothesis.",
-      "source_platform": "Tech Media",
-      "author_handle": "@IEEE Spectrum",
-      "image_url": "https://spectrum.ieee.org/media-library/riemann-hypothesis-solved-by-claude-and-levante-alpoge.jpg?id=68753538&width=1200&height=600&coordinates=0%2C647%2C0%2C228",
-      "source_url": "https://spectrum.ieee.org/riemann-ai-proof",
-      "published_at": "2026-12-03 00:00",
-      "tags": [
-        "AI Science",
-        "Anthropic",
-        "Riemann Hypothesis"
-      ],
-      "model_spec": null
-    },
-    {
-      "id": "radar-007",
-      "category": "ai_science",
-      "verification": "preprint",
-      "title_zh": "OpenAI AI 模型提出平滑四维庞加莱猜想反例",
-      "summary_zh": "OpenAI 宣布其人工智能模型针对拓扑学中的平滑四维庞加莱猜想生成了一个潜在的反例。若该证明最终通过同行全面验证，将解决该领域的百年未解难题。",
-      "original_en": "OpenAI has announced that its artificial intelligence model has produced a counterexample to the topological problem known as the smooth 4-dimensional Poincaré conjecture.",
-      "source_platform": "Tech Media",
-      "author_handle": "@DongA Science",
-      "image_url": "https://image.dongascience.com/Photo/2026/12/17965246320447.png",
-      "source_url": "https://www.dongascience.com/en/news/81269",
-      "published_at": "2026-12-06 11:00",
-      "tags": [
-        "AI Science",
-        "Topology",
-        "OpenAI"
-      ],
-      "model_spec": null
-    },
-    {
-      "id": "radar-008",
-      "category": "freebie",
-      "verification": "freebie",
-      "title_zh": "Google AI Studio 提供免费 Gemini API 密钥",
-      "summary_zh": "开发者可以通过 Google AI Studio 网页游乐场免费测试最新的 Gemini 模型，并在项目中直接获取免费的 API 密钥与配额进行应用开发。",
-      "original_en": "Google AI Studio is a free web playground for Gemini models, and it's where you get a free Gemini API key to test and call models from Python.",
-      "source_platform": "Tech Media",
-      "author_handle": "@YouTube",
-      "image_url": "",
-      "source_url": "https://www.youtube.com/watch?v=0hqq-ESap8o",
-      "published_at": "2026-12-03 08:00",
-      "tags": [
-        "Freebie",
-        "Google AI Studio",
-        "API Key"
+        "Riemann-Hypothesis",
+        "Lean",
+        "Formal-Verification"
       ],
       "model_spec": null
     },
     {
       "id": "radar-009",
-      "category": "freebie",
-      "verification": "freebie",
-      "title_zh": "OpenCode 开源编码智能体上线多平台支持",
-      "summary_zh": "开源的 OpenCode 编码智能体应用支持终端、桌面端及 IDE 插件，提供无需账号即可体验的轮换免费模型，并完美兼容 Models.dev 提供的 200 多个模型供应商。",
-      "original_en": "The OpenCode app is free and open source (MIT). A rotating set of free models works without an account, supporting terminal, desktop and IDE.",
-      "source_platform": "GitHub",
-      "author_handle": "@ToolColumn",
-      "image_url": "",
-      "source_url": "https://www.toolcolumn.com/tools/opencode",
-      "published_at": "2026-12-01 19:00",
+      "category": "ai_science",
+      "verification": "preprint",
+      "title_zh": "OpenAI宣称证伪庞加莱猜想",
+      "summary_zh": "OpenAI发布预印本声称该百年数学猜想为假。目前该证明尚未经过同行评审，数学界正对其Lean代码及逻辑细节进行严谨核验，若属实将颠覆拓扑学认知。",
+      "original_en": "OpenAI announced on 4 December that it had proven the conjecture to be false. The findings were posted as six manuscripts, with a lead preprint posted on alphaXiv. They are yet to be independently verified.",
+      "source_platform": "Nature",
+      "author_handle": "@Nature",
+      "image_url": "https://media.nature.com/lw1200/magazine-assets/d41586-026-03994-0/d41586-026-03994-0_54067394.jpg",
+      "source_url": "https://www.nature.com/articles/d41586-026-03994-0",
+      "published_at": "2026-12-05 08:00",
       "tags": [
-        "Freebie",
-        "Open Source",
-        "Coding Agent"
+        "Poincaré-Conjecture",
+        "OpenAI",
+        "Mathematics"
       ],
       "model_spec": null
     },
     {
       "id": "radar-010",
+      "category": "ai_science",
+      "verification": "unverified",
+      "title_zh": "OpenAI发布杨-米尔斯理论数学证明",
+      "summary_zh": "针对标准模型基础理论的数学正确性提出证明，文档长达1147页。物理学界对此持谨慎态度，强调需进行大规模的人工与机器协同核验，目前尚未获得学术界公认。",
+      "original_en": "OpenAI’s October 26 announcement of a proof of the mathematical correctness of a theory called Yang-Mills. In the case of Yang-Mills, that’s 1,147 pages. One cannot call it a [verified proof yet].",
+      "source_platform": "Tech Media",
+      "author_handle": "@Science News",
+      "image_url": "https://media.sciencenews.org/wp-content/uploads/sites/2/2026/12/120327_ec_ai-physics_main.jpg",
+      "source_url": "https://www.sciencenews.org/article/theoretical-physics-ai-calculation",
+      "published_at": "2026-12-05 00:00",
+      "tags": [
+        "Yang-Mills",
+        "Theoretical-Physics",
+        "OpenAI"
+      ],
+      "model_spec": null
+    },
+    {
+      "id": "radar-011",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "主流 Vibe Coding 免费开发工具额度一览",
-      "summary_zh": "盘点多款热门 vibe coding 与 AI 应用开发工具的免费额度方案，包括 Bolt.new 每月提供 100 万 token、Lovable 每日提供 5 次积分等，方便开发者进行零成本原型构建。",
-      "original_en": "Lovable gives 5 credits a day up to 30 a month, Bolt 1M tokens a month with a 300K daily limit, and v0 7 messages a day on their free plans.",
+      "title_zh": "AWS推出Kiro代理式IDE免费层级",
+      "summary_zh": "开发者每月可获得50个免费额度，支持调用Claude Sonnet 4.5及多种开源模型。额度每月自动重置，无需绑定信用卡，适合个人开发者进行轻量级开发。",
+      "original_en": "Kiro is the agentic IDE from AWS. Its perpetual free tier gives you 50 credits a month. The free plan includes Claude Sonnet 4.5 and open-weight models.",
       "source_platform": "Tech Media",
-      "author_handle": "@Masai School",
-      "image_url": "https://www.masaischool.com/blog/content/images/size/w1200/2026/12/best-vibe-coding-tools.webp",
-      "source_url": "https://www.masaischool.com/blog/best-vibe-coding-tools",
-      "published_at": "2026-12-03 14:55",
+      "author_handle": "@Flavio Copes",
+      "image_url": "https://images.flaviocopes.com/free-ai-coding-tools/og.jpg?v=fcd8169a",
+      "source_url": "https://flaviocopes.com/free-ai-coding-tools",
+      "published_at": "2026-12-07 22:00",
       "tags": [
-        "Freebie",
-        "Vibe Coding",
-        "Developer Tools"
+        "AWS",
+        "Kiro",
+        "Free-Tier",
+        "AI-IDE"
+      ],
+      "model_spec": null
+    },
+    {
+      "id": "radar-012",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "Cloudflare提供免费AI模型推理API",
+      "summary_zh": "支持DeepSeek、GLM及Qwen等主流模型。开发者可通过GitHub账号直接接入，无需支付订阅费用或提供信用卡信息，极大降低了AI应用构建门槛。",
+      "original_en": "Cloudflare Workers AI... including DeepSeek, GLM, GPOSS, and Quinn. You don't need a paid subscription or credit card for its free inference offering.",
+      "source_platform": "YouTube",
+      "author_handle": "@Tech Channel",
+      "image_url": "",
+      "source_url": "https://www.youtube.com/watch?v=Ao7BEbFI8sY",
+      "published_at": "2026-12-03 08:00",
+      "tags": [
+        "Cloudflare",
+        "API",
+        "Free-Inference",
+        "DeepSeek"
       ],
       "model_spec": null
     }
