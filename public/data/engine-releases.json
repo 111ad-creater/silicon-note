@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-08 16:18 (UTC+8)",
+  "updated_at": "2026-12-09 04:34 (UTC+8)",
   "engines": [
     {
       "id": "vllm",
       "name": "vLLM",
       "repo": "vllm-project/vllm",
-      "latest_version": "v0.34.0",
-      "released_at": "2026-11-16",
+      "latest_version": "v0.35.0",
+      "released_at": "2026-12-08",
       "category": "通用推理引擎",
-      "highlights_zh": "v0.34.0 废弃旧版 Runner 并默认启用动态 KV 缓存，结合块大小调整与硬件优化，显著提升了吞吐量与长提示词首字延迟。",
-      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0"
+      "highlights_zh": "vLLM v0.35.0 增加了多款新模型支持，升级了 Python 与主流硬件驱动，并大幅提升了英伟达平台推理性能。",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
     },
     {
       "id": "sglang",
