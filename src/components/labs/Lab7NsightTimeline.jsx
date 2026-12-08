@@ -224,7 +224,7 @@ export default function Lab7NsightTimeline({ preset, presetNonce }) {
               className={`text-left p-4 rounded-2xl border transition-all ${
                 selected
                   ? 'border-sky-400 bg-sky-500/10 shadow-sm'
-                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/90 hover:border-sky-400/40'
+                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-surface hover:border-sky-400/40'
               }`}
             >
               <div className="flex items-center justify-between gap-2 mb-1.5">
@@ -244,7 +244,7 @@ export default function Lab7NsightTimeline({ preset, presetNonce }) {
       </div>
 
       {/* Main Nsight Systems Dark Timeline Frame */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95 p-5 sm:p-6 space-y-5 shadow-sm">
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-5 shadow-sm">
         {/* Top Header + Fix Switch */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
           <div className="space-y-1">
@@ -330,7 +330,7 @@ export default function Lab7NsightTimeline({ preset, presetNonce }) {
         </div>
 
         {/* Nsight Dark Timeline Viewer */}
-        <div className="rounded-xl bg-[#050811] border border-slate-800 p-4 sm:p-5 space-y-4 overflow-x-auto">
+        <div className="rounded-xl bg-term border border-slate-800 p-4 sm:p-5 space-y-4 overflow-x-auto">
           <div className="min-w-[540px] space-y-3">
             {/* Time Ruler */}
             <div className="grid grid-cols-12 items-center gap-3 pb-2 border-b border-slate-800/90">

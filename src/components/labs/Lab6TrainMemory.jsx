@@ -174,7 +174,7 @@ export default function Lab6TrainMemory({ preset, presetNonce }) {
   return (
     <div className="grid lg:grid-cols-12 gap-6 items-start">
       {/* Left Control Panel */}
-      <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95 p-5 sm:p-6 space-y-5 shadow-sm">
+      <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-5 shadow-sm">
         <div className="flex items-center gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
           <Sliders className="w-4 h-4 text-sky-400" />
           <h2 className="font-bold text-base text-slate-900 dark:text-white">
@@ -317,7 +317,7 @@ export default function Lab6TrainMemory({ preset, presetNonce }) {
           className={`rounded-2xl border p-5 sm:p-6 space-y-5 transition-all ${
             sim.isOOM
               ? 'border-rose-500 bg-rose-500/5 shadow-glow-oom'
-              : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95 shadow-sm'
+              : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-surface shadow-sm'
           }`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -359,7 +359,7 @@ export default function Lab6TrainMemory({ preset, presetNonce }) {
           )}
 
           {/* Stacked Bar Plot with 80GB Dashed Line */}
-          <div className="relative rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#060A13] px-4 sm:px-8 pt-6 pb-4">
+          <div className="relative rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-well px-4 sm:px-8 pt-6 pb-4">
             {/* 80GB Red Threshold Line mapped to the 256px (h-64) bar area */}
             <div className="relative flex items-end justify-around gap-6">
               {/* Red 80GB dashed line across the 64-unit bar zone */}

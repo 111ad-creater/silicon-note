@@ -5,6 +5,7 @@ import DocsPage from './pages/DocsPage';
 import LabPage from './pages/LabPage';
 import BenchmarksPage from './pages/BenchmarksPage';
 import GlossaryPage from './pages/GlossaryPage';
+import ResourcesPage from './pages/ResourcesPage';
 import CampusPage from './pages/CampusPage';
 import AiRadarPage from './pages/AiRadarPage';
 import PortfolioView from './components/PortfolioView';
@@ -14,6 +15,8 @@ import WrongQuestionsModal from './components/WrongQuestionsModal';
 import DataBackupModal from './components/DataBackupModal';
 import { CURRICULUM_STAGES } from './data/curriculum';
 import { loadWrongBook, recordDailyActivity } from './utils/activityStore';
+import { getTrackEntryLesson, DEPTH_FILTERS } from './utils/depth';
+import { normalizeSafeUrl } from './utils/resourcesStorage';
 import {
   normalizeLabId,
   parseInitialRouteFromUrl,
@@ -21,16 +24,23 @@ import {
 } from './data/labCatalog';
 
 const STORAGE_THEME_KEY = 'silicon-note-theme';
-const STORAGE_PROGRESS_KEY = 'silicon-note-completed-lessons-v3';
-
-const ALL_POPULATED_LESSON_IDS = CURRICULUM_STAGES.flatMap((stage) =>
-  stage.lessons.filter((l) => l.blocks && l.blocks.length > 0).map((l) => l.id)
-);
+const STORAGE_PROGRESS_KEY = 'silicon-note-completed-lessons-v4';
+const LEGACY_STORAGE_PROGRESS_KEY = 'silicon-note-completed-lessons-v3';
+const LEGACY_V3_ALL_COUNT = 51;
+const TOTAL_LESSON_COUNT = CURRICULUM_STAGES.reduce((acc, s) => acc + s.lessons.length, 0);
 
 export default function App() {
   const [initialRoute] = useState(() => parseInitialRouteFromUrl());
   const [activePage, setActivePage] = useState(initialRoute.page || 'home');
-  const [activeLessonId, setActiveLessonId] = useState(initialRoute.lessonId || '1.1');
+  const [activeLessonId, setActiveLessonId] = useState(initialRoute.lessonId || '0.1');
+  const [activeDepthFilter, setActiveDepthFilter] = useState(() => {
+    try {
+      const d = new URLSearchParams(window.location.search).get('depth');
+      return DEPTH_FILTERS.includes(d) ? d : 'all';
+    } catch {
+      return 'all';
+    }
+  });
   const [activeLab, setActiveLab] = useState(initialRoute.activeLab || 'lab1');
   const [labPreset, setLabPreset] = useState(initialRoute.preset || null);
   const [labPresetNonce, setLabPresetNonce] = useState(initialRoute.preset ? 1 : 0);
@@ -43,6 +53,8 @@ export default function App() {
   const [wrongCount, setWrongCount] = useState(() => loadWrongBook().length);
   const [benchmarksInitTab, setBenchmarksInitTab] = useState(null);
   const [benchmarksTabNonce, setBenchmarksTabNonce] = useState(0);
+  const [focusedResourceId, setFocusedResourceId] = useState(null);
+  const [docsLensReq, setDocsLensReq] = useState(null);
 
   const [isDark, setIsDark] = useState(() => {
     try {
@@ -60,9 +72,21 @@ export default function App() {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed)) return parsed;
       }
-      return ALL_POPULATED_LESSON_IDS;
+      const legacy = localStorage.getItem(LEGACY_STORAGE_PROGRESS_KEY);
+      if (legacy) {
+        const parsedLegacy = JSON.parse(legacy);
+        if (
+          Array.isArray(parsedLegacy) &&
+          parsedLegacy.length > 0 &&
+          parsedLegacy.length < LEGACY_V3_ALL_COUNT &&
+          parsedLegacy.length < TOTAL_LESSON_COUNT
+        ) {
+          return parsedLegacy;
+        }
+      }
+      return [];
     } catch {
-      return ALL_POPULATED_LESSON_IDS;
+      return [];
     }
   });
 
@@ -118,6 +142,9 @@ export default function App() {
 
   const handleNavigate = (pageId) => {
     setPortfolioMode(false);
+    if (pageId !== 'resources') {
+      setFocusedResourceId(null);
+    }
     setActivePage(pageId);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -139,36 +166,80 @@ export default function App() {
     [handleOpenLab]
   );
 
-  const handleSpotlightSelect = useCallback((payload) => {
-    if (!payload) return;
-    setPortfolioMode(false);
-    if (payload.page === 'docs' && payload.lessonId) {
-      setActiveLessonId(payload.lessonId);
-      setActivePage('docs');
-    } else if (payload.page === 'benchmarks') {
-      if (payload.tab) {
-        setBenchmarksInitTab(payload.tab);
-        setBenchmarksTabNonce((n) => n + 1);
+  const handleSpotlightSelect = useCallback(
+    (payload) => {
+      if (!payload) return;
+      if (payload.externalUrl && payload.openExternal) {
+        const safe = normalizeSafeUrl(payload.externalUrl);
+        if (safe.ok) {
+          window.open(safe.url, '_blank', 'noopener,noreferrer');
+        }
+        return;
       }
-      setActivePage('benchmarks');
-    } else if (payload.page) {
-      setActivePage(payload.page);
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+      setPortfolioMode(false);
+      if (payload.page === 'docs' && payload.lessonId) {
+        setActiveDepthFilter('all');
+        setActiveLessonId(payload.lessonId);
+        if (payload.readingLens) {
+          try {
+            localStorage.setItem('silicon-note-reading-lens-v1', payload.readingLens);
+          } catch {
+            // ignore storage errors
+          }
+          setDocsLensReq({ lens: payload.readingLens, nonce: Date.now() });
+        }
+        setActivePage('docs');
+      } else if (payload.page === 'lab' && payload.labId) {
+        handleOpenLab(payload.labId, payload.preset || null);
+        return;
+      } else if (payload.page === 'benchmarks') {
+        if (payload.tab) {
+          setBenchmarksInitTab(payload.tab);
+          setBenchmarksTabNonce((n) => n + 1);
+        }
+        setActivePage('benchmarks');
+      } else if (payload.page === 'resources') {
+        setFocusedResourceId(payload.resourceId || null);
+        setActivePage('resources');
+      } else if (payload.page) {
+        setFocusedResourceId(null);
+        setActivePage(payload.page);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [handleOpenLab]
+  );
 
   const handleSelectLabTab = useCallback((labId) => {
     setActiveLab(normalizeLabId(labId));
     setLabPreset(null);
   }, []);
 
+  const handleOpenDepth = useCallback(
+    (depthId = 'all', preferredLessonId = null, options = null) => {
+      const safeDepth = DEPTH_FILTERS.includes(depthId) ? depthId : 'all';
+      const keepAll = Boolean(options?.keepAllFilter);
+      setPortfolioMode(false);
+      setActiveDepthFilter(keepAll ? 'all' : safeDepth);
+      const targetId =
+        preferredLessonId ||
+        (safeDepth === 'all' ? '0.1' : getTrackEntryLesson(safeDepth, completedLessons));
+      setActiveLessonId(targetId);
+      setActivePage('docs');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [completedLessons]
+  );
+
   const handleStartLessonOne = () => {
-    setActiveLessonId('1.1');
+    setActiveDepthFilter('all');
+    setActiveLessonId('0.1');
     setActivePage('docs');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleOpenStage = (stage, preferredLessonId) => {
+    setActiveDepthFilter('all');
     if (preferredLessonId) {
       setActiveLessonId(preferredLessonId);
     } else if (stage.lessons && stage.lessons.length > 0) {
@@ -178,11 +249,20 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleOpenLesson = (lessonId) => {
+  const handleOpenLesson = useCallback((lessonId, options = null) => {
+    setActiveDepthFilter('all');
     setActiveLessonId(lessonId);
+    if (options?.readingLens) {
+      try {
+        localStorage.setItem('silicon-note-reading-lens-v1', options.readingLens);
+      } catch {
+        // ignore storage errors
+      }
+      setDocsLensReq({ lens: options.readingLens, nonce: Date.now() });
+    }
     setActivePage('docs');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  }, []);
 
   const handleToggleComplete = (lessonId) => {
     setCompletedLessons((prev) => {
@@ -193,7 +273,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-tech-grid">
+    <div className="min-h-screen flex flex-col relative">
+      <div className="sn-backdrop" aria-hidden="true" />
       <Navbar
         activePage={activePage}
         onNavigate={handleNavigate}
@@ -208,13 +289,14 @@ export default function App() {
         onOpenBackup={() => setBackupOpen(true)}
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
+      <main className="flex-1 max-w-[1160px] w-full mx-auto px-5 sm:px-6">
         {portfolioMode ? (
           <PortfolioView
             completedLessons={completedLessons}
             onOpenLab={(labId) => handleOpenLab(labId)}
             onNavigate={handleNavigate}
             onExitPortfolio={() => setPortfolioMode(false)}
+            onOpenDepth={handleOpenDepth}
           />
         ) : (
           <>
@@ -224,6 +306,8 @@ export default function App() {
                 onStartLessonOne={handleStartLessonOne}
                 onOpenStage={handleOpenStage}
                 onOpenLesson={handleOpenLesson}
+                onOpenDepth={handleOpenDepth}
+                onOpenLab={handleOpenLab}
                 onNavigate={handleNavigate}
               />
             )}
@@ -235,6 +319,9 @@ export default function App() {
                 completedLessons={completedLessons}
                 onToggleComplete={handleToggleComplete}
                 onNavigateLab={handleOpenLab}
+                activeDepthFilter={activeDepthFilter}
+                onChangeDepthFilter={setActiveDepthFilter}
+                requestedLens={docsLensReq}
               />
             )}
 
@@ -257,6 +344,15 @@ export default function App() {
             )}
 
             {activePage === 'glossary' && <GlossaryPage />}
+
+            {activePage === 'resources' && (
+              <ResourcesPage
+                onOpenLesson={handleOpenLesson}
+                onOpenDepth={handleOpenDepth}
+                focusedResourceId={focusedResourceId}
+                onClearFocus={() => setFocusedResourceId(null)}
+              />
+            )}
 
             {activePage === 'radar' && (
               <AiRadarPage onSendToChipLadder={handleSendToChipLadder} />
@@ -285,10 +381,10 @@ export default function App() {
         onClose={() => setBackupOpen(false)}
       />
 
-      <footer className="print:hidden border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-[#060A13]/80 py-6 mt-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <footer className="print:hidden border-t border-line bg-surface/60 py-6 mt-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-fg-subtle">
           <div className="flex items-center gap-2 font-mono">
-            <span className="w-2 h-2 rounded-full bg-emerald-400" />
+            <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400" />
             <span>SiliconNote · AI 芯片与系统直觉图鉴</span>
           </div>
           <div className="font-mono text-[11px]">

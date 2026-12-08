@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   ArrowRight,
+  Terminal,
   FlaskConical,
   BookOpen,
   Cpu,
@@ -11,15 +12,23 @@ import {
   Flame,
   Network,
   Activity,
+  Compass,
   CheckCircle2,
-  Sparkles,
   BookMarked,
+  Bookmark,
   Star,
 } from 'lucide-react';
 import { CURRICULUM_STAGES } from '../data/curriculum';
 import LearningHeatmap from '../components/LearningHeatmap';
+import ResumeBlueprintCard from '../components/ResumeBlueprintCard';
+import SpiralRoadmapSection from '../components/depth/SpiralRoadmapSection';
+import DepthPillarExplorer from '../components/depth/DepthPillarExplorer';
+import QuickBookmarks from '../components/home/QuickBookmarks';
+import { DEPTH_ORDER, getDepthStyle } from '../components/depth/depthStyles';
+import { SPIRAL_STAGES, getContinueLesson, getStageDepthMix } from '../utils/depth';
 
 const MODULE_ICONS = [
+  Terminal,
   Cpu,
   HardDrive,
   Calculator,
@@ -28,13 +37,16 @@ const MODULE_ICONS = [
   Flame,
   Network,
   Activity,
+  Compass,
 ];
 
 export default function HomePage({
-  completedLessons,
+  completedLessons = [],
   onStartLessonOne,
   onOpenStage,
   onOpenLesson,
+  onOpenDepth,
+  onOpenLab,
   onNavigate,
 }) {
   const [roadmapFilter, setRoadmapFilter] = useState('all'); // 'all' | 'core'
@@ -47,110 +59,166 @@ export default function HomePage({
   const completedCount = completedLessons.length;
   const isCoreMode = roadmapFilter === 'core';
 
-  return (
-    <div className="space-y-16 pb-16">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden pt-10 sm:pt-16 pb-8">
-        {/* Subtle ambient glows */}
-        <div className="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 bg-sky-500/15 dark:bg-sky-400/10 rounded-full blur-3xl" />
-        <div className="pointer-events-none absolute top-12 right-1/4 w-80 h-80 bg-emerald-500/15 dark:bg-emerald-400/10 rounded-full blur-3xl" />
+  const continueLesson = useMemo(
+    () => getContinueLesson(completedLessons),
+    [completedLessons]
+  );
 
-        <div className="relative grid lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono border border-sky-500/30 bg-sky-500/10 text-sky-600 dark:text-sky-300">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>面向集成电路本科生 & AI 系统初学者</span>
+  const spiralStatsText = useMemo(
+    () =>
+      SPIRAL_STAGES.map((s) => {
+        const count = s.chapters.reduce((sum, ch) => sum + ch.lessonIds.length, 0);
+        return `${s.shortTitle.replace('所有', '')}${count}`;
+      }).join(' → '),
+    []
+  );
+
+  const toolboxItems = [
+    {
+      id: 'lab',
+      label: 'KV Cache 模拟器',
+      meta: '80GB HBM',
+      icon: FlaskConical,
+    },
+    {
+      id: 'benchmarks',
+      label: 'vLLM 压测实录',
+      meta: 'RTX 4090',
+      icon: Activity,
+    },
+    {
+      id: 'glossary',
+      label: '核心黑话词典',
+      meta: '110 术语',
+      icon: BookMarked,
+    },
+    {
+      id: 'resources',
+      label: '好站笔记',
+      meta: '收藏与备注',
+      icon: Bookmark,
+    },
+  ];
+
+  return (
+    <div className="space-y-12 sm:space-y-16 lg:space-y-[72px] pb-24">
+      {/* Z-A: Hero & Primary Action (Apple Display Typography, Live Dot & Calm Whitespace) */}
+      <section className="relative pt-8 sm:pt-14 pb-1">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-7 space-y-5">
+            <div className="inline-flex items-center gap-2.5 text-[11.5px] font-mono font-semibold uppercase tracking-[0.12em] text-fg-subtle">
+              <span className="w-2 h-2 rounded-full bg-[#30D158] animate-pulse-dot shrink-0" />
+              <span>SILICONNOTE · 入门所有 → 进阶所有 → 顶尖所有</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
-              SiliconNote：
-              <span className="block mt-1.5 bg-gradient-to-r from-sky-500 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">
-                AI 芯片与系统直觉图鉴
+            <h1 className="text-[clamp(30px,4.8vw,50px)] font-bold tracking-[-0.032em] text-fg leading-[1.08]">
+              看懂 AI 芯片与推理系统
+              <span className="block mt-1.5 text-fg-muted font-semibold">
+                从物理直觉到生产深水区
               </span>
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-              抛开枯燥公式与 Verilog，用大白话、算账直觉与交互动画，看懂 GPU/TPU 架构与大模型推理瓶颈
+            <p className="text-[clamp(15px,2vw,17px)] text-fg-muted max-w-xl leading-[1.68]">
+              抛开枯燥公式与 Verilog，用大白话、算账直觉与交互沙盒，看懂 GPU / TPU 架构与大模型推理瓶颈。
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <button
-                onClick={onStartLessonOne}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-glow-cyber transition-all active:scale-[0.99]"
-              >
-                <BookOpen className="w-4 h-4" />
-                <span>开始第 1 课</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              {completedCount > 0 && continueLesson ? (
+                <button
+                  type="button"
+                  onClick={() => onOpenLesson?.(continueLesson.id)}
+                  className="sn-btn-primary"
+                >
+                  <BookOpen className="w-4 h-4" />
+                  <span>继续学习 {continueLesson.id}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onOpenDepth
+                      ? onOpenDepth('intro', '0.1', { keepAllFilter: true })
+                      : onStartLessonOne?.()
+                  }
+                  className="sn-btn-primary"
+                >
+                  <BookOpen className="w-4 h-4" />
+                  <span>从阶段一 · 入门所有开始</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              )}
 
               <button
-                onClick={() => onNavigate('lab')}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 shadow-sm hover:shadow-glow-chip transition-all active:scale-[0.99]"
+                type="button"
+                onClick={() => onNavigate?.('lab')}
+                className="sn-btn-secondary"
               >
-                <FlaskConical className="w-4 h-4" />
-                <span>进入交互实验室</span>
+                <FlaskConical className="w-4 h-4 text-fg-subtle" />
+                <span>进入 12 合 1 交互实验室</span>
               </button>
             </div>
 
             {/* Quick Stats Strip */}
-            <div className="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-slate-500 dark:text-slate-400">
-              <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                {CURRICULUM_STAGES.length} 大模块 · {totalLessons} 节系统直觉课
+            <div className="pt-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs font-mono text-fg-subtle tabular-nums">
+              <span>3 阶螺旋（{spiralStatsText}）</span>
+              <span aria-hidden="true" className="text-line-strong">/</span>
+              <span>{CURRICULUM_STAGES.length} 模块 · {totalLessons} 课</span>
+              <span aria-hidden="true" className="text-line-strong">/</span>
+              <span>
+                已掌握 <strong className="text-fg font-semibold">{completedCount}</strong>/{totalLessons}
               </span>
-              <span>已掌握进度：{completedCount}/{totalLessons} 节</span>
-              <span>核心主线：{coreLessonsTotal} 课优先掌握</span>
             </div>
           </div>
 
-          {/* Right Geek Hardware Telemetry Card */}
+          {/* Right Hardware Telemetry Panel (macOS grouped surface) */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-[#0B1120]/90 backdrop-blur-md p-5 shadow-xl space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-                  <span className="ml-2 text-xs font-mono text-slate-500 dark:text-slate-400">
+            <div className="sn-card p-5 space-y-4">
+              <div className="flex items-center justify-between border-b border-line-soft pb-3">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
+                  <span className="ml-2 text-xs font-mono text-fg-subtle">
                     roofline_intuition.sys
                   </span>
                 </div>
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                <span className="sn-chip text-accent-fg">
                   H100 SXM 参考账本
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800">
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">大脑 (Tensor Core)</div>
-                  <div className="text-lg font-mono font-bold text-sky-600 dark:text-sky-400 mt-0.5">
-                    989 TFLOPS
+              <div className="grid grid-cols-2 rounded-2xl border border-line-soft bg-well divide-x divide-line-soft overflow-hidden">
+                <div className="p-3.5">
+                  <div className="text-[11px] text-fg-subtle">大脑 (Tensor Core)</div>
+                  <div className="text-[19px] font-mono font-bold tracking-tight text-fg mt-0.5 tabular-nums">
+                    989 <span className="text-xs font-medium text-accent-fg">TFLOPS</span>
                   </div>
-                  <div className="text-[11px] text-slate-500 mt-1">FP16 算得极快</div>
+                  <div className="text-[11px] text-fg-subtle mt-1">FP16 算得极快</div>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800">
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">大书柜 (HBM3 带宽)</div>
-                  <div className="text-lg font-mono font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">
-                    3.35 TB/s
+                <div className="p-3.5">
+                  <div className="text-[11px] text-fg-subtle">大书柜 (HBM3 带宽)</div>
+                  <div className="text-[19px] font-mono font-bold tracking-tight text-fg mt-0.5 tabular-nums">
+                    3.35 <span className="text-xs font-medium text-ok-fg">TB/s</span>
                   </div>
-                  <div className="text-[11px] text-slate-500 mt-1">搬运工跑断腿</div>
+                  <div className="text-[11px] text-fg-subtle mt-1">搬运工跑断腿</div>
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-slate-900 dark:bg-[#050811] border border-slate-800 text-slate-200 font-mono text-xs space-y-2">
-                <div className="flex justify-between">
-                  <span className="text-slate-400">// 芯片脊点 Ridge Point</span>
-                  <span className="text-sky-400">989 ÷ 3.35 ≈ 295 FLOPs/B</span>
+              <div className="p-4 rounded-2xl bg-term border border-white/[0.06] text-neutral-200 font-mono text-xs space-y-2.5">
+                <div className="flex justify-between gap-2">
+                  <span className="text-neutral-400">// 芯片脊点 Ridge Point</span>
+                  <span className="text-[#409CFF]">989 ÷ 3.35 ≈ 295 FLOPs/B</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-400">// 单用户 Decode 强度</span>
-                  <span className="text-rose-400">~1.0 FLOPs/B (撞上内存墙!)</span>
+                <div className="flex justify-between gap-2">
+                  <span className="text-neutral-400">// 单用户 Decode 强度</span>
+                  <span className="text-[#FF6961]">~1.0 FLOPs/B (内存墙)</span>
                 </div>
-                <div className="w-full bg-slate-800 rounded-full h-2 overflow-hidden mt-1">
-                  <div className="bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-400 h-full w-[12%]" />
+                <div className="w-full bg-white/10 rounded-full h-1.5 overflow-hidden mt-1">
+                  <div className="bg-[#FF453A] rounded-full h-full w-[12%]" />
                 </div>
-                <p className="text-[11px] text-slate-400 font-sans pt-1">
-                  大脑 99% 的时间在等搬运工？点下方路线或进入实验室亲手调参验证。
+                <p className="text-[11px] text-neutral-400 font-sans pt-0.5 leading-relaxed">
+                  大脑 99% 的时间在等搬运工？点下方纵深矩阵或进入实验室亲手调参验证。
                 </p>
               </div>
             </div>
@@ -158,63 +226,62 @@ export default function HomePage({
         </div>
       </section>
 
-      {/* 8-Module Panoramic Learning Roadmap */}
+      {/* Z-B: Strict 3-Stage Spiral Progression Roadmap */}
+      <SpiralRoadmapSection
+        completedLessons={completedLessons}
+        onOpenLesson={onOpenLesson}
+        onOpenDepth={onOpenDepth}
+      />
+
+      {/* Z-C: Vertical Depth Matrix & 7 Engineering Pillars */}
+      <DepthPillarExplorer
+        completedLessons={completedLessons}
+        onOpenLesson={onOpenLesson}
+        onOpenLab={onOpenLab}
+        onOpenDepth={onOpenDepth}
+      />
+
+      {/* Z-C: 9-Module Curriculum Grid */}
       <section className="space-y-6">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div className="sn-section-head">
           <div>
-            <div className="text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1">
-              LEARNING ROADMAP · 8 MODULES / {totalLessons} LESSONS
+            <div className="sn-eyebrow text-accent-fg mb-1">
+              CURRICULUM · {CURRICULUM_STAGES.length} MODULES / {totalLessons} LESSONS
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-              8 大模块全景路线图
+            <h2 className="sn-h2">
+              按模块浏览全景课程
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            <p className="sn-lead">
               由硅片微架构一路打通到集群压测与算力经济学，点击任意模块卡片即可直达对应课程
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 self-start lg:self-auto">
-            {/* Lightweight Filter Toggle */}
-            <div
-              role="group"
-              aria-label="课程视图筛选"
-              className="inline-flex items-center p-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/80"
-            >
+            <div role="group" aria-label="课程视图筛选" className="sn-segmented">
               <button
+                type="button"
                 onClick={() => setRoadmapFilter('all')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                  roadmapFilter === 'all'
-                    ? 'bg-white dark:bg-[#0B1120] text-slate-900 dark:text-white shadow-sm border border-slate-200/80 dark:border-slate-700'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-                }`}
+                className={`sn-seg-btn ${roadmapFilter === 'all' ? 'sn-seg-btn-active' : ''}`}
               >
                 全部 {totalLessons} 课
               </button>
               <button
+                type="button"
                 onClick={() => setRoadmapFilter('core')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                className={`sn-seg-btn ${
                   roadmapFilter === 'core'
-                    ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35 shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                    ? 'sn-seg-btn-active text-warn-fg'
+                    : ''
                 }`}
               >
-                <Star className="w-3.5 h-3.5" />
-                <span>核心主线 {coreLessonsTotal} 课（优先掌握）</span>
+                <Star className="w-3.5 h-3.5 text-warn" />
+                <span>★ 核心主线 {coreLessonsTotal} 课</span>
               </button>
             </div>
-
-            <button
-              onClick={() => onOpenLesson('5.2')}
-              className="text-xs sm:text-sm font-medium text-sky-600 dark:text-sky-400 hover:underline inline-flex items-center gap-1"
-            >
-              <span>精选精读：5.2 推理调度</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
           </div>
         </div>
 
-        {/* 4 cols x 2 rows on desktop, 2 cols on sm, 1 col on mobile */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {CURRICULUM_STAGES.map((stage, idx) => {
             const Icon = MODULE_ICONS[idx % MODULE_ICONS.length];
             const coreLessons = stage.lessons.filter((l) => l.isCore);
@@ -223,11 +290,12 @@ export default function HomePage({
               completedLessons.includes(l.id)
             ).length;
             const stageTotal = stage.lessons.length;
-            const progressPct = Math.round((stageCompleted / stageTotal) * 100);
+            const progressPct = stageTotal ? Math.round((stageCompleted / stageTotal) * 100) : 0;
             const isSky = stage.accent === 'sky';
-            const cleanTitle = stage.title.replace(/^模块[一二三四五六七八]：/, '');
+            const cleanTitle = stage.title.replace(/^模块[零一二三四五六七八九十\d]+[：:]/, '');
             const dimmedInCoreMode = isCoreMode && !hasCore;
             const highlightedInCoreMode = isCoreMode && hasCore;
+            const depthMix = getStageDepthMix(stage);
 
             const targetLesson =
               isCoreMode && hasCore ? coreLessons[0] : stage.lessons[0];
@@ -235,57 +303,46 @@ export default function HomePage({
             return (
               <button
                 key={stage.id}
-                onClick={() => onOpenStage(stage, targetLesson?.id)}
-                className={`group text-left rounded-2xl border p-4 sm:p-5 transition-all flex flex-col justify-between gap-4 ${
+                type="button"
+                onClick={() => onOpenStage?.(stage, targetLesson?.id)}
+                className={`group sn-card sn-card-hover p-5 flex flex-col justify-between gap-4 text-left ${
                   highlightedInCoreMode
-                    ? 'border-amber-500/50 dark:border-amber-400/50 bg-amber-500/[0.03] dark:bg-[#0B1120]/95 shadow-md hover:-translate-y-0.5 hover:border-amber-400'
+                    ? 'border-warn/50'
                     : dimmedInCoreMode
-                      ? 'border-slate-200/70 dark:border-slate-800/60 bg-white/50 dark:bg-[#0B1120]/40 opacity-55 hover:opacity-90'
-                      : 'border-slate-200 dark:border-slate-800/90 bg-white dark:bg-[#0B1120]/80 hover:border-sky-400/60 dark:hover:border-sky-400/50 hover:-translate-y-0.5 hover:shadow-lg'
+                      ? 'opacity-55 hover:opacity-90'
+                      : ''
                 }`}
               >
                 <div className="space-y-3">
-                  {/* Module Header: Icon + Number + Perspective Tag */}
-                  <div className="flex items-start justify-between gap-2">
+                  {/* Module Header */}
+                  <div className="flex items-center justify-between gap-2">
                     <div
                       className={`w-9 h-9 rounded-xl flex items-center justify-center border shrink-0 ${
                         highlightedInCoreMode
-                          ? 'bg-amber-500/15 border-amber-500/40 text-amber-600 dark:text-amber-300'
+                          ? 'bg-warn/15 border-warn/40 text-warn-fg'
                           : isSky
-                            ? 'bg-sky-500/10 border-sky-500/30 text-sky-500 dark:text-sky-400'
-                            : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
+                            ? 'bg-accent/10 border-accent/30 text-accent-fg'
+                            : 'bg-ok/10 border-ok/30 text-ok-fg'
                       }`}
                     >
                       <Icon className="w-4 h-4" />
                     </div>
-                    <div className="flex flex-col items-end gap-1">
-                      <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800">
-                        MODULE {stage.number}
-                      </span>
+                    <div className="flex items-center gap-2 text-[11px] font-mono text-fg-subtle">
+                      <span>M{stage.number} · {stage.perspectiveTag}</span>
                       {highlightedInCoreMode && (
-                        <span className="inline-flex items-center gap-1 font-mono text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
-                          <Star className="w-2.5 h-2.5 fill-current" />
-                          <span>{coreLessons.length} 节核心主线</span>
+                        <span className="font-semibold text-warn-fg">
+                          ★ {coreLessons.length}
                         </span>
                       )}
                     </div>
                   </div>
 
-                  {/* Module Title & Perspective Tag */}
+                  {/* Module Title & Short Desc */}
                   <div className="space-y-1.5">
-                    <span
-                      className={`inline-block text-[11px] font-mono px-2 py-0.5 rounded-md border ${
-                        isSky
-                          ? 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/20'
-                          : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20'
-                      }`}
-                    >
-                      {stage.perspectiveTag}
-                    </span>
-                    <h3 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors leading-snug">
+                    <h3 className="text-[15.5px] font-bold text-fg group-hover:text-accent-fg transition-colors leading-snug">
                       {cleanTitle}
                     </h3>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    <p className="text-xs text-fg-muted leading-relaxed line-clamp-2">
                       {stage.shortDesc}
                     </p>
                   </div>
@@ -299,19 +356,19 @@ export default function HomePage({
                           return (
                             <div
                               key={lesson.id}
-                              className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-amber-500/10 border border-amber-500/25 text-[11px] text-amber-900 dark:text-amber-200"
+                              className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-well border border-line-soft text-[11px] text-fg"
                             >
                               {done ? (
-                                <CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0" />
+                                <CheckCircle2 className="w-3 h-3 text-ok-fg shrink-0" />
                               ) : (
-                                <Star className="w-3 h-3 text-amber-500 fill-current shrink-0" />
+                                <Star className="w-3 h-3 text-warn fill-current shrink-0" />
                               )}
                               <span className="truncate font-medium">{lesson.title}</span>
                             </div>
                           );
                         })
                       ) : (
-                        <div className="text-[11px] font-mono text-slate-400 dark:text-slate-500 py-1">
+                        <div className="text-[11px] font-mono text-fg-subtle py-1">
                           含 {stageTotal} 节进阶专题（非核心主线）
                         </div>
                       )}
@@ -319,30 +376,26 @@ export default function HomePage({
                   )}
                 </div>
 
-                {/* Progress Bar */}
-                <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 space-y-2">
-                  <div className="flex items-center justify-between text-[11px] font-mono">
-                    <span className="text-slate-500 dark:text-slate-400">
-                      进度 {stageCompleted}/{stageTotal} 课
-                    </span>
-                    <span
-                      className={
-                        progressPct === 100
-                          ? 'text-emerald-500 dark:text-emerald-400 font-semibold'
-                          : 'text-sky-600 dark:text-sky-400'
-                      }
-                    >
-                      {progressPct}%
-                    </span>
+                {/* Footer: Depth Composition + Progress Bar */}
+                <div className="pt-3 border-t border-line-soft space-y-2">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-fg-subtle tabular-nums">
+                    <div className="flex items-center gap-2">
+                      {DEPTH_ORDER.filter((d) => depthMix[d] > 0).map((d) => {
+                        const ds = getDepthStyle(d);
+                        return (
+                          <span key={d} className="inline-flex items-center gap-1" title={`${ds.label} ${depthMix[d]} 课`}>
+                            <span className={`w-1.5 h-1.5 rounded-full ${ds.solid}`} aria-hidden="true" />
+                            <span>{depthMix[d]}</span>
+                          </span>
+                        );
+                      })}
+                    </div>
+                    <span>{stageCompleted}/{stageTotal}</span>
                   </div>
-                  <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div className="h-1 w-full rounded-full bg-surface-2 overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all duration-300 ${
-                        highlightedInCoreMode
-                          ? 'bg-gradient-to-r from-amber-500 to-sky-400'
-                          : isSky
-                            ? 'bg-gradient-to-r from-sky-500 to-cyan-400'
-                            : 'bg-gradient-to-r from-emerald-500 to-teal-400'
+                        progressPct === 100 ? 'bg-ok' : 'bg-accent'
                       }`}
                       style={{ width: `${progressPct}%` }}
                     />
@@ -352,54 +405,100 @@ export default function HomePage({
             );
           })}
         </div>
+      </section>
 
-        {/* Compact Practical Toolbox Strip */}
-        <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/30 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-600 dark:text-emerald-400">
+      {/* Z-D: Practical Toolbox + Quick Bookmarks */}
+      <section aria-label="工具与好站" className="grid lg:grid-cols-12 gap-4">
+        {/* Toolbox, lg:5 (Unified Apple inset grouped list) */}
+        <div className="lg:col-span-5 sn-card p-5 space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="sn-eyebrow text-ok-fg">实战直觉工具箱</span>
+            <span className="text-[11px] text-fg-subtle">边学边算</span>
+          </div>
+          <div className="rounded-2xl border border-line-soft bg-well divide-y divide-line-soft overflow-hidden">
+            {toolboxItems.map((t) => {
+              const Icon = t.icon;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => onNavigate?.(t.id)}
+                  className="group w-full flex items-center gap-3 h-12 px-3.5 hover:bg-surface-2/70 transition-colors active:bg-surface-2"
+                >
+                  <span className="w-7 h-7 rounded-lg bg-surface border border-line-soft grid place-items-center text-fg-subtle group-hover:text-accent-fg transition-colors shrink-0">
+                    <Icon className="w-3.5 h-3.5" />
+                  </span>
+                  <span className="flex-1 text-left text-[13.5px] font-medium text-fg truncate">
+                    {t.label}
+                  </span>
+                  <span className="text-[11px] font-mono text-fg-subtle shrink-0">
+                    {t.meta}
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 text-fg-subtle group-hover:text-fg group-hover:translate-x-0.5 transition-all shrink-0" />
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Pinned / Quick Bookmarks, lg:7 */}
+        <div className="lg:col-span-7">
+          <QuickBookmarks onNavigate={onNavigate} />
+        </div>
+      </section>
+
+      {/* Z-E: Signature Apple Liquid-Glass CTA (one focal bold moment per apple-design-skill) */}
+      <section
+        aria-label="进入交互实验室与实战营"
+        className="relative overflow-hidden rounded-hero sn-glass-cta p-7 sm:p-10 text-white"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -right-10 w-64 h-64 rounded-full bg-white/20 blur-[48px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-[14%] w-52 h-52 rounded-full bg-[#7850FF]/55 blur-[52px]"
+        />
+        <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div className="space-y-2.5 max-w-xl">
+            <div className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-white/75">
               <FlaskConical className="w-3.5 h-3.5" />
-              <span>实战直觉工具箱 · 边学边算，拒绝纸上谈兵</span>
-            </span>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-              打开模拟器亲手把 80GB 显存拉爆，或者看看 5 块钱云端 RTX 4090 的真实压测曲线。
+              <span>INTERACTIVE SANDBOXES &amp; BENCHMARKS</span>
+            </div>
+            <h2 className="text-[clamp(20px,3vw,28px)] font-bold tracking-[-0.024em] leading-tight text-white">
+              别只靠想象，亲手拖滑块算清每一 GB 显存与带宽
+            </h2>
+            <p className="text-sm text-white/80 leading-relaxed">
+              12 套交互式硬件沙盒（KV Cache、Roofline、MLA、5D 并行、容量规划）与 9 关实战训练营，全部免费离线即用。
             </p>
           </div>
-          <div className="grid sm:grid-cols-3 gap-2.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button
-              onClick={() => onNavigate('lab')}
-              className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-400/50 text-slate-700 dark:text-slate-200 transition-colors"
+              type="button"
+              onClick={() => onNavigate?.('lab')}
+              className="sn-glass-chip inline-flex items-center gap-2 h-11 px-5 rounded-full text-[13.5px] font-semibold text-white hover:bg-white/25 transition-all active:scale-[0.97]"
             >
-              <span className="flex items-center gap-2">
-                <FlaskConical className="w-4 h-4 text-sky-400 shrink-0" />
-                <span>KV Cache 模拟器</span>
-              </span>
-              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+              <FlaskConical className="w-4 h-4" />
+              <span>打开 12 合 1 实验室</span>
+              <ArrowRight className="w-4 h-4" />
             </button>
             <button
-              onClick={() => onNavigate('benchmarks')}
-              className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-400/50 text-slate-700 dark:text-slate-200 transition-colors"
+              type="button"
+              onClick={() => onNavigate?.('benchmarks')}
+              className="sn-glass-chip inline-flex items-center gap-2 h-11 px-5 rounded-full text-[13.5px] font-semibold text-white hover:bg-white/25 transition-all active:scale-[0.97]"
             >
-              <span className="flex items-center gap-2">
-                <Activity className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>vLLM 压测实录</span>
-              </span>
-              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-            </button>
-            <button
-              onClick={() => onNavigate('glossary')}
-              className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-400/50 text-slate-700 dark:text-slate-200 transition-colors"
-            >
-              <span className="flex items-center gap-2">
-                <BookMarked className="w-4 h-4 text-sky-400 shrink-0" />
-                <span>核心黑话词典</span>
-              </span>
-              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+              <Activity className="w-4 h-4" />
+              <span>实战训练营</span>
             </button>
           </div>
         </div>
       </section>
 
-      {/* 26-Week Chip-Green Learning Heatmap */}
+      {/* Z-E2: Compact Collapsible Internship Resume Blueprint */}
+      <ResumeBlueprintCard defaultExpanded={false} />
+
+      {/* Z-F: 26-Week Apple-Green Learning Heatmap */}
       <LearningHeatmap completedCount={completedCount} />
     </div>
   );

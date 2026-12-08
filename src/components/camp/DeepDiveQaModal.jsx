@@ -53,7 +53,7 @@ export default function DeepDiveQaModal({ isOpen, onClose }) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl max-h-[90vh] rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B1120] shadow-2xl flex flex-col overflow-hidden"
+        className="w-full max-w-3xl max-h-[90vh] rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-surface shadow-2xl flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

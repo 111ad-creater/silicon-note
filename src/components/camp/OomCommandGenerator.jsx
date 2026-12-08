@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { ShieldAlert, CheckCircle2, Terminal } from 'lucide-react';
 import CodeBlock from '../CodeBlock';
+import { getCampCodeGuide } from '../../data/codeGuides';
 
 const VRAM_OPTIONS = [
   { id: 24, label: '24 GB (RTX 4090 / 3090)' },
@@ -61,7 +62,7 @@ export default function OomCommandGenerator() {
   }, [vramGB, modelId, quantId, engine, ctxLen]);
 
   return (
-    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/90 p-5 sm:p-6 space-y-5 shadow-sm">
+    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-5 shadow-sm">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <div className="inline-flex items-center gap-2 text-xs font-mono text-sky-600 dark:text-sky-400">
@@ -177,6 +178,8 @@ export default function OomCommandGenerator() {
           collapsible={false}
           compact={true}
           copyLabel="复制启动"
+          guide={getCampCodeGuide('oom:launch')}
+          defaultGuideOpen={true}
         />
         <CodeBlock
           title="2. 标准化并发压测命令"
@@ -185,6 +188,8 @@ export default function OomCommandGenerator() {
           collapsible={false}
           compact={true}
           copyLabel="复制压测"
+          guide={getCampCodeGuide('oom:bench')}
+          defaultGuideOpen={true}
         />
         <CodeBlock
           title="3. Nsight Systems 抓包命令"
@@ -193,6 +198,8 @@ export default function OomCommandGenerator() {
           collapsible={false}
           compact={true}
           copyLabel="复制抓包"
+          guide={getCampCodeGuide('oom:nsys')}
+          defaultGuideOpen={true}
         />
       </div>
     </div>

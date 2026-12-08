@@ -77,6 +77,18 @@ export default function Semiconductor806KnowledgeTab({
     return init;
   });
 
+  useEffect(() => {
+    if (searchQuery.trim()) {
+      setExpandedChapters((prev) => {
+        const next = { ...prev };
+        SEMI_806_CHAPTERS.forEach((ch) => {
+          next[ch.id] = true;
+        });
+        return next;
+      });
+    }
+  }, [searchQuery]);
+
   const isSearching = searchQuery.trim().length > 0;
 
   const filteredChapters = useMemo(() => {
@@ -213,7 +225,7 @@ export default function Semiconductor806KnowledgeTab({
         <button
           type="button"
           onClick={() => setMobileTocOpen((v) => !v)}
-          className="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] text-sm font-medium text-slate-800 dark:text-slate-200"
+          className="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface text-sm font-medium text-slate-800 dark:text-slate-200"
         >
           <span className="flex items-center gap-2">
             <ListTree className="w-4 h-4 text-[#0D9488]" />
@@ -232,7 +244,7 @@ export default function Semiconductor806KnowledgeTab({
       <div className="grid lg:grid-cols-12 gap-8 items-start">
         {/* Left 9-Chapter Collapsible Directory Tree */}
         <aside
-          className={`lg:col-span-4 xl:col-span-3 lg:sticky lg:top-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/90 p-3.5 space-y-3 ${
+          className={`lg:col-span-4 xl:col-span-3 lg:sticky lg:top-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-3.5 space-y-3 ${
             mobileTocOpen ? 'block' : 'hidden lg:block'
           }`}
         >
@@ -296,7 +308,7 @@ export default function Semiconductor806KnowledgeTab({
             ) : (
               filteredChapters.map((ch) => {
                 const isActive = ch.id === currentChapter.id;
-                const isOpen = isSearching ? true : Boolean(expandedChapters[ch.id]);
+                const isOpen = Boolean(expandedChapters[ch.id]);
                 const done = masteredChapters.includes(ch.id);
                 const chTermDoneCount = ch.terms.filter((t) =>
                   masteredTerms.includes(t.id)
@@ -418,7 +430,7 @@ export default function Semiconductor806KnowledgeTab({
         </aside>
 
         {/* Right Chapter Content Reader (Strict 4 Blocks) */}
-        <article className="lg:col-span-8 xl:col-span-9 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/90 p-5 sm:p-8 lg:p-9 shadow-sm space-y-8">
+        <article className="lg:col-span-8 xl:col-span-9 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-8 lg:p-9 shadow-sm space-y-8">
           {/* Chapter Header Banner */}
           <header className="space-y-4 border-b border-slate-200 dark:border-slate-800 pb-6">
             <div className="rounded-xl border border-[#0D9488]/30 bg-[#0D9488]/[0.06] dark:bg-[#0D9488]/10 p-4 space-y-2">
@@ -568,7 +580,7 @@ export default function Semiconductor806KnowledgeTab({
                           ? 'border-[#0D9488]/50 bg-[#0D9488]/[0.05] dark:bg-[#0D9488]/10'
                           : isRevealed
                             ? 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 hover:border-[#0D9488]/45'
-                            : 'border-[#0D9488]/35 bg-white dark:bg-[#060A13]/85 hover:border-[#0D9488] hover:shadow-sm'
+                            : 'border-[#0D9488]/35 bg-white dark:bg-well hover:border-[#0D9488] hover:shadow-sm'
                       }`}
                     >
                       <div className="space-y-2.5">
@@ -703,7 +715,7 @@ export default function Semiconductor806KnowledgeTab({
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <div className="px-4 pb-4 pt-2 border-t border-slate-200/80 dark:border-slate-800/80 space-y-2.5 bg-white/80 dark:bg-[#060A13]/60">
+                        <div className="px-4 pb-4 pt-2 border-t border-slate-200/80 dark:border-slate-800/80 space-y-2.5 bg-white/80 dark:bg-well">
                           {sa.points.map((pt, pIdx) => (
                             <p
                               key={pIdx}

@@ -233,7 +233,7 @@ export default function Lab5VllmPaged({ preset, presetNonce }) {
   return (
     <div className="space-y-6">
       {/* Action Toolbar */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => setSim((s) => stepAddRequest(s))}
@@ -307,7 +307,7 @@ export default function Lab5VllmPaged({ preset, presetNonce }) {
           </div>
         </div>
 
-        <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]">
+        <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface">
           <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
             当前最大并发接待人数
           </div>
@@ -320,7 +320,7 @@ export default function Lab5VllmPaged({ preset, presetNonce }) {
           </div>
         </div>
 
-        <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]">
+        <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface">
           <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
             传统模式累计 OOM 拒接
           </div>
@@ -340,7 +340,7 @@ export default function Lab5VllmPaged({ preset, presetNonce }) {
           className={`rounded-2xl border p-5 space-y-4 transition-all ${
             sim.leftLastOom
               ? 'border-rose-500 bg-rose-500/5 shadow-glow-oom'
-              : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95'
+              : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-surface'
           }`}
         >
           <div className="flex items-center justify-between gap-2">
@@ -417,7 +417,7 @@ export default function Lab5VllmPaged({ preset, presetNonce }) {
         </div>
 
         {/* RIGHT: vLLM PagedAttention */}
-        <div className="rounded-2xl border border-emerald-500/30 bg-white dark:bg-[#0B1120]/95 p-5 space-y-4 shadow-sm">
+        <div className="rounded-2xl border border-emerald-500/30 bg-white dark:bg-surface p-5 space-y-4 shadow-sm">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center gap-1.5">
@@ -475,7 +475,7 @@ export default function Lab5VllmPaged({ preset, presetNonce }) {
                   return (
                     <div
                       key={req.id}
-                      className="flex flex-wrap items-center gap-2 text-xs font-mono bg-white dark:bg-[#0B1120] px-2.5 py-1.5 rounded-lg border border-slate-200/80 dark:border-slate-800"
+                      className="flex flex-wrap items-center gap-2 text-xs font-mono bg-white dark:bg-surface px-2.5 py-1.5 rounded-lg border border-slate-200/80 dark:border-slate-800"
                     >
                       <span
                         className="w-2.5 h-2.5 rounded-full shrink-0"

@@ -140,7 +140,7 @@ export default function Lab2GpuTpu({ preset, presetNonce }) {
             onClick={() => setMode('gpu_warp')}
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
               mode === 'gpu_warp'
-                ? 'bg-white dark:bg-[#0B1120] text-sky-600 dark:text-sky-400 shadow-sm border border-slate-200/80 dark:border-slate-700'
+                ? 'bg-white dark:bg-surface text-sky-600 dark:text-sky-400 shadow-sm border border-slate-200/80 dark:border-slate-700'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
@@ -151,7 +151,7 @@ export default function Lab2GpuTpu({ preset, presetNonce }) {
             onClick={() => setMode('tpu_systolic')}
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
               mode === 'tpu_systolic'
-                ? 'bg-white dark:bg-[#0B1120] text-emerald-600 dark:text-emerald-400 shadow-sm border border-slate-200/80 dark:border-slate-700'
+                ? 'bg-white dark:bg-surface text-emerald-600 dark:text-emerald-400 shadow-sm border border-slate-200/80 dark:border-slate-700'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
@@ -171,7 +171,7 @@ export default function Lab2GpuTpu({ preset, presetNonce }) {
       {mode === 'gpu_warp' && (
         <div className="grid lg:grid-cols-12 gap-6 items-start">
           {/* Controls */}
-          <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95 p-5 sm:p-6 space-y-6 shadow-sm">
+          <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-6 shadow-sm">
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
                 <label className="text-sm font-medium text-slate-700 dark:text-slate-200">
@@ -303,7 +303,7 @@ export default function Lab2GpuTpu({ preset, presetNonce }) {
 
           {/* 4x8 Warp Thread Matrix & Live Telemetry */}
           <div className="lg:col-span-7 space-y-5">
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95 p-5 sm:p-6 space-y-5 shadow-sm">
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-5 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 className="font-bold text-base text-slate-900 dark:text-white">
@@ -427,7 +427,7 @@ export default function Lab2GpuTpu({ preset, presetNonce }) {
       {mode === 'tpu_systolic' && (
         <div className="grid lg:grid-cols-12 gap-6 items-start">
           {/* Controls */}
-          <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95 p-5 sm:p-6 space-y-6 shadow-sm">
+          <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-6 shadow-sm">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <label className="text-sm font-medium text-slate-700 dark:text-slate-200">
@@ -501,7 +501,7 @@ export default function Lab2GpuTpu({ preset, presetNonce }) {
             </div>
 
             {/* Formula Box */}
-            <div className="rounded-xl bg-slate-900 dark:bg-[#050811] border border-slate-800 p-4 font-mono text-xs text-slate-300 space-y-1.5">
+            <div className="rounded-xl bg-slate-900 dark:bg-term border border-slate-800 p-4 font-mono text-xs text-slate-300 space-y-1.5">
               <div className="text-emerald-400 font-semibold">// 4×4 脉动阵列公式 (N = 4)</div>
               <div>总时钟拍数 = 2N + B - 2 = 2×4 + {tpuBatch} - 2 = {tpuStats.totalCycles} 拍</div>
               <div>
@@ -513,7 +513,7 @@ export default function Lab2GpuTpu({ preset, presetNonce }) {
 
           {/* 4x4 Systolic Array Visualization */}
           <div className="lg:col-span-7 space-y-5">
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95 p-5 sm:p-6 space-y-5 shadow-sm">
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-5 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 className="font-bold text-base text-slate-900 dark:text-white">

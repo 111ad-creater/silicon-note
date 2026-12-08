@@ -98,14 +98,14 @@ export default function GlossaryPage() {
       {/* Header & Search Bar */}
       <div className="space-y-5">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 text-xs font-mono text-emerald-600 dark:text-emerald-400">
+          <div className="inline-flex items-center gap-2 text-xs font-mono text-ok-fg">
             <BookMarked className="w-4 h-4" />
             <span>GLOSSARY · {GLOSSARY_TERMS.length} HIGH-FREQUENCY TERMS</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+          <h1 className="text-[clamp(24px,3.6vw,34px)] font-bold text-fg tracking-[-0.028em] leading-tight">
             AI 芯片与系统术语词典
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-fg-muted">
             英文缩写不再劝退：每个术语都配齐英文全称、大白话翻译与一个真实生活类比
           </p>
         </div>
@@ -113,19 +113,20 @@ export default function GlossaryPage() {
         {/* Search + Category Controls */}
         <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
           <div className="relative flex-1 max-w-xl">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-fg-subtle absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="搜索中英文术语（如 Golden Model、MXFP4、Rollout、Boundary Tax、HBM）..."
-              className="w-full pl-10 pr-9 py-2.5 rounded-xl text-sm border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 transition-all"
+              className="w-full pl-10 pr-9 py-2.5 rounded-full text-sm border border-line/80 bg-surface text-fg shadow-card placeholder:text-fg-subtle focus:border-accent/70 focus:ring-2 focus:ring-accent/20 transition-all"
             />
             {query && (
               <button
+                type="button"
                 onClick={() => setQuery('')}
                 aria-label="清空搜索"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-fg-subtle hover:text-fg transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -136,11 +137,12 @@ export default function GlossaryPage() {
             {GLOSSARY_CATEGORIES.map((cat) => (
               <button
                 key={cat}
+                type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                className={`h-8 px-3.5 rounded-full text-xs font-medium border transition-all active:scale-[0.97] ${
                   activeCategory === cat
-                    ? 'bg-sky-500 text-slate-950 border-sky-400 font-semibold'
-                    : 'bg-white dark:bg-[#0B1120] text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-sky-400/50'
+                    ? 'bg-fg text-canvas border-transparent font-semibold shadow-sm'
+                    : 'bg-surface text-fg-muted border-line/80 hover:text-fg hover:bg-surface-2'
                 }`}
               >
                 {cat}
@@ -151,11 +153,11 @@ export default function GlossaryPage() {
       </div>
 
       {/* Results Count & Page Size Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-slate-500 dark:text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-fg-subtle">
         <div>
           共找到 {filteredTerms.length} / {GLOSSARY_TERMS.length} 个术语卡片
           {filteredTerms.length > 0 && (
-            <span className="ml-2 text-slate-400 dark:text-slate-500">
+            <span className="ml-2 opacity-80">
               · 当前显示第 {startIdx + 1}–{endIdx} 条（第 {safePage}/{totalPages} 页）
             </span>
           )}
@@ -168,10 +170,10 @@ export default function GlossaryPage() {
               key={size}
               type="button"
               onClick={() => setPageSize(size)}
-              className={`px-2 py-0.5 rounded border transition-colors ${
+              className={`px-2.5 py-0.5 rounded-full border transition-colors ${
                 pageSize === size
-                  ? 'bg-sky-500/15 text-sky-600 dark:text-sky-300 border-sky-500/40 font-semibold'
-                  : 'bg-white dark:bg-[#0B1120] border-slate-200 dark:border-slate-800 hover:border-sky-400/50'
+                  ? 'bg-fg text-canvas border-transparent font-semibold'
+                  : 'bg-surface border-line text-fg-muted hover:text-fg hover:border-line-strong'
               }`}
             >
               {size}
@@ -182,11 +184,11 @@ export default function GlossaryPage() {
 
       {/* Glossary Card Grid */}
       {filteredTerms.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-12 text-center space-y-2">
-          <p className="text-base font-semibold text-slate-700 dark:text-slate-300">
+        <div className="rounded-2xl border border-dashed border-line-strong p-12 text-center space-y-2">
+          <p className="text-base font-semibold text-fg">
             没有匹配到「{query}」相关术语
           </p>
-          <p className="text-xs text-slate-500">试试搜 HBM、SRAM、KV Cache 或切换分类为“全部”</p>
+          <p className="text-xs text-fg-subtle">试试搜 HBM、SRAM、KV Cache 或切换分类为“全部”</p>
         </div>
       ) : (
         <>
@@ -196,23 +198,23 @@ export default function GlossaryPage() {
             return (
               <div
                 key={item.id}
-                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/90 hover:border-sky-400/50 p-5 sm:p-6 flex flex-col justify-between gap-4 transition-all hover:shadow-lg"
+                className="sn-card sn-card-hover rounded-card p-5 sm:p-6 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <h2 className="text-xl font-extrabold font-mono tracking-tight text-slate-900 dark:text-white">
+                      <h2 className="text-xl font-extrabold font-mono tracking-tight text-fg">
                         {highlightMatch(item.term, query)}
                       </h2>
-                      <p className="text-xs font-mono text-sky-600 dark:text-sky-400 mt-0.5">
+                      <p className="text-xs font-mono text-accent-fg mt-0.5">
                         {highlightMatch(item.fullName, query)}
                       </p>
                     </div>
                     <span
                       className={`shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium border ${
                         isSky
-                          ? 'bg-sky-500/10 text-sky-600 dark:text-sky-300 border-sky-500/25'
-                          : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border-emerald-500/25'
+                          ? 'bg-accent/10 text-accent-fg border-accent/25'
+                          : 'bg-ok/10 text-ok-fg border-ok/25'
                       }`}
                     >
                       {item.category}
@@ -220,23 +222,23 @@ export default function GlossaryPage() {
                   </div>
 
                   {/* One-sentence plain explanation */}
-                  <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                  <p className="text-sm text-fg-muted leading-relaxed">
                     {highlightMatch(item.plainDesc, query)}
                   </p>
 
                   {/* Analogy Box */}
-                  <div className="rounded-xl bg-slate-50 dark:bg-[#060A13]/90 border border-slate-200/80 dark:border-slate-800/90 p-3.5 flex items-start gap-2.5">
-                    <Lightbulb className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                      <span className="font-semibold text-slate-800 dark:text-slate-100">直觉 / 场景：</span>
+                  <div className="sn-well p-3.5 flex items-start gap-2.5">
+                    <Lightbulb className="w-4 h-4 text-warn-fg shrink-0 mt-0.5" />
+                    <p className="text-xs text-fg-muted leading-relaxed">
+                      <span className="font-semibold text-fg">直觉 / 场景：</span>
                       {highlightMatch(item.analogy, query)}
                     </p>
                   </div>
                 </div>
 
                 {/* Spec Footer */}
-                <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center gap-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                  <Cpu className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <div className="pt-3 border-t border-line flex items-center gap-2 text-[11px] font-mono text-fg-subtle">
+                  <Cpu className="w-3.5 h-3.5 text-ok-fg shrink-0" />
                   <span>{highlightMatch(item.spec, query)}</span>
                 </div>
               </div>
@@ -250,7 +252,7 @@ export default function GlossaryPage() {
               aria-label="术语词典分页导航"
               className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3"
             >
-              <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-mono text-fg-subtle">
                 第 {safePage} / {totalPages} 页 · 共 {filteredTerms.length} 个术语
               </span>
 
@@ -259,7 +261,7 @@ export default function GlossaryPage() {
                   type="button"
                   onClick={() => handlePageChange(safePage - 1)}
                   disabled={safePage <= 1}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] text-slate-700 dark:text-slate-300 hover:border-sky-400/50 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium border border-line bg-surface text-fg-muted hover:text-fg hover:border-line-strong disabled:opacity-40 disabled:pointer-events-none transition-colors"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                   <span>上一页</span>
@@ -269,7 +271,7 @@ export default function GlossaryPage() {
                   typeof entry === 'string' ? (
                     <span
                       key={`${entry}-${idx}`}
-                      className="px-2 py-1 text-xs font-mono text-slate-400"
+                      className="px-2 py-1 text-xs font-mono text-fg-subtle"
                     >
                       ...
                     </span>
@@ -281,8 +283,8 @@ export default function GlossaryPage() {
                       aria-current={entry === safePage ? 'page' : undefined}
                       className={`min-w-[32px] h-8 px-2 rounded-lg text-xs font-mono font-semibold border transition-colors ${
                         entry === safePage
-                          ? 'bg-sky-500 text-slate-950 border-sky-400'
-                          : 'bg-white dark:bg-[#0B1120] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-sky-400/50'
+                          ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/40'
+                          : 'bg-surface text-fg-muted border-line hover:text-fg hover:border-line-strong'
                       }`}
                     >
                       {entry}
@@ -294,7 +296,7 @@ export default function GlossaryPage() {
                   type="button"
                   onClick={() => handlePageChange(safePage + 1)}
                   disabled={safePage >= totalPages}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] text-slate-700 dark:text-slate-300 hover:border-sky-400/50 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium border border-line bg-surface text-fg-muted hover:text-fg hover:border-line-strong disabled:opacity-40 disabled:pointer-events-none transition-colors"
                 >
                   <span>下一页</span>
                   <ChevronRight className="w-3.5 h-3.5" />

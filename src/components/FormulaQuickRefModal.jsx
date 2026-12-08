@@ -70,6 +70,24 @@ const NSIGHT_WAVEFORMS = [
       { x: 129, w: 131, label: 'Async Pool B' },
     ],
   },
+  {
+    id: 'chunked-prefill-itl',
+    title: '⑥ 长请求插队毛刺 vs Chunked Prefill 削平',
+    diagnosis: '1 个 16K 长 Prompt 整块霸占 GPU 数百毫秒，导致同卡正在吐字的几十个 Decode 用户集体冻结出现 200ms+ ITL 尖刺。',
+    fix: '开启 --enable-chunked-prefill 与合理 --max-num-batched-tokens (1024~2048)，切块拼车让 Decode 步步准点。',
+    badBars: [
+      { x: 10, w: 18, label: 'D' },
+      { x: 32, w: 175, color: '#F59E0B', label: '16K Prefill 独占阻塞 (200ms+)' },
+      { x: 212, w: 18, label: 'D' },
+      { x: 235, w: 18, label: 'D' },
+    ],
+    goodBars: [
+      { x: 10, w: 54, label: 'P1+D' },
+      { x: 68, w: 54, label: 'P2+D' },
+      { x: 126, w: 54, label: 'P3+D' },
+      { x: 184, w: 54, label: 'P4+D' },
+    ],
+  },
 ];
 
 export default function FormulaQuickRefModal({ isOpen, onClose }) {
@@ -89,59 +107,49 @@ export default function FormulaQuickRefModal({ isOpen, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/35 dark:bg-black/60 backdrop-blur-md"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-5xl max-h-[90vh] rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B1120] shadow-2xl flex flex-col overflow-hidden"
+        role="dialog"
+        aria-modal="true"
+        className="w-full max-w-5xl max-h-[90vh] rounded-panel border border-line/80 sn-glass-modal flex flex-col overflow-hidden animate-fade-in-up"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div className="px-6 py-4 border-b border-line-soft flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <Calculator className="w-5 h-5 text-sky-400" />
+            <Calculator className="w-5 h-5 text-accent-fg" />
             <div>
-              <h3 className="font-bold text-base text-slate-900 dark:text-white">
-                一屏公式常数速查 & Nsight 5 大病症波形图谱
+              <h3 className="font-bold text-base text-fg tracking-[-0.015em]">
+                一屏公式常数速查 & Nsight {NSIGHT_WAVEFORMS.length} 大病症波形图谱
               </h3>
-              <p className="text-[11px] font-mono text-slate-500">
+              <p className="text-[11px] font-mono text-fg-subtle">
                 全局快捷键：Shift + ? 随时呼出 · Esc 关闭
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold">
+            <div className="sn-segmented">
               <button
                 type="button"
                 onClick={() => setTab('formulas')}
-                className={`px-3 py-1 rounded-lg transition-colors ${
-                  tab === 'formulas'
-                    ? 'bg-sky-500 text-slate-950'
-                    : 'text-slate-600 dark:text-slate-300'
-                }`}
+                className={`sn-seg-btn ${tab === 'formulas' ? 'sn-seg-btn-active' : ''}`}
               >
-                Tab A · 4 栏公式常数
+                4 栏公式常数
               </button>
               <button
                 type="button"
                 onClick={() => setTab('waveforms')}
-                className={`px-3 py-1 rounded-lg transition-colors ${
-                  tab === 'waveforms'
-                    ? 'bg-emerald-500 text-slate-950'
-                    : 'text-slate-600 dark:text-slate-300'
-                }`}
+                className={`sn-seg-btn ${tab === 'waveforms' ? 'sn-seg-btn-active' : ''}`}
               >
-                Tab B · Nsight 5 大波形 SVG
+                Nsight {NSIGHT_WAVEFORMS.length} 大波形
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={onClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white"
-            >
-              <X className="w-5 h-5" />
+            <button type="button" onClick={onClose} aria-label="关闭" className="sn-icon-btn">
+              <X className="w-4 h-4" />
             </button>
           </div>
         </div>
@@ -163,6 +171,8 @@ export default function FormulaQuickRefModal({ isOpen, onClose }) {
                   <li>推理计算 ≈ 2 × P / token</li>
                   <li>训练静态 ≈ 16 × P (AdamW)</li>
                   <li>动态功耗 P = α·C·V²·f</li>
+                  <li>全盘扫描 = 容量(GB) ÷ 带宽(GB/s)</li>
+                  <li>实效步长 = 搬运 ÷ (BW × 0.68)</li>
                 </ul>
               </div>
 
@@ -195,6 +205,8 @@ export default function FormulaQuickRefModal({ isOpen, onClose }) {
                   <li>光罩极限 Reticle Limit: 858 mm²</li>
                   <li>Decode 优秀 MBU 目标: &gt; 65%</li>
                   <li>Cache Line: CPU 64B / GPU 128B</li>
+                  <li>容器 Host OOM 静默退出码：137</li>
+                  <li>HGX 跨出 8 卡 NVLink 断崖：18×</li>
                 </ul>
               </div>
 

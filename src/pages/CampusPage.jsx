@@ -76,6 +76,18 @@ export default function CampusPage() {
   });
 
   useEffect(() => {
+    if (searchQuery.trim()) {
+      setExpandedStages((prev) => {
+        const next = { ...prev };
+        (analogCourse?.stages || []).forEach((s) => {
+          next[s.id] = true;
+        });
+        return next;
+      });
+    }
+  }, [searchQuery, analogCourse]);
+
+  useEffect(() => {
     try {
       localStorage.setItem(
         STORAGE_CAMPUS_PROGRESS_KEY,
@@ -207,7 +219,7 @@ export default function CampusPage() {
     return (
       <div className="py-8 sm:py-12 space-y-10">
         {/* Campus Hero Header */}
-        <section className="relative overflow-hidden rounded-2xl border border-[#8B5CF6]/25 bg-white/90 dark:bg-[#0B1120]/90 p-6 sm:p-8 shadow-sm">
+        <section className="relative overflow-hidden rounded-2xl border border-[#8B5CF6]/25 bg-white/90 dark:bg-surface p-6 sm:p-8 shadow-sm">
           <div className="pointer-events-none absolute -top-24 -right-16 w-72 h-72 rounded-full bg-[#8B5CF6]/15 blur-3xl" />
           <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
@@ -307,9 +319,9 @@ export default function CampusPage() {
                   className={`group text-left rounded-2xl border p-5 sm:p-6 transition-all flex flex-col justify-between gap-5 ${
                     isAvailable
                       ? isTeal
-                        ? 'border-[#0D9488]/45 bg-white dark:bg-[#0B1120]/95 shadow-md hover:-translate-y-1 hover:border-[#0D9488] hover:shadow-[0_0_32px_-10px_rgba(13,148,136,0.4)]'
-                        : 'border-[#8B5CF6]/45 bg-white dark:bg-[#0B1120]/95 shadow-md hover:-translate-y-1 hover:border-[#8B5CF6] hover:shadow-[0_0_32px_-10px_rgba(139,92,246,0.4)]'
-                      : 'border-slate-200/90 dark:border-slate-800/90 bg-slate-50/80 dark:bg-[#0B1120]/55 opacity-85 hover:opacity-100 hover:border-[#8B5CF6]/35'
+                        ? 'border-[#0D9488]/45 bg-white dark:bg-surface shadow-md hover:-translate-y-1 hover:border-[#0D9488] hover:shadow-[0_0_32px_-10px_rgba(13,148,136,0.4)]'
+                        : 'border-[#8B5CF6]/45 bg-white dark:bg-surface shadow-md hover:-translate-y-1 hover:border-[#8B5CF6] hover:shadow-[0_0_32px_-10px_rgba(139,92,246,0.4)]'
+                      : 'border-slate-200/90 dark:border-slate-800/90 bg-slate-50/80 dark:bg-surface opacity-85 hover:opacity-100 hover:border-[#8B5CF6]/35'
                   }`}
                 >
                   <div className="space-y-3.5">
@@ -436,7 +448,7 @@ export default function CampusPage() {
 
         {/* Quick 5-Stage Overview of Analog CMOS */}
         {analogCourse && (
-          <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-[#0B1120]/75 p-5 sm:p-6 space-y-4">
+          <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-surface p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div className="text-[11px] font-mono uppercase tracking-wider text-[#8B5CF6] dark:text-[#A78BFA]">
@@ -531,7 +543,7 @@ export default function CampusPage() {
   return (
     <div className="py-6 sm:py-8 space-y-6">
       {/* Top Course Header & Sub-Tabs (Hidden on Print) */}
-      <section className="print:hidden rounded-2xl border border-[#8B5CF6]/30 bg-white/95 dark:bg-[#0B1120]/95 p-5 sm:p-6 space-y-5 shadow-sm">
+      <section className="print:hidden rounded-2xl border border-[#8B5CF6]/30 bg-white/95 dark:bg-surface p-5 sm:p-6 space-y-5 shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-2">
             <button
@@ -624,7 +636,7 @@ export default function CampusPage() {
             <button
               type="button"
               onClick={() => setMobileTocOpen((v) => !v)}
-              className="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] text-sm font-medium text-slate-800 dark:text-slate-200"
+              className="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface text-sm font-medium text-slate-800 dark:text-slate-200"
             >
               <span className="flex items-center gap-2">
                 <ListTree className="w-4 h-4 text-[#8B5CF6]" />
@@ -643,7 +655,7 @@ export default function CampusPage() {
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             {/* Left Collapsible Directory Tree */}
             <aside
-              className={`lg:col-span-4 xl:col-span-3 lg:sticky lg:top-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/90 p-3 space-y-2.5 ${
+              className={`lg:col-span-4 xl:col-span-3 lg:sticky lg:top-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-3 space-y-2.5 ${
                 mobileTocOpen ? 'block' : 'hidden lg:block'
               }`}
             >
@@ -693,9 +705,7 @@ export default function CampusPage() {
                   </div>
                 ) : (
                   filteredStages.map((stage) => {
-                    const isOpen = isSearching
-                      ? true
-                      : Boolean(expandedStages[stage.id]);
+                    const isOpen = Boolean(expandedStages[stage.id]);
                     const stageDone = stage.lessons.filter((l) =>
                       masteredForCourse.includes(l.id)
                     ).length;
@@ -782,7 +792,7 @@ export default function CampusPage() {
 
             {/* Right Lesson Content Reader */}
             {currentLesson && (
-              <article className="lg:col-span-8 xl:col-span-9 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/90 p-6 sm:p-8 lg:p-10 shadow-sm space-y-7">
+              <article className="lg:col-span-8 xl:col-span-9 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-6 sm:p-8 lg:p-10 shadow-sm space-y-7">
                 {/* Stage Banner */}
                 <div className="rounded-xl border border-[#8B5CF6]/25 bg-[#8B5CF6]/[0.05] dark:bg-[#8B5CF6]/10 p-4 space-y-1.5">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
@@ -863,7 +873,7 @@ export default function CampusPage() {
                     {currentLesson.formulas.map((f, fIdx) => (
                       <div
                         key={fIdx}
-                        className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-[#060A13]/85 px-4 py-3.5 space-y-1.5"
+                        className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-well px-4 py-3.5 space-y-1.5"
                       >
                         <div className="text-xs font-semibold text-slate-900 dark:text-white">
                           {f.label}

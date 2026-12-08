@@ -196,4 +196,56 @@ export const INFRA_ERRORS = [
     ],
     lessonId: '5.8',
   },
+  {
+    id: 'err-exit-137-cgroup',
+    keyword: 'Container Exit Code 137 / OOMKilled（无任何 Python 报错突然重启）',
+    category: '主机内存',
+    rootCause:
+      '并非 GPU 显存溢出，而是主机 CPU 内存超过容器 cgroup Limit（常见于权重加载内存翻倍、过量 CPU KV Offload 或多进程分词缓存），被 Linux 内核发 SIGKILL (128+9) 秒杀。',
+    commands: [
+      'kubectl describe pod <pod-name> | grep -E "Reason|Exit Code|OOMKilled"',
+      'dmesg -T | grep -i -E "killed process|out of memory" | tail -n 10',
+      '# 优先使用 .safetensors mmap 加载，并限制 CPU Offload 交换空间上限',
+    ],
+    lessonId: '8.7',
+  },
+  {
+    id: 'err-cfs-cpu-throttle',
+    keyword: '容器 CPU 莫名卡死 / GPU 功耗低（os.cpu_count() 触发 CFS Throttling）',
+    category: '主机调度',
+    rootCause:
+      'Docker/K8s 容器内 `os.cpu_count()` 读到的是宿主机物理核数（如 64 核）而非容器配额（如 4 核），OpenMP/PyTorch 狂开 64 线程瞬间打穿 CFS 配额被内核冻结调度。',
+    commands: [
+      'cat /sys/fs/cgroup/cpu.stat | grep -E "nr_throttled|throttled_usec"',
+      'export OMP_NUM_THREADS=4 && export MKL_NUM_THREADS=4',
+      'py-spy top --pid <PID>  # 确认 Python/Tokenizer 线程是否陷入调度饥饿',
+    ],
+    lessonId: '8.7',
+  },
+  {
+    id: 'err-silent-quality-bug',
+    keyword: '升级引擎或量化后不报错但回答变傻（静默正确性 Bug / 模板错位）',
+    category: '正确性/质量',
+    rootCause:
+      '推理服务 200 OK 且速度极快，但因 Chat Template 少换行/角色标签错位、Tokenizer 前缀空格不一致、或量化/自定义算子缩放写错导致输出分布崩溃。',
+    commands: [
+      '# 1. 打印引擎实际送入模型的原始 Prompt token_ids 与 HF 原生对比',
+      '# 2. 跑 50 条黄金样本对比新旧版本的逐词 Logprob 与 KL 散度',
+      'python -c "from transformers import AutoTokenizer; tok=AutoTokenizer.from_pretrained(M); print(repr(tok.apply_chat_template(msgs, tokenize=False)))"',
+    ],
+    lessonId: '8.7',
+  },
+  {
+    id: 'err-coord-omission',
+    keyword: '离线压测延迟很低，一上线 P99 暴雷（闭环压测 Coordinated Omission）',
+    category: '评测造假',
+    rootCause:
+      '压测脚本采用固定并发循环（等上一条返回才发下一条），服务变慢时发包同步放慢，完全掩盖了真实泊松到达流下的队列堆积与延迟拐点。',
+    commands: [
+      'vllm bench serve --backend vllm --model MODEL --request-rate 10 --num-prompts 300',
+      '# 逐步阶梯拉高 --request-rate (2 -> 5 -> 10 -> 20)，画出 Goodput 拐点曲线',
+      '# 线上网关改用加权 Token + 在途 KV Block 准入控制，替代简单 RPM 限流',
+    ],
+    lessonId: '8.7',
+  },
 ];

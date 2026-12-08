@@ -181,7 +181,7 @@ export default function Lab4Roofline({ preset, presetNonce }) {
     <div className="space-y-6">
       <div className="grid lg:grid-cols-12 gap-6 items-start">
         {/* Left Control Panel */}
-        <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95 p-5 sm:p-6 space-y-5 shadow-sm">
+        <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-5 shadow-sm">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
             <Sliders className="w-4 h-4 text-sky-400" />
             <h2 className="font-bold text-base text-slate-900 dark:text-white">
@@ -364,7 +364,7 @@ export default function Lab4Roofline({ preset, presetNonce }) {
 
         {/* Right Log-Log Roofline Chart & Telemetry */}
         <div className="lg:col-span-7 space-y-5">
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95 p-5 sm:p-6 space-y-4 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-4 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Activity className="w-5 h-5 text-sky-400" />

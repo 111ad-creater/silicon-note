@@ -140,7 +140,7 @@ export default function Semiconductor806View({ onBack, onChapterProgressChange }
   return (
     <div className="py-6 sm:py-8 space-y-6">
       {/* Top Course Header & 3 Sub-Tabs (Teal #0D9488 Theme) */}
-      <section className="rounded-2xl border border-[#0D9488]/35 bg-white/95 dark:bg-[#0B1120]/95 p-5 sm:p-6 space-y-5 shadow-sm">
+      <section className="rounded-2xl border border-[#0D9488]/35 bg-white/95 dark:bg-surface p-5 sm:p-6 space-y-5 shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-2">
             <button

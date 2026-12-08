@@ -171,4 +171,140 @@ export const DEEP_DIVE_QA = [
       },
     ],
   },
+  {
+    id: 'qa-11-chunked-vs-pd',
+    topic: 'Chunked Prefill vs 物理 PD 分离',
+    question: 'Chunked Prefill（分块预填充）已经能大幅削平 Decode 延迟毛刺，为什么超大规模集群还要折腾物理 PD 分离？',
+    mechanism:
+      'Chunked Prefill 在单卡/同池内用 `--max-num-batched-tokens` 切碎长 Prompt 并让 Decode 搭顺风车，零网络改造成本，适合中小集群。但它仍受限于同卡硬件配比（Prefill 需要高算力小 TP，Decode 需要大显存高带宽大 Batch），且每切一块都要多搬一遍模型权重。物理 PD 分离（xPyD）彻底解耦两池的芯片型号、TP 策略与扩缩容比例，但代价是必须支付跨机快递 KV 的网络“边界税”。',
+    followUps: [
+      {
+        q: '追问 1：为什么不能把 Chunked Prefill 的 `--max-num-batched-tokens` 设得越小越好（比如 128）？',
+        a: '设太小会把一个长 Prompt 切得过碎，导致每步都要把几十 GB 权重重新从 HBM 搬一遍，且总 Token 数跌破 Roofline 脊点，把算力密集的 Prefill 硬生生退化成带宽瓶颈，TTFT 暴涨。',
+      },
+      {
+        q: '追问 2：什么硬件条件下，上物理 PD 分离反而得不偿失？',
+        a: '当节点间只有普通万兆/25G 以太网、缺乏高速 IB/RoCE RDMA 或 NVLink 时，跨机传 KV 的边界税会超过 Prefill 本身耗时；此时老老实实开同卡 Chunked Prefill 性价比更高。',
+      },
+    ],
+  },
+  {
+    id: 'qa-12-more-gpus-hurt',
+    topic: '参数表陷阱与“加卡反而变慢”',
+    question: '为什么看 GPU 参数表必须把宣传算力砍半？又在哪些场景下给推理服务加更多卡反而跑得更慢？',
+    mechanism:
+      '厂商宣传页常印开启 2:4 结构化稀疏后的峰值算力，而绝大多数开源 LLM 权重是稠密的，实际必须按 Dense TFLOPS 算账（再乘 0.65~0.75 真实效率）。至于“加卡反慢”，核心源于通信 α–β 开销与 Batch 稀释：TP 每层做 2 次同步 AllReduce，一旦跨出单机 8 卡 NVLink 跌落到慢 18 倍的跨机网卡，或模型本来很小（如 8B 切 TP=8）导致通信延迟反超访存耗时，性能就会不升反降。',
+    followUps: [
+      {
+        q: '追问 1：GB200 NVL72 把 72 张卡连进一个机柜域，本质上改变了哪道物理边界？',
+        a: '它把“机内超高速 NVLink → 跨机慢速网卡”那道 18 倍带宽断崖从第 8 张卡推远到了第 72 张卡，让超大规模 MoE 的专家并行（EP）与 All-to-All 通信全留在高速域内。',
+      },
+      {
+        q: '追问 2：如果单卡 H100 能轻松装下 14B 模型且满足 SLO，扩到 4 卡该选 DP=4 还是 TP=4？',
+        a: '优先选 DP=4（4 个独立单卡副本）！无跨卡通信税、无锁步木桶效应，高并发总吞吐与单位 Token 成本远优于 TP=4；除非业务极端苛求单用户超低毫秒级 TPOT。',
+      },
+    ],
+  },
+  {
+    id: 'qa-13-openloop-exit137',
+    topic: '开环压测防骗与 Exit Code 137',
+    question: '为什么闭环压测测出来的 P99 延迟会骗人？容器里进程零报错退出且 Exit Code 137 又该怎么破案？',
+    mechanism:
+      '闭环压测（固定线程等返回再发下一条）存在统计学上的“协调遗漏（Coordinated Omission）”——服务器变慢时压测端也跟着干等，掩盖了真实泊松客流下的排队雪崩，必须换用固定到达率（`--request-rate`）的开环压测找 Goodput 拐点。而 `Exit Code 137 = 128 + 9 (SIGKILL)` 意味着主机 CPU 内存打穿了容器 cgroup 上限（Host OOM），Linux 内核直接秒杀进程，因此完全不会打印 Python Traceback。',
+    followUps: [
+      {
+        q: '追问 1：为什么大模型网关不能像传统 Web 服务那样只按 RPM（每分钟请求数）限流？',
+        a: '大模型不同请求的资源消耗可相差 600 倍以上（100 字闲聊 vs 64K 长文档），只卡 RPM 挡不住长上下文洪峰瞬间打爆 KV Cache；必须按加权 Token 与实时在途 KV Block 数限流。',
+      },
+      {
+        q: '追问 2：容器内 GPU 功耗很低但 Python 调度奇慢，除了代码写烂还可能踩了什么 cgroup 坑？',
+        a: '`os.cpu_count()` 在容器里返回宿主机物理核数（如 64 核），导致 OpenMP/PyTorch 狂开 64 线程撞穿容器 4 核配额触发严重的 CFS CPU Throttling，需检查 `cpu.stat` 并显式设 `OMP_NUM_THREADS`。',
+      },
+    ],
+  },
+  {
+    id: 'qa-14-batch-invariance',
+    topic: '推理非确定性与静默质量 Bug',
+    question: '把 temperature 设为 0 后，为什么同一条 Prompt 在不同并发 Batch 下偶尔仍会吐出不同结果？如何区分正常浮点漂移与严重引擎 Bug？',
+    mechanism:
+      'IEEE 754 / BF16 浮点加法不满足结合律 `(a+b)+c ≠ a+(b+c)`。当 Batch Size 变化时，底层矩阵乘（GEMM）的分块归约顺序不同，引发微小 Logits 尾数抖动（非批不变性）；若 Top-1 与 Top-2 概率极接近，贪婪采样就会翻转。工程上不能靠“逐字 100% 相同”验收，而要走“同构阶梯”：用黄金样本集跑新旧引擎的逐 Token Logprob 与 KL 散度回归。',
+    followUps: [
+      {
+        q: '追问 1：线上最常见、最隐蔽的“200 OK 但模型变傻”静默 Bug 是哪两类？',
+        a: '一是升级框架或网关后 Chat Template 模板少换行/角色特殊 Token 拼接错位；二是量化校准/缩放因子或自定义融合算子（如 RoPE/RMSNorm）边界索引写错，表面不崩溃但 KL 散度飙升。',
+      },
+      {
+        q: '追问 2：如果某个金融/审计场景硬性要求完全确定性复现，有哪些工程代价？',
+        a: '需关闭非确定性归约算子或采用固定分块批不变 Kernel（Batch-Invariant Kernels），通常会牺牲 10%~25% 的矩阵乘吞吐效率。',
+      },
+    ],
+  },
+  {
+    id: 'qa-15-tma-warp-spec',
+    topic: 'Hopper/Blackwell 异步 Kernel 范式',
+    question: '为什么到了 Hopper/Blackwell 时代，传统“全员搬砖 + `__syncthreads()`”的旧 CUDA 写法跑不满一半算力？TMA、Warp 特化与 TMEM 是如何协同破局的？',
+    mechanism:
+      '随着 Tensor Core 算力暴涨，让上百个线程各自算地址搬运并反复全块停机同步会造成严重指令与寄存器浪费。Hopper 引入硬件 **TMA**（单线程按 Tensor Map 异步搬 2D/3D 块）+ 共享内存 **`mbarrier`**（字节计数+相位翻转），再配合 **Warp 特化**（Producer Warp 专职搬运并把寄存器让给 Consumer Warpgroup 跑 `wgmma`），实现搬运与计算 100% 异步重叠；Blackwell 进一步在每 SM 独立划出 **256 KB TMEM** 专放 `tcgen05` 累加器，彻底根治通用寄存器溢出。',
+    followUps: [
+      {
+        q: '追问 1：为什么 FlashAttention-4 在 Blackwell 上甚至要用软件多项式近似去算 Softmax `exp`？',
+        a: '因为 `tcgen05` 让矩阵算力再次翻倍，而 SM 里算 `exp2` 的特殊函数单元（MUFU）吞吐几乎没涨，Softmax 反客为主成了新瓶颈；借空闲 FP32 FMA 管线跑多项式近似能有效分流 MUFU 拥堵。',
+      },
+      {
+        q: '追问 2：工程团队日常优化算子，什么时候用 Triton/TileLang，什么时候才下潜 CuTe/CUTLASS？',
+        a: '90% 的访存密集融合算子（RMSNorm/RoPE/Softmax）用 Triton 一天拿 90%+ 带宽足够；跨 NPU/需显式管共享内存用 TileLang；只有 `ncu` 证实占端到端耗时 >15% 的极限 GEMM/MLA 热点才值得投入 CuTe/CUTLASS。',
+      },
+    ],
+  },
+  {
+    id: 'qa-16-prefix-routing-storm',
+    topic: '万卡推理控制面与重算风暴',
+    question: '千卡级推理集群为什么不能用传统 Round-Robin 负载均衡？一旦热点缓存节点突发宕机引发“重算风暴”，控制面该如何兜底？',
+    mechanism:
+      'LLM 推理节点在 HBM 里缓存了海量前缀 KV（Coding Agent 前缀命中率可达 96%），属于极度重状态服务。Round-Robin 会把多轮请求打散到不同节点令前缀命中归零；必须改用 **Prefix-Aware Routing** 联合前缀树索引与排队深度打分。而热点节点宕机时，上百个长上下文会话瞬间漂移会引爆 10~20 倍冷启动 Prefill 洪峰（重算风暴），需靠 **热点前缀双副本热备 + L4 独立 RDMA 分布式 KV 池（Dynamo/Mooncake+NIXL）+ 冷重算令牌桶限流** 三道防线兜底。',
+    followUps: [
+      {
+        q: '追问 1：多租户平台共享前缀缓存时，必须堵死什么严重安全漏洞？',
+        a: '定时侧信道攻击（Timing Side-Channel）：攻击者探测前缀 TTFT 是否骤降就能猜出其他租户的机密提示词。必须在链式块哈希中混入租户专属 `cache_salt` 强制物理逻辑隔离。',
+      },
+      {
+        q: '追问 2：什么时候从远端 RDMA KV 池拉取反而不如本地直接重算 Prefill？',
+        a: '当复用前缀太短或跨机网络太慢（如普通 10GbE），满足 `KV体积 ÷ 有效网络带宽 > 本地重算耗时` 时，拉取反而比本地重算更慢，网关应按长度阈值自动切换。',
+      },
+    ],
+  },
+  {
+    id: 'qa-17-agent-rl-inversion',
+    topic: 'Agent 320:1 倒挂与异步 RL 权重同步',
+    question: 'Coding Agent 的 320:1 输入输出比倒挂 + 20 秒工具暂停，以及 RLHF/GRPO 的长尾 Rollout，分别要求推理系统做出哪些底层改造？',
+    mechanism:
+      'Coding Agent 每轮 91% 的墙钟时间在等待外部编译/测试工具，若死占 GPU HBM 会令并发暴跌；必须采用“酒店退房寄行李”式的 **异步 DRAM/SSD KV 卸载 + 延迟淘汰（Lazy Eviction，避开 50ms 快工具颠簸）**，并用 CPU 异步预计算 **FSM 语法位掩码（xgrammar）** 把 JSON/Tool Call 约束耗时压到 <50µs。而在 RL 后训练中，采用 **异步解耦 Rollout 池** 消除超长 CoT 尾延迟空等，并用 **NCCL/RDMA/CUDA IPC 在 1~3 秒内零落盘热更新权重**。',
+    followUps: [
+      {
+        q: '追问 1：异步 RL Rollout 容忍 1~2 步旧权重（Off-Policy）会带来什么算法隐患？如何修正？',
+        a: '会引入策略陈旧度（Staleness）导致梯度分布偏移甚至 Reward 崩溃；必须配合截断重要性采样（Truncated IS）权重修正与 KL 散度惩罚把策略拉回稳定区间。',
+      },
+      {
+        q: '追问 2：如何利用同一套在线集群的夜间闲置算力大幅摊薄 RL Rollout 成本？',
+        a: '通过混部潮汐调度将低优先级离线/RL Rollout 请求塞入在线引擎剩余的 Token Budget 与 KV 块，在线流量到达时毫秒级抢占让路，把 24 小时集群有效利用率从 30% 拉升至 75%+。',
+      },
+    ],
+  },
+  {
+    id: 'qa-18-principal-build-vs-buy',
+    topic: '首席架构师：端侧/多模态与自建经济账',
+    question: '为什么视频生成模型（DiT）开 W4A16 量化反而可能变慢？面对“买商用 API vs 自建云集群 vs 端侧统一内存”，Principal 工程师如何用经济账拍板？',
+    mechanism:
+      'DiT 每步去噪都在处理海量时空 Patch，全程死硬的 **Compute-Bound**，开 W4A16 省不了主导算力耗时却徒增反量化指令开销，必须用原生算力翻倍的 **FP8 / NVFP4**。而在“自建 vs 买 API”决策上，核心看 **24 小时占用率 + 月消费规模 + 运维人力摊销**：日均占用率 < 25% 或月账单 < $15k 时，自建的闲置折旧与 24×7 人力远贵于商用 API；只有月消费跨过 $30k+、流量平稳（或有合规/私模刚需）才自建；而端侧大统一内存（如 512GB M3 Ultra）搭配稀疏 MoE（如 671B-Q4 仅激活 37B）则是个人离线与隐私场景的绝佳解。',
+    followUps: [
+      {
+        q: '追问 1：为什么 512GB Mac Studio 跑 671B DeepSeek-Q4（MoE）单人速度反而快过跑 70B 稠密模型？',
+        a: '端侧 Batch=1 速度取决于每步实际搬运字节数：70B 稠密 4-bit 每步搬 ~38 GB（~15.5 tok/s），而 671B MoE 每步仅激活 37B 参数（~20 GB），速度反超至 ~29.5 tok/s！',
+      },
+      {
+        q: '追问 2：作为 Principal 工程师接手一个已有千卡推理舰队，哪三刀最能在一个季度内省下 40% 成本？',
+        a: '第一刀：全线切 FP8 + Prefix-Aware Routing 压低单 Token 计算与重算成本；第二刀：用开环压测重算 Goodput 拐点并回收过保守的冗余水位；第三刀：夜间/波谷混部离线批处理与 RL 任务拉满 24h 占用率。',
+      },
+    ],
+  },
 ];

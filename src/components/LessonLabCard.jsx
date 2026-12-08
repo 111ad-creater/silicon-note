@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Rocket, FlaskConical } from 'lucide-react';
+import { Rocket, FlaskConical, ArrowRight } from 'lucide-react';
 import { LESSON_LAB_WIDGETS } from '../data/labCatalog';
 
 function PillButton({ active, onClick, children }) {
@@ -57,6 +57,11 @@ function LessonLabCardInner({ cfg, onOpenLabWithPreset }) {
   const [miniOsFixed, setMiniOsFixed] = useState(true);
   const [miniDvfsV, setMiniDvfsV] = useState(1.0);
   const [miniAgenticOpt, setMiniAgenticOpt] = useState(true);
+  const [miniSpecAlpha, setMiniSpecAlpha] = useState(cfg.defaultPreset.specAlpha ?? 0.8);
+  const [miniPdBw, setMiniPdBw] = useState(cfg.defaultPreset.pdLinkBwGBs ?? 50);
+  const [miniBudget, setMiniBudget] = useState(cfg.defaultPreset.tokenBudget ?? 2048);
+  const [miniTpSize, setMiniTpSize] = useState(cfg.defaultPreset.tpSize ?? 16);
+  const [miniPrefixHit, setMiniPrefixHit] = useState(cfg.defaultPreset.prefixHitPct ?? 85);
 
   // Build dynamic outgoing preset reflecting user's mini-interaction
   const buildOutgoingPreset = () => {
@@ -118,6 +123,37 @@ function LessonLabCardInner({ cfg, onOpenLabWithPreset }) {
         return { ctx: 100, batch: 8, bw: 2400, attn: 'gqa', agentic: true };
       case 'goodput_sweep':
         return { ctx: 8, batch: sloBatch, bw: 2000, attn: 'gqa' };
+      case 'spec_decode_mini':
+        return {
+          mode: 'scheduler',
+          schedPolicy: 'chunked',
+          specDecode: true,
+          specAlpha: miniSpecAlpha,
+          specGamma: 4,
+        };
+      case 'pd_chunked_mini':
+        return { mode: 'scheduler', schedPolicy: 'disagg', pdLinkBwGBs: miniPdBw };
+      case 'capacity_6step_mini':
+        return {
+          mode: 'scheduler',
+          schedPolicy: miniBudget === 0 ? 'continuous' : 'chunked',
+          tokenBudget: miniBudget || 2048,
+        };
+      case 'memory_map_mini':
+        return {
+          mode: 'tp_cliff',
+          tpModel: '70B',
+          tpSize: miniTpSize,
+          interconnect: 'hgx_nvlink',
+        };
+      case 'open_loop_oom_mini':
+        return {
+          mode: 'capacity',
+          modelId: 'llama3-8b',
+          gpuId: 'h100',
+          precision: 'BF16',
+          prefixHitPct: miniPrefixHit,
+        };
       default:
         return cfg.defaultPreset;
     }
@@ -750,18 +786,143 @@ function LessonLabCardInner({ cfg, onOpenLabWithPreset }) {
         );
       }
 
+      case 'spec_decode_mini': {
+        const expected =
+          miniSpecAlpha >= 0.999 ? 5 : (1 - Math.pow(miniSpecAlpha, 5)) / (1 - miniSpecAlpha);
+        const speedup = expected / 1.44;
+        const colorCls =
+          speedup >= 1.5 ? 'text-emerald-500' : speedup < 1.0 ? 'text-rose-500' : 'text-amber-500';
+        return (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-1.5">
+              <PillButton active={miniSpecAlpha === 0.4} onClick={() => setMiniSpecAlpha(0.4)}>
+                α=0.40 (差草稿)
+              </PillButton>
+              <PillButton active={miniSpecAlpha === 0.8} onClick={() => setMiniSpecAlpha(0.8)}>
+                α=0.80 (好草稿)
+              </PillButton>
+              <PillButton active={miniSpecAlpha === 0.9} onClick={() => setMiniSpecAlpha(0.9)}>
+                α=0.90 (EAGLE/MTP)
+              </PillButton>
+            </div>
+            <span className={`font-mono text-xs font-bold ${colorCls}`}>
+              期望 {expected.toFixed(2)} tok/轮 · 净提速 {speedup.toFixed(2)}×
+            </span>
+          </div>
+        );
+      }
+
+      case 'pd_chunked_mini': {
+        const tx = (1.074 / miniPdBw) * 1000 + 2.5;
+        return (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-1.5">
+              <PillButton active={miniPdBw === 12.5} onClick={() => setMiniPdBw(12.5)}>
+                100G 以太网 (12.5 GB/s)
+              </PillButton>
+              <PillButton active={miniPdBw === 50} onClick={() => setMiniPdBw(50)}>
+                IB RDMA (50 GB/s)
+              </PillButton>
+              <PillButton active={miniPdBw === 450} onClick={() => setMiniPdBw(450)}>
+                NVLink (450 GB/s)
+              </PillButton>
+            </div>
+            <span className={`font-mono text-xs font-bold ${miniPdBw < 50 ? 'text-rose-500' : 'text-emerald-500'}`}>
+              8K KV 跨机边界税：{tx.toFixed(1)} ms ({miniPdBw < 50 ? '⚠️ 边界税过重' : '✅ 秒级隔离'})
+            </span>
+          </div>
+        );
+      }
+
+      case 'capacity_6step_mini': {
+        const itlMap = {
+          0: { label: '227ms 🚨 严重卡死', cls: 'text-rose-500' },
+          1024: { label: '25ms ✅ 丝滑', cls: 'text-emerald-500' },
+          2048: { label: '41ms ✅ 达标', cls: 'text-emerald-500' },
+          4096: { label: '78ms ⚠️ 违约', cls: 'text-amber-500' },
+        };
+        const cur = itlMap[miniBudget] || itlMap[2048];
+        return (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-1.5">
+              <PillButton active={miniBudget === 0} onClick={() => setMiniBudget(0)}>
+                无分块 (0)
+              </PillButton>
+              <PillButton active={miniBudget === 1024} onClick={() => setMiniBudget(1024)}>
+                Budget=1024
+              </PillButton>
+              <PillButton active={miniBudget === 2048} onClick={() => setMiniBudget(2048)}>
+                Budget=2048
+              </PillButton>
+              <PillButton active={miniBudget === 4096} onClick={() => setMiniBudget(4096)}>
+                Budget=4096
+              </PillButton>
+            </div>
+            <span className={`font-mono text-xs font-bold ${cur.cls}`}>
+              Max ITL：{cur.label}
+            </span>
+          </div>
+        );
+      }
+
+      case 'memory_map_mini': {
+        const tpMap = {
+          4: { label: '14.8ms', cls: 'text-sky-500' },
+          8: { label: '8.6ms ✅ 最优', cls: 'text-emerald-500' },
+          16: { label: '9.3ms 🚨 跨机反慢 2×费用!', cls: 'text-rose-500' },
+        };
+        const cur = tpMap[miniTpSize] || tpMap[16];
+        return (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-1.5">
+              <PillButton active={miniTpSize === 4} onClick={() => setMiniTpSize(4)}>
+                TP=4 (机内)
+              </PillButton>
+              <PillButton active={miniTpSize === 8} onClick={() => setMiniTpSize(8)}>
+                TP=8 (机内极限)
+              </PillButton>
+              <PillButton active={miniTpSize === 16} onClick={() => setMiniTpSize(16)}>
+                TP=16 (跨出8卡悬崖!)
+              </PillButton>
+            </div>
+            <span className={`font-mono text-xs font-bold ${cur.cls}`}>
+              单步延迟：{cur.label}
+            </span>
+          </div>
+        );
+      }
+
+      case 'open_loop_oom_mini': {
+        const highHit = miniPrefixHit >= 85;
+        return (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-1.5">
+              <PillButton active={miniPrefixHit === 20} onClick={() => setMiniPrefixHit(20)}>
+                缓存命中 20%
+              </PillButton>
+              <PillButton active={miniPrefixHit === 85} onClick={() => setMiniPrefixHit(85)}>
+                缓存命中 85%
+              </PillButton>
+            </div>
+            <span className={`font-mono text-xs font-bold ${highHit ? 'text-emerald-500' : 'text-amber-500'}`}>
+              {highHit ? 'Goodput 高 · $0.29/1M · 降本 40%' : 'Prefill 抢占重 · $0.48/1M'}
+            </span>
+          </div>
+        );
+      }
+
       default:
         return null;
     }
   };
 
   return (
-    <div className="rounded-xl border border-indigo-500/30 border-l-4 border-l-[#4F46E5] bg-indigo-500/[0.06] dark:bg-indigo-950/25 p-4 sm:p-5 space-y-4 shadow-sm">
+    <div className="rounded-2xl border border-indigo-500/25 border-l-[3px] border-l-indigo-500 bg-surface shadow-card dark:shadow-none p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <FlaskConical className="w-4 h-4 text-[#4F46E5] dark:text-indigo-400 shrink-0" />
+          <FlaskConical className="w-4 h-4 text-indigo-500 dark:text-indigo-400 shrink-0" />
           <span className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
-            🧪 动手验证直觉 · 随堂直觉沙盒
+            动手验证直觉 · 随堂沙盒
           </span>
         </div>
         <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25">
@@ -770,16 +931,16 @@ function LessonLabCardInner({ cfg, onOpenLabWithPreset }) {
       </div>
 
       <div className="space-y-1">
-        <h3 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+        <h3 className="font-bold text-sm sm:text-base text-fg">
           {cfg.title}
         </h3>
-        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+        <p className="text-xs text-fg-muted leading-relaxed">
           {cfg.desc}
         </p>
       </div>
 
       {/* Inline lightweight interactive preview */}
-      <div className="rounded-xl border border-indigo-500/20 bg-white/80 dark:bg-[#060A13]/80 p-3.5">
+      <div className="rounded-xl border border-line bg-well p-4">
         {renderPreview()}
       </div>
 
@@ -791,7 +952,8 @@ function LessonLabCardInner({ cfg, onOpenLabWithPreset }) {
           className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#4F46E5] hover:bg-indigo-500 text-white shadow-sm transition-all active:scale-[0.99]"
         >
           <Rocket className="w-3.5 h-3.5" />
-          <span>🚀 带着当前参数进入交互实验室深玩 →</span>
+          <span>带着当前参数进入实验室深玩</span>
+          <ArrowRight className="w-3.5 h-3.5" />
         </button>
       </div>
     </div>

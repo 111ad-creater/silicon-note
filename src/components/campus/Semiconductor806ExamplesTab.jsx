@@ -58,7 +58,7 @@ export default function Semiconductor806ExamplesTab() {
   return (
     <div className="space-y-6">
       {/* Top 806 Continuity Equation Template Banner + Quick Nav */}
-      <section className="rounded-2xl border border-[#0D9488]/30 bg-white/95 dark:bg-[#0B1120]/95 p-5 sm:p-6 space-y-4 shadow-sm">
+      <section className="rounded-2xl border border-[#0D9488]/30 bg-white/95 dark:bg-surface p-5 sm:p-6 space-y-4 shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 text-xs font-mono font-semibold text-[#0F766E] dark:text-teal-300 uppercase tracking-wider">
@@ -118,7 +118,7 @@ export default function Semiconductor806ExamplesTab() {
             <article
               key={ex.id}
               id={ex.id}
-              className="scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/90 p-5 sm:p-7 space-y-5 shadow-sm"
+              className="scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-7 space-y-5 shadow-sm"
             >
               {/* Example Header */}
               <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
@@ -189,7 +189,7 @@ export default function Semiconductor806ExamplesTab() {
                       key={step.id}
                       className={`rounded-xl border transition-colors overflow-hidden ${
                         isOpen
-                          ? 'border-[#0D9488]/45 bg-white dark:bg-[#060A13]/60'
+                          ? 'border-[#0D9488]/45 bg-white dark:bg-well'
                           : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40'
                       }`}
                     >
@@ -236,7 +236,7 @@ export default function Semiconductor806ExamplesTab() {
                               blk.type === 'formula' ? (
                                 <div
                                   key={bIdx}
-                                  className="rounded-xl border border-[#0D9488]/35 bg-teal-50/60 dark:bg-[#050811] px-4 py-3.5 space-y-1.5"
+                                  className="rounded-xl border border-[#0D9488]/35 bg-teal-50/60 dark:bg-term px-4 py-3.5 space-y-1.5"
                                 >
                                   {blk.label && (
                                     <div className="flex items-center gap-1.5 text-[11px] font-mono font-semibold text-[#0F766E] dark:text-teal-400">

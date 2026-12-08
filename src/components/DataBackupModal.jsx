@@ -1,26 +1,51 @@
 import React, { useState, useEffect } from 'react';
-import { X, Download, Upload, CheckCircle2, AlertTriangle, Database } from 'lucide-react';
+import { X, Download, Upload, CheckCircle2, AlertTriangle, Database, Bookmark } from 'lucide-react';
 import {
   exportAllSiliconNoteData,
   importAllSiliconNoteData,
 } from '../utils/activityStore';
+import {
+  STORAGE_RESOURCES_KEY,
+  STORAGE_DISMISSED_SEEDS_KEY,
+  RESOURCES_UPDATED_EVENT,
+  getResourcesBackupStats,
+} from '../utils/resourcesStorage';
 
 export default function DataBackupModal({ isOpen, onClose }) {
   const [status, setStatus] = useState(null); // { ok: boolean, msg: string }
+  const [resStats, setResStats] = useState(null);
 
   useEffect(() => {
     if (!isOpen) return undefined;
+    setResStats(getResourcesBackupStats());
     const handleKey = (e) => {
       if (e.key === 'Escape') onClose();
     };
+    const refreshStats = () => setResStats(getResourcesBackupStats());
     window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
+    window.addEventListener(RESOURCES_UPDATED_EVENT, refreshStats);
+    return () => {
+      window.removeEventListener('keydown', handleKey);
+      window.removeEventListener(RESOURCES_UPDATED_EVENT, refreshStats);
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
   const handleExport = () => {
     const payload = exportAllSiliconNoteData();
+    // Explicitly ensure resources & dismissed-seeds keys are included if present in localStorage
+    [STORAGE_RESOURCES_KEY, STORAGE_DISMISSED_SEEDS_KEY].forEach((key) => {
+      try {
+        const val = localStorage.getItem(key);
+        if (val !== null && !(key in payload.data)) {
+          payload.data[key] = val;
+        }
+      } catch {
+        // ignore storage errors
+      }
+    });
+
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
       type: 'application/json',
     });
@@ -32,7 +57,7 @@ export default function DataBackupModal({ isOpen, onClose }) {
     URL.revokeObjectURL(url);
     setStatus({
       ok: true,
-      msg: `已导出 ${Object.keys(payload.data).length} 项本地学习进度与错题记录！`,
+      msg: `已导出 ${Object.keys(payload.data).length} 项本地学习进度、好站笔记与错题记录！`,
     });
   };
 
@@ -44,9 +69,24 @@ export default function DataBackupModal({ isOpen, onClose }) {
       try {
         const json = JSON.parse(String(reader.result || ''));
         const count = importAllSiliconNoteData(json);
+
+        // Explicitly restore & broadcast resources updates when present in backup
+        const hasResourceKeys = [STORAGE_RESOURCES_KEY, STORAGE_DISMISSED_SEEDS_KEY].some(
+          (k) => typeof json?.data?.[k] === 'string'
+        );
+        if (hasResourceKeys) {
+          [STORAGE_RESOURCES_KEY, STORAGE_DISMISSED_SEEDS_KEY].forEach((key) => {
+            if (typeof json.data[key] === 'string') {
+              localStorage.setItem(key, json.data[key]);
+            }
+          });
+        }
+        window.dispatchEvent(new Event(RESOURCES_UPDATED_EVENT));
+        setResStats(getResourcesBackupStats());
+
         setStatus({
           ok: true,
-          msg: `成功恢复 ${count} 项本地学习数据！1 秒后自动刷新页面生效。`,
+          msg: `成功恢复 ${count} 项本地学习与好站笔记数据！1 秒后自动刷新页面生效。`,
         });
         setTimeout(() => window.location.reload(), 1000);
       } catch (err) {
@@ -61,28 +101,50 @@ export default function DataBackupModal({ isOpen, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/35 dark:bg-black/60 backdrop-blur-md"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B1120] shadow-2xl p-5 sm:p-6 space-y-5"
+        role="dialog"
+        aria-modal="true"
+        className="w-full max-w-lg rounded-panel border border-line/80 sn-glass-modal p-6 space-y-5 animate-fade-in-up"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Database className="w-5 h-5 text-sky-400" />
-            <h3 className="font-bold text-base text-slate-900 dark:text-white">
+            <Database className="w-5 h-5 text-accent-fg" />
+            <h3 className="font-bold text-base text-fg">
               跨设备学习数据备份与同步（PC ↔ iPad）
             </h3>
           </div>
-          <button type="button" onClick={onClose} className="p-1 rounded-lg text-slate-400 hover:text-white">
-            <X className="w-5 h-5" />
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="关闭备份弹窗"
+            className="sn-icon-btn"
+          >
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-          将当前浏览器保存的 48 课掌握进度、训练营 L0~L6 打卡记录、校内 CMOS/806 进度、学习热力图与智能错题本打包为一个 JSON 文件，零服务器成本实现电脑与 iPad 互相同步。
+        <p className="text-xs text-fg-muted leading-relaxed">
+          将当前浏览器保存的 57 课掌握进度、好站与个人笔记收藏（含自建链接、备注与置顶状态）、训练营 L0~L6 打卡记录、校内 CMOS/806 进度、学习热力图与智能错题本打包为一个 JSON 文件，零服务器成本实现电脑与 iPad 互相同步。
         </p>
+
+        {resStats && (
+          <div className="sn-well p-3 space-y-1">
+            <div className="flex items-center gap-1.5 text-[11.5px] font-mono text-fg">
+              <Bookmark className="w-3.5 h-3.5 text-ok-fg shrink-0" />
+              <span>
+                当前已收录 {resStats.totalActive} 条好站笔记（自建 {resStats.customCount} · 已改备注/置顶 {resStats.editedSeedCount}
+                {resStats.dismissedCount > 0 ? ` · 已隐藏默认 ${resStats.dismissedCount}` : ''}）
+              </span>
+            </div>
+            <div className="text-[10.5px] font-mono text-fg-subtle pl-5">
+              备份自动同步 {STORAGE_RESOURCES_KEY} 与 {STORAGE_DISMISSED_SEEDS_KEY}
+            </div>
+          </div>
+        )}
 
         <div className="grid sm:grid-cols-2 gap-3">
           <button
@@ -94,7 +156,7 @@ export default function DataBackupModal({ isOpen, onClose }) {
             <span>导出学习数据 JSON</span>
           </button>
 
-          <label className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs font-bold border border-emerald-500/40 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 cursor-pointer transition-colors">
+          <label className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs font-bold border border-ok/40 bg-ok/15 hover:bg-ok/25 text-ok-fg cursor-pointer transition-colors">
             <Upload className="w-4 h-4" />
             <span>导入 JSON 恢复同步</span>
             <input type="file" accept=".json" onChange={handleImport} className="hidden" />
@@ -105,8 +167,8 @@ export default function DataBackupModal({ isOpen, onClose }) {
           <div
             className={`rounded-xl border p-3 flex items-center gap-2 text-xs ${
               status.ok
-                ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
-                : 'border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-300'
+                ? 'border-ok/40 bg-ok/10 text-ok-fg'
+                : 'border-danger/40 bg-danger/10 text-danger-fg'
             }`}
           >
             {status.ok ? (

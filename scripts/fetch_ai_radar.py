@@ -3,6 +3,7 @@ import re
 import sys
 import json
 import time
+import hashlib
 import html as html_lib
 import urllib.request
 import urllib.error
@@ -17,6 +18,7 @@ SKIP_IF_FRESH = os.environ.get("SKIP_IF_FRESH", "").strip() == "1"
 OUTPUT_PATH = "public/data/ai-radar.json"
 BJ_TZ = timezone(timedelta(hours=8))
 MAX_AGE_DAYS = 14
+RETENTION_DAYS = 90  # 滚动保留最近 3 个月（90 天）资讯
 
 # (category, query, days_window, topic)
 SEARCH_QUERIES = [
@@ -612,6 +614,111 @@ def summarize_with_gemini(raw_items, url_to_time, url_to_image, now_bj: datetime
     return parsed
 
 
+def _parse_archive_dt(raw: str, fallback_dt: datetime | None = None) -> datetime | None:
+    if raw and isinstance(raw, str):
+        s = raw.strip()
+        for fmt in ("%Y-%m-%d %H:%M", "%Y-%m-%d"):
+            m = re.match(r"(\d{4}-\d{2}-\d{2}(?:\s+\d{2}:\d{2})?)", s)
+            if m:
+                token = m.group(1)
+                try:
+                    if len(token) == 10 and fmt == "%Y-%m-%d":
+                        return datetime.strptime(token, fmt).replace(tzinfo=BJ_TZ)
+                    if len(token) > 10 and fmt == "%Y-%m-%d %H:%M":
+                        return datetime.strptime(token, fmt).replace(tzinfo=BJ_TZ)
+                except ValueError:
+                    pass
+    return fallback_dt
+
+
+def _make_stable_radar_id(item: dict, dt: datetime | None) -> str:
+    date_part = dt.strftime("%Y%m%d") if dt else "undated"
+    key = (item.get("source_url") or item.get("title_zh") or "").strip().lower().rstrip("/")
+    digest = hashlib.sha1(key.encode("utf-8")).hexdigest()[:8]
+    return f"radar-{date_part}-{digest}"
+
+
+def merge_with_archive(new_digest: dict, now_bj: datetime) -> dict:
+    """Merge newly fetched items with existing archive, deduplicate, keep last 90 days, sort newest-first."""
+    cutoff = now_bj - timedelta(days=RETENTION_DAYS)
+    collected_stamp = now_bj.strftime("%Y-%m-%d %H:%M")
+
+    old_items = []
+    old_fallback_dt = None
+    if os.path.exists(OUTPUT_PATH):
+        try:
+            with open(OUTPUT_PATH, "r", encoding="utf-8") as f:
+                existing = json.load(f)
+            old_items = existing.get("items") or []
+            old_fallback_dt = _parse_archive_dt(str(existing.get("updated_at") or ""), None)
+        except Exception as e:
+            print(f"[Warn] Failed to read existing archive {OUTPUT_PATH}: {e}")
+
+    # Normalize & stamp new items (new items take priority on dedup)
+    merged_by_key = {}
+    url_to_key = {}
+    title_to_key = {}
+
+    def _upsert(item: dict, is_new: bool, fallback_dt: datetime | None):
+        if not isinstance(item, dict):
+            return
+        url_norm = (item.get("source_url") or "").strip().lower().rstrip("/")
+        title_norm = re.sub(r"\s+", " ", (item.get("title_zh") or "").strip().lower())
+        if not url_norm and not title_norm:
+            return
+
+        existing_key = url_to_key.get(url_norm) if url_norm else None
+        if not existing_key and title_norm:
+            existing_key = title_to_key.get(title_norm)
+
+        entry = dict(item)
+        if is_new:
+            entry["collected_at"] = entry.get("collected_at") or collected_stamp
+        elif not entry.get("collected_at") and fallback_dt:
+            entry["collected_at"] = fallback_dt.strftime("%Y-%m-%d %H:%M")
+
+        eff_dt = _parse_archive_dt(entry.get("published_at") or "", None) or _parse_archive_dt(
+            entry.get("collected_at") or "", fallback_dt
+        )
+        if eff_dt is None or eff_dt < cutoff:
+            return
+
+        if existing_key and not is_new:
+            # Keep newer version, but preserve earlier collected_at if present
+            prev_col = entry.get("collected_at")
+            if prev_col and not merged_by_key[existing_key][0].get("collected_at"):
+                merged_by_key[existing_key][0]["collected_at"] = prev_col
+            return
+
+        dedup_key = existing_key or (url_norm or title_norm)
+        entry["id"] = _make_stable_radar_id(entry, eff_dt)
+        merged_by_key[dedup_key] = (entry, eff_dt)
+        if url_norm:
+            url_to_key[url_norm] = dedup_key
+        if title_norm:
+            title_to_key[title_norm] = dedup_key
+
+    for it in new_digest.get("items") or []:
+        _upsert(it, is_new=True, fallback_dt=now_bj)
+    for it in old_items:
+        _upsert(it, is_new=False, fallback_dt=old_fallback_dt)
+
+    # Sort strictly by effective timestamp descending (newest first)
+    sorted_pairs = sorted(
+        merged_by_key.values(),
+        key=lambda pair: (pair[1].timestamp(), pair[0].get("collected_at") or "", pair[0].get("id") or ""),
+        reverse=True,
+    )
+    final_items = [pair[0] for pair in sorted_pairs]
+
+    return {
+        "updated_at": new_digest.get("updated_at") or now_bj.strftime("%Y-%m-%d %H:%M (UTC+8)"),
+        "retention_days": RETENTION_DAYS,
+        "total_count": len(final_items),
+        "items": final_items,
+    }
+
+
 if __name__ == "__main__":
     if not TAVILY_API_KEY or not GEMINI_API_KEY:
         print("[Error] Missing TAVILY_API_KEY or GEMINI_API_KEY.", file=sys.stderr)
@@ -631,7 +738,9 @@ if __name__ == "__main__":
         print("[Error] Gemini produced 0 valid dated items.", file=sys.stderr)
         sys.exit(1)
 
+    digest = merge_with_archive(digest, now_bj)
+
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump(digest, f, ensure_ascii=False, indent=2)
-    print(f"[OK] Saved {digest['total_count']} items to {OUTPUT_PATH}")
+    print(f"[OK] Saved {digest['total_count']} items (rolling {RETENTION_DAYS}d archive) to {OUTPUT_PATH}")

@@ -4,15 +4,15 @@ import { loadActivityLog, getTodayIso } from '../utils/activityStore';
 
 function getCellColor(count) {
   if (!count || count <= 0) {
-    return 'bg-slate-200/80 dark:bg-slate-800/90 border-slate-300/40 dark:border-slate-700/40';
+    return 'bg-surface-2 border-transparent';
   }
   if (count <= 2) {
-    return 'bg-emerald-500/35 border-emerald-500/40';
+    return 'bg-ok/30 border-ok/20';
   }
   if (count <= 5) {
-    return 'bg-emerald-500/65 border-emerald-400/50';
+    return 'bg-ok/65 border-ok/30';
   }
-  return 'bg-emerald-400 border-emerald-300 shadow-[0_0_6px_rgba(16,185,129,0.45)]';
+  return 'bg-ok border-ok/40';
 }
 
 export default function LearningHeatmap({ completedCount = 0 }) {
@@ -59,24 +59,24 @@ export default function LearningHeatmap({ completedCount = 0 }) {
   }, [activityLog, completedCount]);
 
   return (
-    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-[#0B1120]/90 p-5 sm:p-6 space-y-4 shadow-sm">
+    <div className="sn-card p-5 sm:p-6 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-0.5">
-          <div className="inline-flex items-center gap-2 text-xs font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
-            <Flame className="w-4 h-4" />
+          <div className="inline-flex items-center gap-2 sn-eyebrow text-ok-fg">
+            <Flame className="w-3.5 h-3.5" />
             <span>26-WEEK LEARNING HEATMAP · 近半年学习热力图</span>
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            完成课程、刷题、实验调参或训练营打卡均自动点亮芯片绿格（累计活跃 {activeDays} 天 · {totalActions} 次学习动作）
+          <p className="text-xs text-fg-muted">
+            完成课程、刷题、实验调参或训练营打卡均自动点亮活跃格（累计活跃 {activeDays} 天 · {totalActions} 次学习动作）
           </p>
         </div>
 
-        <div className="flex items-center gap-1.5 text-[10px] font-mono text-slate-400">
+        <div className="flex items-center gap-1.5 text-[10px] font-mono text-fg-subtle">
           <span>Less</span>
-          <span className="w-3 h-3 rounded-sm bg-slate-200 dark:bg-slate-800" />
-          <span className="w-3 h-3 rounded-sm bg-emerald-500/35" />
-          <span className="w-3 h-3 rounded-sm bg-emerald-500/65" />
-          <span className="w-3 h-3 rounded-sm bg-emerald-400" />
+          <span className="w-3 h-3 rounded-[3px] bg-surface-2" />
+          <span className="w-3 h-3 rounded-[3px] bg-ok/30" />
+          <span className="w-3 h-3 rounded-[3px] bg-ok/65" />
+          <span className="w-3 h-3 rounded-[3px] bg-ok" />
           <span>More</span>
         </div>
       </div>

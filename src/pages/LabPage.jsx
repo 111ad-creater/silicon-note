@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import {
   FlaskConical,
   HardDrive,
@@ -8,12 +8,17 @@ import {
   Layers,
   Flame,
   Clock,
-  BookOpen,
   Zap,
   Thermometer,
   Trophy,
+  Gauge,
+  Network,
+  LayoutGrid,
 } from 'lucide-react';
 import { LAB_TABS } from '../data/labCatalog';
+import { getLabDepth } from '../utils/depth';
+import { DEPTH_ORDER, getDepthStyle } from '../components/depth/depthStyles';
+import { DepthBadge, DepthMeter } from '../components/depth/DepthBadge';
 import Lab1KvCache from '../components/labs/Lab1KvCache';
 import Lab2GpuTpu from '../components/labs/Lab2GpuTpu';
 import Lab3PrecisionQuant from '../components/labs/Lab3PrecisionQuant';
@@ -24,6 +29,8 @@ import Lab7NsightTimeline from '../components/labs/Lab7NsightTimeline';
 import Lab8NpuAdapter from '../components/labs/Lab8NpuAdapter';
 import Lab9ArchDvfs from '../components/labs/Lab9ArchDvfs';
 import Lab10ChipLadder from '../components/labs/Lab10ChipLadder';
+import Lab11ServingCapacity from '../components/labs/Lab11ServingCapacity';
+import Lab12MemoryMapScale from '../components/labs/Lab12MemoryMapScale';
 
 const LAB_ICONS = {
   lab1: HardDrive,
@@ -36,6 +43,8 @@ const LAB_ICONS = {
   lab8: Zap,
   lab9: Thermometer,
   lab10: Trophy,
+  lab11: Gauge,
+  lab12: Network,
 };
 
 export default function LabPage({
@@ -45,92 +54,241 @@ export default function LabPage({
   presetNonce = 0,
   onOpenLesson,
 }) {
+  const [depthFilter, setDepthFilter] = useState('all');
+  const [overviewOpen, setOverviewOpen] = useState(false);
+  const [railStuck, setRailStuck] = useState(false);
+
   const currentTab = LAB_TABS.find((t) => t.id === activeLab) || LAB_TABS[0];
 
+  const activeChipRef = useRef(null);
+  const sentinelRef = useRef(null);
+  const railRef = useRef(null);
+  const stageRef = useRef(null);
+  const prevLabIdRef = useRef(currentTab.id);
+
+  const visibleTabs = useMemo(() => {
+    if (depthFilter === 'all') return LAB_TABS;
+    return LAB_TABS.filter((t) => getLabDepth(t.id) === depthFilter);
+  }, [depthFilter]);
+
+  // Auto-reveal active chip in the horizontal rail
+  useEffect(() => {
+    activeChipRef.current?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  }, [currentTab.id]);
+
+  // Detect sticky rail state for subtle drop shadow
+  useEffect(() => {
+    const el = sentinelRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setRailStuck(!entry.isIntersecting);
+      },
+      { rootMargin: '-54px 0px 0px 0px', threshold: 0 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // On lab change, scroll stage into view only if stage top is scrolled above the rail
+  useEffect(() => {
+    if (prevLabIdRef.current === currentTab.id) return;
+    prevLabIdRef.current = currentTab.id;
+    const stageEl = stageRef.current;
+    const railEl = railRef.current;
+    if (!stageEl || !railEl) return;
+    const railBottom = railEl.getBoundingClientRect().bottom;
+    const stageTop = stageEl.getBoundingClientRect().top;
+    if (stageTop < railBottom) {
+      window.scrollTo({
+        top: Math.max(0, window.scrollY + stageTop - railBottom - 16),
+        behavior: 'smooth',
+      });
+    }
+  }, [currentTab.id]);
+
   return (
-    <div className="py-6 sm:py-8 space-y-6">
-      {/* Lab Center Header */}
+    <div className="py-5 sm:py-6 space-y-5">
+      {/* Compact Lab Center Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 text-xs font-mono text-emerald-600 dark:text-emerald-400">
-            <FlaskConical className="w-4 h-4" />
-            <span>10-IN-1 INTERACTIVE VISUALIZATION LAB · 交互式可视化实验与芯片天梯中心</span>
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <DepthBadge depth={getLabDepth(currentTab.id)} size="sm" />
+            <span className="text-xs font-mono text-fg-subtle">
+              {currentTab.number} · {currentTab.moduleTag}
+            </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-            {currentTab.number} · {currentTab.title}
+          <h1 className="text-[clamp(22px,3vw,28px)] font-bold tracking-[-0.024em] text-fg leading-tight">
+            {currentTab.title}
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-[13px] text-fg-muted max-w-3xl">
             {currentTab.desc}
           </p>
         </div>
 
-        {/* Linked Curriculum Lessons Quick Chips */}
-        {currentTab.linkedLessons && currentTab.linkedLessons.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-mono text-slate-400 flex items-center gap-1">
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>联动课程：</span>
-            </span>
-            {currentTab.linkedLessons.map((lid) => (
+        {/* Linked Curriculum Lessons + Overview Toggle */}
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          {currentTab.linkedLessons &&
+            currentTab.linkedLessons.map((lid) => (
               <button
                 key={lid}
+                type="button"
                 onClick={() => onOpenLesson && onOpenLesson(lid)}
-                className="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold border border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-500/20 transition-colors"
+                className="sn-chip hover:border-accent/50 hover:text-accent-fg transition-colors"
                 title={`返回第 ${lid} 课正文`}
               >
                 第 {lid} 课 ↗
               </button>
             ))}
-          </div>
-        )}
-      </div>
-
-      {/* 10-in-1 Horizontal Lab Tab Switcher */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-[#0B1120]/90 p-2 shadow-sm">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-          {LAB_TABS.map((tab) => {
-            const Icon = LAB_ICONS[tab.id] || FlaskConical;
-            const isActive = tab.id === currentTab.id;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => onSelectLab && onSelectLab(tab.id)}
-                className={`text-left p-2.5 sm:p-3 rounded-xl border transition-all flex flex-col justify-between gap-1.5 ${
-                  isActive
-                    ? 'border-sky-400 bg-sky-500/12 dark:bg-sky-500/15 shadow-sm'
-                    : 'border-transparent hover:border-slate-200 dark:hover:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900/60'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-1.5">
-                  <span
-                    className={`inline-flex items-center gap-1 text-[11px] font-mono font-bold ${
-                      isActive ? 'text-sky-600 dark:text-sky-300' : 'text-slate-500 dark:text-slate-400'
-                    }`}
-                  >
-                    <Icon className="w-3.5 h-3.5 shrink-0" />
-                    <span>{tab.number}</span>
-                  </span>
-                  <span className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
-                    {tab.moduleTag}
-                  </span>
-                </div>
-                <div
-                  className={`text-xs font-bold leading-snug ${
-                    isActive
-                      ? 'text-slate-900 dark:text-white'
-                      : 'text-slate-700 dark:text-slate-300'
-                  }`}
-                >
-                  {tab.shortTitle}
-                </div>
-              </button>
-            );
-          })}
+          <button
+            type="button"
+            onClick={() => setOverviewOpen((v) => !v)}
+            aria-expanded={overviewOpen}
+            className={`inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full text-xs font-medium border transition-all active:scale-[0.97] ${
+              overviewOpen
+                ? 'bg-accent/10 border-accent/35 text-accent-fg font-semibold'
+                : 'bg-surface border-line/80 text-fg-muted hover:text-fg hover:bg-surface-2'
+            }`}
+          >
+            <LayoutGrid className="w-3.5 h-3.5" />
+            <span>全部 {LAB_TABS.length} 个实验</span>
+          </button>
         </div>
       </div>
 
+      {/* Sentinel for sticky LabRail shadow */}
+      <div ref={sentinelRef} aria-hidden="true" className="h-px !mt-5 pointer-events-none" />
+
+      {/* Sticky Single-Row Liquid Glass LabRail */}
+      <div
+        ref={railRef}
+        className={`!mt-0 sticky top-[54px] z-30 -mx-5 sm:-mx-6 px-5 sm:px-6 py-2.5 sn-glass-bar ${
+          railStuck ? 'sn-nav-scrolled' : 'sn-nav-flush'
+        }`}
+      >
+        <div className="flex items-center gap-2.5">
+          {/* Depth Filter (meters only on < sm) */}
+          <div role="tablist" aria-label="按深度筛选实验" className="sn-segmented shrink-0">
+            {[
+              { id: 'all', label: '全部' },
+              { id: 'intro', label: '入门' },
+              { id: 'advanced', label: '进阶' },
+              { id: 'principal', label: '顶尖' },
+            ].map((opt) => {
+              const active = depthFilter === opt.id;
+              const tone = opt.id !== 'all' ? getDepthStyle(opt.id) : null;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  aria-label={opt.label}
+                  title={opt.label}
+                  onClick={() => setDepthFilter(opt.id)}
+                  className={`sn-seg-btn px-2 text-[11px] ${
+                    active ? `sn-seg-btn-active ${tone ? tone.text : 'text-fg'}` : ''
+                  }`}
+                >
+                  {tone ? (
+                    <>
+                      <DepthMeter depth={opt.id} />
+                      <span className="hidden sm:inline">{opt.label}</span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="sm:hidden">全</span>
+                      <span className="hidden sm:inline">{opt.label}</span>
+                    </>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Single-Row Scrollable Lab Strip (3 glyphs: numShort + shortTitle + DepthMeter) */}
+          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none mask-fade-x pr-6 py-0.5 flex-1 min-w-0">
+            {visibleTabs.map((tab) => {
+              const isActive = tab.id === currentTab.id;
+              const numShort = tab.number.replace('Lab ', 'L');
+              return (
+                <button
+                  key={tab.id}
+                  ref={isActive ? activeChipRef : null}
+                  type="button"
+                  onClick={() => onSelectLab && onSelectLab(tab.id)}
+                  title={`${tab.number} · ${tab.title}`}
+                  className={`shrink-0 inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs border whitespace-nowrap transition-all active:scale-[0.97] ${
+                    isActive
+                      ? 'bg-fg text-canvas border-transparent font-semibold shadow-sm'
+                      : 'bg-surface border-line/80 text-fg-muted hover:text-fg hover:bg-surface-2'
+                  }`}
+                >
+                  <span className={`font-mono text-[11px] ${isActive ? 'opacity-75' : 'text-fg-subtle'}`}>{numShort}</span>
+                  <span>{tab.shortTitle}</span>
+                  {depthFilter === 'all' && <DepthMeter depth={getLabDepth(tab.id)} />}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Collapsible 3-Tier Overview Grid */}
+      {overviewOpen && (
+        <div className="sn-card p-4 sm:p-5 space-y-5 animate-fade-in-up">
+          {DEPTH_ORDER.map((d) => {
+            const tabs = LAB_TABS.filter((t) => getLabDepth(t.id) === d);
+            if (tabs.length === 0) return null;
+            const s = getDepthStyle(d);
+            return (
+              <div key={d} className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <DepthBadge depth={d} size="md" />
+                    <span className="text-[11px] text-fg-subtle truncate hidden sm:inline">{s.stratum}</span>
+                  </div>
+                  <span className="text-xs font-mono text-fg-subtle shrink-0">{tabs.length} 个实验</span>
+                </div>
+                <div className="sn-panel-list">
+                  {tabs.map((tab) => {
+                    const Icon = LAB_ICONS[tab.id] || FlaskConical;
+                    const isActive = tab.id === currentTab.id;
+                    const numShort = tab.number.replace('Lab ', 'L');
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => {
+                          onSelectLab && onSelectLab(tab.id);
+                          setOverviewOpen(false);
+                        }}
+                        className={`w-full flex items-center gap-3 px-4 py-3 text-left transition-colors ${
+                          isActive
+                            ? 'bg-accent/10'
+                            : 'hover:bg-surface-2/70 active:bg-surface-2'
+                        }`}
+                      >
+                        <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-accent-fg' : 'text-fg-subtle'}`} />
+                        <span className="font-mono text-[11px] text-fg-subtle w-7 shrink-0 tabular-nums">{numShort}</span>
+                        <div className="min-w-0 flex-1">
+                          <div className={`text-[13.5px] font-semibold truncate ${isActive ? 'text-accent-fg' : 'text-fg'}`}>
+                            {tab.title}
+                          </div>
+                          <p className="text-xs text-fg-muted truncate mt-0.5">{tab.desc}</p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
       {/* Active Sandbox Content */}
-      <div>
+      <div ref={stageRef} className="scroll-mt-32 min-h-[60vh]">
         {currentTab.id === 'lab1' && (
           <Lab1KvCache preset={preset} presetNonce={presetNonce} />
         )}
@@ -160,6 +318,12 @@ export default function LabPage({
         )}
         {currentTab.id === 'lab10' && (
           <Lab10ChipLadder preset={preset} presetNonce={presetNonce} />
+        )}
+        {currentTab.id === 'lab11' && (
+          <Lab11ServingCapacity preset={preset} presetNonce={presetNonce} />
+        )}
+        {currentTab.id === 'lab12' && (
+          <Lab12MemoryMapScale preset={preset} presetNonce={presetNonce} />
         )}
       </div>
     </div>

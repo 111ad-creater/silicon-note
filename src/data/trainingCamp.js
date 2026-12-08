@@ -464,6 +464,126 @@ vllm bench serve --model Qwen/Qwen2.5-7B-Instruct --num-prompts 100 --max-concur
     language: 'markdown',
     code: BENCHMARK_REPORT_TEMPLATE,
   },
+  {
+    id: 'lab-7-tma-triton-benchmark',
+    labLevel: 'L5',
+    stepNumber: 7,
+    shortName: '深水 7',
+    title: '算子微架构进阶：Triton Autotune 与 Roofline 逼近极限',
+    tier: 'L5 顶尖深水区',
+    tierKey: 'l4',
+    duration: '1 周',
+    budget: '约 ¥30（H100 / 4090）',
+    prerequisites: ['9.1', '9.2', '5.7'],
+    resumeOutput: '《算子 NCU Roofline 调优与 Persistent Kernel 对比报告》',
+    goal: '跨越“会调库”到“懂微架构”的分水岭：用 Triton Autotune 搜索最优 `BLOCK_SIZE` 与 `num_stages`（环形多级预取缓冲），并用 Nsight Compute (`ncu`) 实测 DRAM 吞吐、共享内存 Bank Conflict 与寄存器占用，对比手调算子与 PyTorch/FlashInfer 的距离。',
+    checklist: [
+      {
+        id: 't7-c1',
+        text: '在云端 GPU 跑通带 `@triton.autotune` 的 Fused RMSNorm + Residual Add 融合算子，对比 `num_stages=2` 与 `num_stages=4` 的实测带宽',
+      },
+      {
+        id: 't7-c2',
+        text: '运行 `ncu --set roofline` 抓取该 Kernel 的真实算术强度、寄存器数/线程与 L2 缓存命中率',
+      },
+      {
+        id: 't7-c3',
+        text: '验证当 `BLOCK_SIZE` 过大触发 Shared Memory 超限时（`OutOfResources`）如何调优回落并保持 80%+ HBM 带宽利用率',
+      },
+    ],
+    codeTitle: 'Triton Autotune 多级流水线带宽压榨 + Nsight Compute 抓取命令',
+    codeFilename: 'triton_autotune_rmsnorm.py',
+    language: 'python',
+    code: `# triton_autotune_rmsnorm.py —— 感受 num_stages 异步多级缓冲与 NCU 微架构剖析
+import torch, triton
+import triton.language as tl
+
+@triton.autotune(
+    configs=[
+        triton.Config({'BLOCK_N': 2048}, num_warps=4, num_stages=2),
+        triton.Config({'BLOCK_N': 4096}, num_warps=8, num_stages=3),
+        triton.Config({'BLOCK_N': 4096}, num_warps=8, num_stages=4),
+    ],
+    key=['N'],
+)
+@triton.jit
+def fused_rmsnorm_kernel(X, W, Y, stride, N, eps, BLOCK_N: tl.constexpr):
+    row = tl.program_id(0)
+    cols = tl.arange(0, BLOCK_N)
+    mask = cols < N
+    x = tl.load(X + row * stride + cols, mask=mask, other=0.0).to(tl.float32)
+    w = tl.load(W + cols, mask=mask, other=0.0).to(tl.float32)
+    rstd = tl.rsqrt(tl.sum(x * x, axis=0) / N + eps)
+    tl.store(Y + row * stride + cols, (x * rstd * w).to(tl.bfloat16), mask=mask)
+
+# Nsight Compute 微架构深度体检命令：
+# ncu --set roofline -o rmsnorm_prof python triton_autotune_rmsnorm.py`,
+  },
+  {
+    id: 'lab-8-prefix-routing-sim',
+    labLevel: 'L5',
+    stepNumber: 8,
+    shortName: '深水 8',
+    title: '首席架构师实战：前缀感知路由与重算风暴模拟 RFC',
+    tier: 'L5 顶尖深水区',
+    tierKey: 'l4',
+    duration: '1 周',
+    budget: '¥0（本机仿真 + 架构文档）',
+    prerequisites: ['9.3', '9.4', '9.5'],
+    resumeOutput: '《百万并发 Coding Agent 推理平台架构设计 RFC》',
+    goal: '站在 Principal 工程师视角完成一份大厂级系统设计 RFC：用本机 Python 离散事件脚本对比 16 节点集群在“无状态轮询 vs 前缀感知路由”下 40 轮 Coding Agent 的缓存命中率与 TTFT，并模拟“2 台热点节点突发宕机”时的重算风暴与 L4 KV 池护城河效果。',
+    checklist: [
+      {
+        id: 't8-c1',
+        text: '运行下方 `prefix_routing_sim.py`，量化对比 Round-Robin 与 Prefix-Aware 路由在 40 轮 Agent 负载下的前缀命中率差距（<10% vs >90%）',
+      },
+      {
+        id: 't8-c2',
+        text: '在脚本中触发节点故障开关（kill 2 nodes），观察瞬时冷重算 Prefill Token 洪峰放大倍数（~10~20×）',
+      },
+      {
+        id: 't8-c3',
+        text: '仿照大厂 RFC 模板写出一页架构拍板文档：明确 6 步容量账、租户 `cache_salt` 隔离、L2/L4 KV 卸载策略与“自建 vs 买 API”成本临界点',
+      },
+    ],
+    codeTitle: '16 节点 Coding Agent 前缀路由与重算风暴模拟器（零依赖，本机直接运行）',
+    codeFilename: 'prefix_routing_sim.py',
+    language: 'python',
+    code: `# prefix_routing_sim.py —— 量化对比 Round-Robin vs Prefix-Aware 路由 + 节点宕机重算风暴
+import hashlib, random
+
+NUM_NODES, SESSIONS, TURNS = 16, 200, 40
+random.seed(42)
+
+def simulate(policy="prefix_aware", kill_nodes=0):
+    node_cache = [set() for _ in range(NUM_NODES)]
+    hits, total_turns, cold_prefill_k = 0, 0, 0
+    for turn in range(TURNS):
+        # 模拟第 20 轮突发宕机 kill_nodes 台热点节点（清空其 HBM 缓存）
+        if turn == 20 and kill_nodes > 0:
+            for k in range(kill_nodes):
+                node_cache[k].clear()
+        for sid in range(SESSIONS):
+            prefix_key = f"repo_{sid % 40}_sess_{sid}"
+            if policy == "round_robin":
+                target = (turn * SESSIONS + sid) % NUM_NODES
+            else:
+                h = int(hashlib.md5(prefix_key.encode()).hexdigest(), 16)
+                alive_start = kill_nodes if turn >= 20 else 0
+                target = alive_start + (h % (NUM_NODES - alive_start))
+            total_turns += 1
+            if prefix_key in node_cache[target]:
+                hits += 1
+                cold_prefill_k += 0.5   # 命中只算增量 0.5K Diff
+            else:
+                node_cache[target].add(prefix_key)
+                cold_prefill_k += 32.0  # 未命中全量重算 32K 前缀!
+    print(f"策略={policy:14s} (宕机={kill_nodes}) | 命中率={hits/total_turns*100:5.1f}% | 累计重算Prefill={cold_prefill_k/1000:6.1f}M tok")
+
+simulate("round_robin", kill_nodes=0)
+simulate("prefix_aware", kill_nodes=0)
+simulate("prefix_aware", kill_nodes=2)`,
+  },
 ];
 
 export const CHEATSHEET_CARDS = [
@@ -760,5 +880,41 @@ export const SOFTWARE_TOOL_CATEGORIES = [
     purpose: '自动清洗压测日志画出版级帕累托曲线与对比图，把排障报告沉淀成个人公开名片',
     command: `# 把压测 CSV 喂给 AI 一键生成高清双轴对比图脚本，推送 GitHub 自动上线 Vercel`,
     language: 'bash',
+  },
+];
+
+export const DEPTH_CAPSTONES = [
+  {
+    depthId: 'intro',
+    badge: '入门总览 · 1-3个月',
+    title: 'Capstone I：硅片直觉与单卡纸面算账闭环',
+    linkedTaskIds: ['lab-0-nano-gpt', 'lab-1-vllm-oom', 'lab-2-roofline-mbu'],
+    deliverables: [
+      '跑通极简 GPT 代码并手绘“无 KV Cache vs 有 KV Cache”访存对比笔记',
+      '云端 24GB 显卡部署 Qwen-7B，刻意复现并修复一次 CUDA OOM',
+      '用 Python Roofline 脚本校核自己的真实 MBU（目标 > 60%）',
+    ],
+  },
+  {
+    depthId: 'advanced',
+    badge: '进阶实战 · 6个月-1年',
+    title: 'Capstone II：大厂级推理压测、算子融合与排障作品集',
+    linkedTaskIds: ['lab-3-awq-prefix', 'lab-4-nsys-bubble', 'lab-5-triton-softmax', 'lab-35-nano-vllm', 'lab-6-benchmark-portfolio'],
+    deliverables: [
+      '严格按开环泊松到达率产出 AWQ/FP8 + Prefix Caching 帕累托 Goodput 实测报告',
+      '用 Nsight Systems (`nsys`) 抓出并消除隐式同步气泡，附前后对比图',
+      '完成 1 处 Nano-vLLM 源码改造或手写 Triton Fused Softmax 跑出 2×+ 提速',
+    ],
+  },
+  {
+    depthId: 'principal',
+    badge: '顶尖深水区 · 无上限',
+    title: 'Capstone III：微架构压榨与千卡推理控制面 RFC',
+    linkedTaskIds: ['lab-7-tma-triton-benchmark', 'lab-8-prefix-routing-sim'],
+    deliverables: [
+      '用 Nsight Compute (`ncu`) 对自写 Autotune 融合算子做 Roofline 与寄存器/共享内存微架构剖解',
+      '输出《百万并发 Coding Agent 推理平台 RFC》：含前缀路由仿真、重算风暴防线、租户 `cache_salt` 隔离与 Build-vs-Buy 单 Token 经济账',
+      '精读并归档 6 篇以上核心奠基论文笔记（按三遍法核验 Paper-to-Prod 边界）',
+    ],
   },
 ];

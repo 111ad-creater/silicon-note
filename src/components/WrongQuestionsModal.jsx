@@ -58,22 +58,24 @@ export default function WrongQuestionsModal({ isOpen, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/35 dark:bg-black/60 backdrop-blur-md"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-4xl max-h-[88vh] rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B1120] shadow-2xl flex flex-col overflow-hidden"
+        role="dialog"
+        aria-modal="true"
+        className="w-full max-w-4xl max-h-[88vh] rounded-panel border border-line/80 sn-glass-modal flex flex-col overflow-hidden animate-fade-in-up"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div className="px-6 py-4 border-b border-line-soft flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <BookX className="w-5 h-5 text-amber-500" />
+            <BookX className="w-5 h-5 text-warn-fg" />
             <div>
-              <h3 className="font-bold text-base text-slate-900 dark:text-white">
+              <h3 className="font-bold text-base text-fg tracking-[-0.015em]">
                 全站智能错题本与星标收藏 ({items.length})
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-fg-muted">
                 自动收录答错或星标的 AI 芯片课与模拟 CMOS 习题，二刷答对即可一键移出
               </p>
             </div>
@@ -84,34 +86,32 @@ export default function WrongQuestionsModal({ isOpen, onClose }) {
               <button
                 type="button"
                 onClick={handleClearAll}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-rose-500"
+                className="inline-flex items-center gap-1 h-8 px-3 rounded-full text-xs border border-line text-fg-muted hover:text-danger-fg hover:border-danger/40 transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>清空</span>
               </button>
             )}
-            <button type="button" onClick={onClose} className="p-1.5 rounded-lg text-slate-400 hover:text-white">
-              <X className="w-5 h-5" />
+            <button type="button" onClick={onClose} aria-label="关闭" className="sn-icon-btn">
+              <X className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        {/* Filter Bar */}
-        <div className="px-5 py-3 border-b border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
-          {['全部', 'AI芯片', '模拟CMOS/校内', '仅星标'].map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setCatFilter(cat)}
-              className={`px-3 py-1 rounded-lg text-xs font-medium border transition-colors ${
-                catFilter === cat
-                  ? 'bg-amber-500 text-slate-950 border-amber-400 font-semibold'
-                  : 'bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        {/* Filter Bar (Apple Segmented Pill) */}
+        <div className="px-6 py-3 border-b border-line-soft">
+          <div className="sn-segmented flex-wrap">
+            {['全部', 'AI芯片', '模拟CMOS/校内', '仅星标'].map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setCatFilter(cat)}
+                className={`sn-seg-btn ${catFilter === cat ? 'sn-seg-btn-active' : ''}`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* List */}

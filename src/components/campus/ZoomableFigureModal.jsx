@@ -75,7 +75,7 @@ export function ZoomViewport({ zoom, onToggleZoom, children, className = '' }) {
     <div
       onDoubleClick={onToggleZoom}
       title="双击可快速切换放大 / 还原，放大后可拖动或滚动平移查看细节"
-      className={`max-h-[68vh] overflow-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#060A13] p-3 sm:p-5 text-slate-800 dark:text-slate-100 ${className}`}
+      className={`max-h-[68vh] overflow-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-well p-3 sm:p-5 text-slate-800 dark:text-slate-100 ${className}`}
     >
       <div
         style={{
@@ -158,7 +158,7 @@ export function FigureZoomBox({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`w-full max-w-6xl max-h-[92vh] overflow-y-auto rounded-2xl border bg-white dark:bg-[#0B1120] p-4 sm:p-6 shadow-2xl space-y-4 ${
+            className={`w-full max-w-6xl max-h-[92vh] overflow-y-auto rounded-2xl border bg-white dark:bg-surface p-4 sm:p-6 shadow-2xl space-y-4 ${
               isTeal ? 'border-[#0D9488]/40' : 'border-[#8B5CF6]/40'
             }`}
           >

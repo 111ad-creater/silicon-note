@@ -83,7 +83,7 @@ export default function Semiconductor806QuestionsTab({
   return (
     <div className="space-y-6">
       {/* Top Filter & Tracker Console */}
-      <section className="rounded-2xl border border-[#D97706]/35 bg-white/95 dark:bg-[#0B1120]/95 p-5 sm:p-6 space-y-4 shadow-sm">
+      <section className="rounded-2xl border border-[#D97706]/35 bg-white/95 dark:bg-surface p-5 sm:p-6 space-y-4 shadow-sm">
         {/* Primary Category Filter */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2">
@@ -201,7 +201,7 @@ export default function Semiconductor806QuestionsTab({
 
       {/* Amber-Gold Interactive Question Cards */}
       {filteredQuestions.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#D97706]/40 p-10 text-center space-y-3 bg-white/70 dark:bg-[#0B1120]/70">
+        <div className="rounded-2xl border border-dashed border-[#D97706]/40 p-10 text-center space-y-3 bg-white/70 dark:bg-surface">
           <p className="text-sm text-slate-600 dark:text-slate-300">
             当前筛选条件下暂无题目。
           </p>
@@ -228,10 +228,10 @@ export default function Semiconductor806QuestionsTab({
                 key={q.id}
                 className={`rounded-2xl border-2 p-5 sm:p-6 space-y-4 shadow-sm transition-colors ${
                   mark === 'review'
-                    ? 'border-[#D97706] bg-amber-500/[0.04] dark:bg-[#0B1120]/95'
+                    ? 'border-[#D97706] bg-amber-500/[0.04] dark:bg-surface'
                     : mark === 'mastered'
-                      ? 'border-[#D97706]/45 bg-white/95 dark:bg-[#0B1120]/95'
-                      : 'border-[#D97706]/55 bg-white/95 dark:bg-[#0B1120]/95'
+                      ? 'border-[#D97706]/45 bg-white/95 dark:bg-surface'
+                      : 'border-[#D97706]/55 bg-white/95 dark:bg-surface'
                 }`}
               >
                 {/* Top Card Header: Badges & Mastery/Review Toggles */}
@@ -360,7 +360,7 @@ export default function Semiconductor806QuestionsTab({
                         blk.type === 'formula' ? (
                           <div
                             key={sIdx}
-                            className="rounded-xl border border-[#0D9488]/35 bg-white/95 dark:bg-[#050811] px-4 py-3 space-y-1"
+                            className="rounded-xl border border-[#0D9488]/35 bg-white/95 dark:bg-term px-4 py-3 space-y-1"
                           >
                             {blk.label && (
                               <div className="flex items-center gap-1.5 text-[11px] font-mono font-semibold text-[#0F766E] dark:text-teal-400">

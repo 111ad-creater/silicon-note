@@ -240,7 +240,7 @@ export default function Lab3PrecisionQuant({ preset, presetNonce }) {
               onClick={() => setFocusTab(t.id)}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 focusTab === t.id
-                  ? 'bg-white dark:bg-[#0B1120] text-sky-600 dark:text-sky-400 shadow-sm border border-slate-200/80 dark:border-slate-700'
+                  ? 'bg-white dark:bg-surface text-sky-600 dark:text-sky-400 shadow-sm border border-slate-200/80 dark:border-slate-700'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
@@ -267,7 +267,7 @@ export default function Lab3PrecisionQuant({ preset, presetNonce }) {
 
       {/* UPPER SECTION: BIT MICROSCOPE */}
       {showBits && (
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95 p-5 sm:p-6 space-y-5 shadow-sm">
+        <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-5 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
             <div className="flex items-center gap-2">
               <Microscope className="w-5 h-5 text-sky-400" />
@@ -313,7 +313,7 @@ export default function Lab3PrecisionQuant({ preset, presetNonce }) {
                             ? slot.color === 'sky'
                               ? 'bg-sky-500 text-slate-950 border-sky-400 font-bold'
                               : 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold'
-                            : 'bg-white dark:bg-[#0B1120] border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-sky-400/50'
+                            : 'bg-white dark:bg-surface border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-sky-400/50'
                         }`}
                       >
                         {f.label}
@@ -322,7 +322,7 @@ export default function Lab3PrecisionQuant({ preset, presetNonce }) {
                   </div>
 
                   {/* Bit Cells */}
-                  <div className="p-3 rounded-xl bg-white dark:bg-[#060A13] border border-slate-200/80 dark:border-slate-800 space-y-2">
+                  <div className="p-3 rounded-xl bg-white dark:bg-well border border-slate-200/80 dark:border-slate-800 space-y-2">
                     <div className="text-[11px] font-mono text-slate-400">
                       真实比特排列（共 {slot.obj.bits} 位）
                     </div>
@@ -330,7 +330,7 @@ export default function Lab3PrecisionQuant({ preset, presetNonce }) {
                   </div>
 
                   {/* Silicon Die Area Visual */}
-                  <div className="flex items-center gap-4 p-3 rounded-xl bg-white dark:bg-[#060A13] border border-slate-200/80 dark:border-slate-800">
+                  <div className="flex items-center gap-4 p-3 rounded-xl bg-white dark:bg-well border border-slate-200/80 dark:border-slate-800">
                     <div className="w-24 h-24 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center relative shrink-0 bg-slate-50 dark:bg-slate-900/50">
                       <span className="absolute top-1 left-1.5 text-[9px] font-mono text-slate-400">
                         FP32 框
@@ -372,7 +372,7 @@ export default function Lab3PrecisionQuant({ preset, presetNonce }) {
 
       {/* LOWER SECTION: OUTLIER DESTRUCTION & SMOOTHQUANT */}
       {showOutlier && (
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95 p-5 sm:p-6 space-y-5 shadow-sm">
+        <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-5 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
             <div className="flex items-center gap-2">
               <Sliders className="w-5 h-5 text-amber-400" />
@@ -423,7 +423,7 @@ export default function Lab3PrecisionQuant({ preset, presetNonce }) {
               </div>
 
               {/* Equivalent Math Transform Box */}
-              <div className="rounded-xl bg-slate-900 dark:bg-[#050811] border border-slate-800 p-4 font-mono text-xs text-slate-300 space-y-2">
+              <div className="rounded-xl bg-slate-900 dark:bg-term border border-slate-800 p-4 font-mono text-xs text-slate-300 space-y-2">
                 <div className="text-sky-400 font-semibold">// SmoothQuant 等价迁移公式</div>
                 <div>
                   原始巨人激活 X<sub>out</sub> = <span className="text-rose-400 font-bold">{outlierK.toFixed(1)}</span>

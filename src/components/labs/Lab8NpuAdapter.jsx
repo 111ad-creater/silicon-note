@@ -150,7 +150,7 @@ export default function Lab8NpuAdapter({ preset, presetNonce }) {
           <button
             type="button"
             onClick={resetAll}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] hover:border-rose-400/50 text-slate-700 dark:text-slate-300 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface hover:border-rose-400/50 text-slate-700 dark:text-slate-300 transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>重置初始未调优状态</span>
@@ -168,7 +168,7 @@ export default function Lab8NpuAdapter({ preset, presetNonce }) {
 
       <div className="grid lg:grid-cols-12 gap-6 items-start">
         {/* Left 4 Optimization Toggles */}
-        <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95 p-5 sm:p-6 space-y-4 shadow-sm">
+        <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-4 shadow-sm">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
             <Sliders className="w-4 h-4 text-sky-400" />
             <h2 className="font-bold text-base text-slate-900 dark:text-white">
@@ -250,7 +250,7 @@ export default function Lab8NpuAdapter({ preset, presetNonce }) {
         {/* Right Visualization */}
         <div className="lg:col-span-7 space-y-6">
           {/* Upper: Software Stack Pipeline Animation */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95 p-5 sm:p-6 space-y-4 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-4 shadow-sm">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Cpu className="w-5 h-5 text-sky-400" />
@@ -302,7 +302,7 @@ export default function Lab8NpuAdapter({ preset, presetNonce }) {
           </div>
 
           {/* Lower: Dual-Bar Benchmark vs Competitor GPU */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95 p-5 sm:p-6 space-y-5 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-5 shadow-sm">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <BarChart3 className="w-5 h-5 text-emerald-400" />

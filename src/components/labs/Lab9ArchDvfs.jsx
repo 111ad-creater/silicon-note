@@ -244,7 +244,7 @@ export default function Lab9ArchDvfs({ preset, presetNonce }) {
                     className={`text-left rounded-2xl border p-4 space-y-2 transition-all ${
                       active
                         ? 'border-emerald-400 bg-emerald-500/10 shadow-sm'
-                        : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/90 hover:border-sky-400/50'
+                        : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-surface hover:border-sky-400/50'
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -263,7 +263,7 @@ export default function Lab9ArchDvfs({ preset, presetNonce }) {
 
           <div className="grid lg:grid-cols-12 gap-6 items-start">
             {/* Left Sliders */}
-            <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95 p-5 sm:p-6 space-y-5 shadow-sm">
+            <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-5 shadow-sm">
               <div className="flex items-center gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
                 <Sliders className="w-4 h-4 text-sky-400" />
                 <h2 className="font-bold text-base text-slate-900 dark:text-white">
@@ -322,7 +322,7 @@ export default function Lab9ArchDvfs({ preset, presetNonce }) {
 
             {/* Right PPA + Hot Path */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95 p-5 sm:p-6 space-y-5 shadow-sm">
+              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-5 shadow-sm">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Cpu className="w-5 h-5 text-sky-400" />
@@ -425,7 +425,7 @@ export default function Lab9ArchDvfs({ preset, presetNonce }) {
       {mode === 'os_dvfs' && (
         <div className="grid lg:grid-cols-12 gap-6 items-start">
           {/* Left: OS Transfer Panel */}
-          <div className="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95 p-5 sm:p-6 space-y-5 shadow-sm">
+          <div className="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-5 shadow-sm">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2">
                 <HardDrive className="w-4 h-4 text-sky-400" />
@@ -510,7 +510,7 @@ export default function Lab9ArchDvfs({ preset, presetNonce }) {
             className={`lg:col-span-6 rounded-2xl border p-5 sm:p-6 space-y-5 shadow-sm transition-all ${
               osDvfsSim.isThrottling
                 ? 'border-rose-500 bg-rose-500/5 dark:bg-rose-950/20'
-                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95'
+                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-surface'
             }`}
           >
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">

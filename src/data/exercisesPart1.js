@@ -599,6 +599,31 @@ export const exercisesPart1 = {
       answer:
         '优先怀疑「驱动下发开销或 MBU 没吃满」！Batch=1 Decode 是访存瓶颈，两家带宽相同则理论天花板相同；速度只有一半说明驱动发射气泡大（没开图下沉）或访存未对齐导致带宽利用率低。',
     },
+    {
+      index: 3,
+      tag: '概念快测（单选）',
+      kind: 'choice',
+      question:
+        '在华为昇腾 NPU 达芬奇架构的 AI Core 中，大模型里的线性层矩阵乘法（GEMM）与逐元素激活/归一化（SiLU、RMSNorm）分别主要交给哪个计算单元执行？',
+      options: [
+        { key: 'A', text: '全部交给 Scalar Unit 统一串行执行' },
+        { key: 'B', text: 'GEMM 交给 Cube Unit，SiLU/RMSNorm 交给 Vector Unit' },
+        { key: 'C', text: 'GEMM 交给 Vector Unit，SiLU/RMSNorm 交给 Cube Unit' },
+        { key: 'D', text: 'GEMM 在 NPU 执行，SiLU/RMSNorm 必须回退到 Host CPU 执行' },
+      ],
+      correctKey: 'B',
+      answer:
+        '选 B。达芬奇架构把计算单元按负载类型解耦：Cube Unit 专攻重型矩阵乘加（对标 GPU Tensor Core），Vector Unit 专攻向量级逐元素与归约运算，Scalar Unit 只负责控制流与地址计算。',
+    },
+    {
+      index: 4,
+      tag: '视野拓展（排障实战）',
+      kind: 'open',
+      question:
+        '你将一个开源大模型从 PyTorch (CUDA) 迁移到昇腾 NPU 后，代码没有报错，但 Decode 吐字速度只有预期的 1/5。用 msProf 抓出时间轴，发现 AI Core 大片空白，同时穿插着高频的 H2D / D2H（主机与设备间）内存拷贝。你最可能踩了什么坑？第一步该如何修复？',
+      answer:
+        '踩了典型的“静默算子回退（Operator Fallback）”坑。模型中某个算子（常见于自定义位置编码或新式激活函数）在当前 CANN 版本下没有原生 NPU 实现，框架为了保证不报错，自动把张量搬回 Host CPU 算完再搬回 NPU，来回拷贝直接打垮吞吐。第一步修复：在 msProf 中定位触发拷贝的具体算子名，将其替换为 CANN 已原生支持的等价算子组合或 `torch_npu` 融合算子。',
+    },
   ],
   '4.7': [
     {

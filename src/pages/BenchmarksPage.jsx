@@ -34,6 +34,7 @@ import {
 } from 'lucide-react';
 import { BENCHMARK_POSTS } from '../data/benchmarks';
 import { CURRICULUM_STAGES } from '../data/curriculum';
+import { DEEP_DIVE_QA } from '../data/deepDiveQa';
 import {
   TRAINING_TASKS,
   BENCHMARK_REPORT_TEMPLATE,
@@ -52,6 +53,7 @@ import ParetoChartStudio from '../components/camp/ParetoChartStudio';
 import ErrorDecoder from '../components/camp/ErrorDecoder';
 import DeepDiveQaModal from '../components/camp/DeepDiveQaModal';
 import CodeBlock, { copyTextToClipboard } from '../components/CodeBlock';
+import { getCampCodeGuide } from '../data/codeGuides';
 
 const STORAGE_CHECKLIST_KEY = 'silicon-note-training-checklist-v1';
 
@@ -402,10 +404,10 @@ export default function BenchmarksPage({
               <Rocket className="w-4 h-4" />
               <span>HANDS-ON TRAINING · 工程实战、实测与论文研究工作台</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-fg tracking-tight">
               工程实战与排障训练营
             </h1>
-            <p className="text-sm text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
+            <p className="text-sm text-fg-muted max-w-3xl leading-relaxed">
               专为「低预算、强正反馈、直通大厂简历」设计：覆盖 L0~L6 阶梯实战、实测日记、防 OOM/帕累托工具链与顶会论文精读批判笔记。
             </p>
           </div>
@@ -416,7 +418,7 @@ export default function BenchmarksPage({
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition-colors shrink-0"
           >
             <Brain className="w-4 h-4" />
-            <span>系统架构深度问答演练舱 (10 题)</span>
+            <span>系统架构深度问答演练舱 ({DEEP_DIVE_QA.length} 题)</span>
           </button>
         </div>
 
@@ -424,7 +426,7 @@ export default function BenchmarksPage({
         <div
           role="tablist"
           aria-label="工程实战与排障训练营子页面"
-          className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-[#0B1120]/90 p-1.5 shadow-sm"
+          className="sn-card p-1.5"
         >
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-1.5">
             {SUB_TABS.map((tab) => {
@@ -433,19 +435,20 @@ export default function BenchmarksPage({
               return (
                 <button
                   key={tab.id}
+                  type="button"
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-left transition-all border ${
                     isActive
-                      ? 'bg-sky-500/12 dark:bg-sky-500/15 border-sky-400/60 text-slate-900 dark:text-white shadow-sm'
-                      : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-slate-900/60'
+                      ? 'bg-sky-500/12 border-sky-500/40 text-fg shadow-sm'
+                      : 'border-transparent text-fg-muted hover:text-fg hover:bg-surface-2/60'
                   }`}
                 >
                   <span className="flex items-center gap-2 min-w-0">
                     <Icon
                       className={`w-4 h-4 shrink-0 ${
-                        isActive ? 'text-sky-500 dark:text-sky-400' : 'text-slate-400'
+                        isActive ? 'text-sky-500 dark:text-sky-400' : 'text-fg-subtle'
                       }`}
                     />
                     <span className="text-xs sm:text-sm font-semibold truncate">
@@ -453,13 +456,7 @@ export default function BenchmarksPage({
                       <span className="md:hidden">{tab.shortLabel}</span>
                     </span>
                   </span>
-                  <span
-                    className={`shrink-0 px-2 py-0.5 rounded-md text-[10px] font-mono border ${
-                      isActive
-                        ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-400/30'
-                        : 'bg-slate-100 dark:bg-slate-900 text-slate-500 dark:text-slate-400 border-slate-200/80 dark:border-slate-800'
-                    }`}
-                  >
+                  <span className="hidden xl:inline shrink-0 text-[11px] font-mono text-fg-subtle">
                     {tab.badge}
                   </span>
                 </button>
@@ -473,7 +470,7 @@ export default function BenchmarksPage({
       {activeTab === 'roadmap' && (
         <div className="space-y-6">
           {/* Global Progress Dashboard Card */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/90 p-5 sm:p-6 shadow-sm space-y-5">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 shadow-sm space-y-5">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
@@ -515,7 +512,7 @@ export default function BenchmarksPage({
             {/* Global Progress Bar */}
             <div className="h-2.5 w-full rounded-full bg-slate-100 dark:bg-slate-800/90 overflow-hidden">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-sky-500 via-cyan-400 to-emerald-400 transition-all duration-300"
+                className="h-full rounded-full bg-accent transition-all duration-300"
                 style={{ width: `${Math.max(overallProgressPct, completedChecklistCount > 0 ? 3 : 0)}%` }}
               />
             </div>
@@ -585,7 +582,7 @@ export default function BenchmarksPage({
                     className={`hidden md:flex absolute -left-10 top-6 w-8 h-8 rounded-full border-2 items-center justify-center font-mono text-xs font-bold shadow-sm transition-colors ${
                       isAllDone
                         ? 'bg-emerald-500 border-emerald-400 text-slate-950'
-                        : `${tierStyle.node} bg-white dark:bg-[#060A13]`
+                        : `${tierStyle.node} bg-white dark:bg-well`
                     }`}
                   >
                     {isAllDone ? <Check className="w-4 h-4" /> : task.stepNumber}
@@ -595,8 +592,8 @@ export default function BenchmarksPage({
                   <div
                     className={`rounded-2xl border p-5 sm:p-6 space-y-5 transition-all ${
                       isAllDone
-                        ? 'border-emerald-500/40 bg-white dark:bg-[#0B1120]/95 shadow-sm'
-                        : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/90'
+                        ? 'border-emerald-500/40 bg-white dark:bg-surface shadow-sm'
+                        : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-surface'
                     }`}
                   >
                     {/* Card Header & Metadata Badges */}
@@ -652,7 +649,7 @@ export default function BenchmarksPage({
                     </div>
 
                     {/* Goal Box */}
-                    <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-[#060A13]/70 p-3.5 sm:p-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-well p-3.5 sm:p-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                       <span className="font-bold text-sky-600 dark:text-sky-400 mr-1.5">
                         【实战目标】
                       </span>
@@ -741,6 +738,8 @@ export default function BenchmarksPage({
                             defaultExpanded={false}
                             collapsible={true}
                             copyLabel={task.language === 'markdown' ? '复制模板' : '复制代码'}
+                            guide={getCampCodeGuide(`task:${task.id}`)}
+                            defaultGuideOpen={true}
                           />
                         )}
 
@@ -884,6 +883,8 @@ export default function BenchmarksPage({
                 defaultExpanded={false}
                 collapsible={true}
                 copyLabel={`复制 ${activeTemplateLab} 模板`}
+                guide={getCampCodeGuide('report:selector')}
+                defaultGuideOpen={true}
               />
             )}
           </div>
@@ -908,7 +909,7 @@ export default function BenchmarksPage({
                     value={benchSearch}
                     onChange={(e) => setBenchSearch(e.target.value)}
                     placeholder="搜索日记标题、显卡或标签..."
-                    className="w-full pl-8 pr-7 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] text-slate-800 dark:text-slate-200"
+                    className="w-full pl-8 pr-7 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface text-slate-800 dark:text-slate-200"
                   />
                   {benchSearch && (
                     <button
@@ -932,7 +933,7 @@ export default function BenchmarksPage({
                     className={`px-3 py-1 rounded-lg text-xs font-mono font-semibold border transition-colors ${
                       benchLabFilter === lvl
                         ? 'bg-emerald-500 text-slate-950 border-emerald-400'
-                        : 'bg-white dark:bg-[#0B1120] text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-emerald-400/50'
+                        : 'bg-white dark:bg-surface text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-emerald-400/50'
                     }`}
                   >
                     {lvl}
@@ -950,7 +951,7 @@ export default function BenchmarksPage({
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') setSelectedPostId(post.id);
                     }}
-                    className="group cursor-pointer text-left rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/90 hover:border-sky-400/60 p-6 sm:p-8 transition-all hover:-translate-y-0.5 hover:shadow-xl space-y-5"
+                    className="group cursor-pointer text-left rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface hover:border-sky-400/60 p-6 sm:p-8 transition-all hover:-translate-y-0.5 hover:shadow-xl space-y-5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
@@ -1057,7 +1058,7 @@ export default function BenchmarksPage({
                   </button>
 
                   {/* Article Hero Card */}
-                  <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/90 p-6 sm:p-8 space-y-4">
+                  <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-6 sm:p-8 space-y-4">
                     <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono">
                       <span className="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
                         {selectedPost.cost}
@@ -1079,7 +1080,7 @@ export default function BenchmarksPage({
                   </div>
 
                   {/* Section 1: Simulated nvidia-smi Terminal Monitor */}
-                  <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/90 p-5 sm:p-6 space-y-5">
+                  <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-5">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <div className="flex items-center gap-2">
                         <Terminal className="w-5 h-5 text-emerald-400" />
@@ -1111,7 +1112,7 @@ export default function BenchmarksPage({
                     </div>
 
                     {/* Authentic Terminal Box */}
-                    <div className="rounded-xl bg-[#050811] border border-slate-800 p-4 sm:p-5 font-mono text-xs text-slate-200 overflow-x-auto space-y-4">
+                    <div className="rounded-xl bg-term border border-slate-800 p-4 sm:p-5 font-mono text-xs text-slate-200 overflow-x-auto space-y-4">
                       <div className="text-emerald-400 flex items-center justify-between">
                         <span>$ watch -n 0.5 nvidia-smi</span>
                         <span className="text-slate-500">Every 0.5s: RTX 4090 Node</span>
@@ -1203,7 +1204,7 @@ export default function BenchmarksPage({
                   </div>
 
                   {/* Section 2: TTFT / TPOT & Throughput Charts */}
-                  <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/90 p-5 sm:p-6 space-y-6">
+                  <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-6">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <div className="flex items-center gap-2">
                         <BarChart3 className="w-5 h-5 text-sky-400" />
@@ -1316,7 +1317,7 @@ export default function BenchmarksPage({
                       {selectedPost.takeaways.map((item) => (
                         <div
                           key={item.title}
-                          className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#060A13]/70 space-y-2"
+                          className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-well space-y-2"
                         >
                           <h4 className="font-bold text-sm text-slate-900 dark:text-white">
                             {item.title}
@@ -1374,10 +1375,10 @@ export default function BenchmarksPage({
                     key={sc.id}
                     className={`rounded-2xl border p-5 sm:p-6 space-y-4 transition-all ${
                       !isAnswered
-                        ? 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/90'
+                        ? 'border-slate-200 dark:border-slate-800 bg-white dark:bg-surface'
                         : isRight
-                          ? 'border-emerald-500/45 bg-emerald-500/[0.03] dark:bg-[#0B1120]/95'
-                          : 'border-rose-500/45 bg-rose-500/[0.03] dark:bg-[#0B1120]/95'
+                          ? 'border-emerald-500/45 bg-emerald-500/[0.03] dark:bg-surface'
+                          : 'border-rose-500/45 bg-rose-500/[0.03] dark:bg-surface'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -1397,7 +1398,7 @@ export default function BenchmarksPage({
                       )}
                     </div>
 
-                    <div className="rounded-xl bg-slate-50 dark:bg-[#060A13]/80 border border-slate-200/80 dark:border-slate-800 p-3.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                    <div className="rounded-xl bg-slate-50 dark:bg-well border border-slate-200/80 dark:border-slate-800 p-3.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
                       <span className="font-bold text-sky-600 dark:text-sky-400 mr-1">🔍 现场症状：</span>
                       {sc.symptom}
                     </div>
@@ -1448,7 +1449,7 @@ export default function BenchmarksPage({
                           {sc.explanation}
                         </div>
 
-                        <div className="rounded-xl bg-[#050811] border border-slate-800 p-3 space-y-2">
+                        <div className="rounded-xl bg-term border border-slate-800 p-3 space-y-2">
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-[11px] font-mono text-emerald-400 font-semibold">
                               💻 救命命令
@@ -1535,7 +1536,7 @@ export default function BenchmarksPage({
                   value={toolSearch}
                   onChange={(e) => setToolSearch(e.target.value)}
                   placeholder="搜索工具（如 Netron, py-spy, nccl）..."
-                  className="w-full pl-8 pr-7 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:border-sky-400"
+                  className="w-full pl-8 pr-7 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:border-sky-400"
                 />
                 {toolSearch && (
                   <button
@@ -1557,7 +1558,7 @@ export default function BenchmarksPage({
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                   toolCatFilter === '全部'
                     ? 'bg-sky-500 text-slate-950 border-sky-400 font-semibold'
-                    : 'bg-white dark:bg-[#0B1120] text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-sky-400/50'
+                    : 'bg-white dark:bg-surface text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-sky-400/50'
                 }`}
               >
                 全部 10 类
@@ -1570,7 +1571,7 @@ export default function BenchmarksPage({
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                     toolCatFilter === t.id
                       ? 'bg-sky-500 text-slate-950 border-sky-400 font-semibold'
-                      : 'bg-white dark:bg-[#0B1120] text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-sky-400/50'
+                      : 'bg-white dark:bg-surface text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-sky-400/50'
                   }`}
                 >
                   {t.shortCat}
@@ -1582,7 +1583,7 @@ export default function BenchmarksPage({
               {filteredTools.map((tool) => (
                 <div
                   key={tool.id}
-                  className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/90 p-5 space-y-3.5 hover:border-sky-400/50 transition-all shadow-sm flex flex-col justify-between"
+                  className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 space-y-3.5 hover:border-sky-400/50 transition-all shadow-sm flex flex-col justify-between"
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
@@ -1605,6 +1606,8 @@ export default function BenchmarksPage({
                     collapsible={false}
                     compact={true}
                     copyLabel="复制命令"
+                    guide={getCampCodeGuide(`tool:${tool.id}`)}
+                    defaultGuideOpen={true}
                   />
                 </div>
               ))}
@@ -1634,7 +1637,7 @@ export default function BenchmarksPage({
               return (
                 <div
                   key={card.id}
-                  className={`rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/90 p-5 sm:p-6 flex flex-col justify-between gap-4 hover:border-sky-400/50 transition-all shadow-sm ${
+                  className={`rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 flex flex-col justify-between gap-4 hover:border-sky-400/50 transition-all shadow-sm ${
                     isLastOdd ? 'md:col-span-2' : ''
                   }`}
                 >
@@ -1674,6 +1677,8 @@ export default function BenchmarksPage({
                         collapsible={false}
                         compact={true}
                         copyLabel="复制命令"
+                        guide={getCampCodeGuide(`cheat:${card.id}`)}
+                        defaultGuideOpen={true}
                       />
 
                       {/* Engineer Tip /口诀 */}
@@ -1699,14 +1704,14 @@ export default function BenchmarksPage({
       {/* ==================== REPORT TEMPLATE PREVIEW MODAL ==================== */}
       {templateModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/35 dark:bg-black/60 backdrop-blur-md"
           onClick={() => setTemplateModalOpen(false)}
           role="dialog"
           aria-modal="true"
           aria-labelledby="report-template-modal-title"
         >
           <div
-            className="w-full max-w-3xl max-h-[88vh] rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B1120] shadow-2xl flex flex-col overflow-hidden"
+            className="w-full max-w-3xl max-h-[88vh] rounded-panel border border-line/80 sn-glass-modal flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
@@ -1752,6 +1757,8 @@ export default function BenchmarksPage({
                 code={BENCHMARK_REPORT_TEMPLATE}
                 collapsible={false}
                 copyLabel="再次复制模板"
+                guide={getCampCodeGuide('report:modal')}
+                defaultGuideOpen={true}
               />
             </div>
 
@@ -1853,7 +1860,7 @@ export default function BenchmarksPage({
                     className={`px-3 py-1 rounded-lg text-xs font-medium border transition-colors ${
                       paperDomainFilter === dom
                         ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-semibold'
-                        : 'bg-white dark:bg-[#0B1120] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-emerald-400/50'
+                        : 'bg-white dark:bg-surface text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-emerald-400/50'
                     }`}
                   >
                     {dom}
@@ -1868,7 +1875,7 @@ export default function BenchmarksPage({
                   value={paperSearch}
                   onChange={(e) => setPaperSearch(e.target.value)}
                   placeholder="搜索论文标题、顶会或算账关键词..."
-                  className="w-full pl-8 pr-7 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] text-slate-900 dark:text-white"
+                  className="w-full pl-8 pr-7 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface text-slate-900 dark:text-white"
                 />
                 {paperSearch && (
                   <button
@@ -1888,7 +1895,7 @@ export default function BenchmarksPage({
             {filteredPapers.map((p) => (
               <article
                 key={p.id}
-                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95 overflow-hidden shadow-sm"
+                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface overflow-hidden shadow-sm"
               >
                 {/* Upper Zone: Objective Metadata */}
                 <div className="p-5 sm:p-6 space-y-3 border-b border-slate-100 dark:border-slate-800/80">
@@ -1927,7 +1934,7 @@ export default function BenchmarksPage({
                     </p>
                   </div>
 
-                  <div className="rounded-xl bg-slate-50 dark:bg-[#060A13]/85 border border-slate-200/80 dark:border-slate-800 p-3 text-xs text-slate-700 dark:text-slate-300">
+                  <div className="rounded-xl bg-slate-50 dark:bg-well border border-slate-200/80 dark:border-slate-800 p-3 text-xs text-slate-700 dark:text-slate-300">
                     <strong className="text-rose-500 mr-1">核心瓶颈：</strong>
                     {p.core_bottleneck}
                   </div>
@@ -1981,11 +1988,11 @@ export default function BenchmarksPage({
       {/* Local JSON Preview Import Modal */}
       {jsonPreviewTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/35 dark:bg-black/60 backdrop-blur-md"
           onClick={() => setJsonPreviewTarget(null)}
         >
           <div
-            className="w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B1120] shadow-2xl p-5 sm:p-6 space-y-4"
+            className="w-full max-w-2xl rounded-panel border border-line/80 sn-glass-modal p-5 sm:p-6 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">

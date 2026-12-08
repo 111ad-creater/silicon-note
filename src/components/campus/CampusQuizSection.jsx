@@ -68,7 +68,7 @@ function CampusQuizCard({ quiz, lessonId }) {
     selectedKey === 'T' ? '正确' : selectedKey === 'F' ? '错误' : selectedKey;
 
   return (
-    <div className="rounded-xl border border-[#D97706]/35 bg-white/95 dark:bg-[#0B1120]/90 p-4 sm:p-5 space-y-3 shadow-sm">
+    <div className="rounded-xl border border-[#D97706]/35 bg-white/95 dark:bg-surface p-4 sm:p-5 space-y-3 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-[#D97706]/12 text-[#B45309] dark:text-amber-300 border border-[#D97706]/30">

@@ -42,7 +42,7 @@ export default function CampusCheatsheetView() {
   return (
     <div className="space-y-4">
       {/* Toolbar (Hidden on Print) */}
-      <div className="print:hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/90 px-4 py-3.5">
+      <div className="print:hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface px-4 py-3.5">
         <div className="space-y-0.5">
           <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
             <Zap className="w-4 h-4 text-[#8B5CF6]" />
@@ -79,7 +79,7 @@ export default function CampusCheatsheetView() {
       </div>
 
       {/* Compact Printable A4 Sheet */}
-      <div className="campus-print-sheet rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95 p-5 sm:p-6 space-y-5 shadow-sm print:border-slate-300 print:shadow-none print:p-0 print:bg-white print:text-slate-900">
+      <div className="campus-print-sheet rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-5 shadow-sm print:border-slate-300 print:shadow-none print:p-0 print:bg-white print:text-slate-900">
         {/* Sheet Header */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3 print:border-slate-300">
           <div>

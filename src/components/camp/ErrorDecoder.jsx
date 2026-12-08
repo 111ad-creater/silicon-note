@@ -44,12 +44,12 @@ export default function ErrorDecoder({ onOpenLesson, initialQuery = '' }) {
   };
 
   return (
-    <div className="rounded-2xl border border-rose-500/30 bg-white dark:bg-[#0B1120]/95 p-5 sm:p-6 space-y-5 shadow-sm">
+    <div className="rounded-2xl border border-rose-500/30 bg-white dark:bg-surface p-5 sm:p-6 space-y-5 shadow-sm">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 text-xs font-mono text-rose-600 dark:text-rose-400 font-semibold">
             <AlertOctagon className="w-4 h-4" />
-            <span>ERROR DECODER · 15 大 AI Infra 高频报错极速诊断台</span>
+            <span>ERROR DECODER · {INFRA_ERRORS.length} 大 AI Infra 高频报错极速诊断台</span>
           </div>
           <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
             输入红字报错关键词，瞬间定位底层物理原因与 3 条黄金排查命令
@@ -100,7 +100,7 @@ export default function ErrorDecoder({ onOpenLesson, initialQuery = '' }) {
         {filtered.map((err) => (
           <div
             key={err.id}
-            className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-[#060A13]/85 p-4 space-y-3 flex flex-col justify-between"
+            className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-well p-4 space-y-3 flex flex-col justify-between"
           >
             <div className="space-y-2.5">
               <div className="flex items-start justify-between gap-2">
@@ -117,7 +117,7 @@ export default function ErrorDecoder({ onOpenLesson, initialQuery = '' }) {
                 {err.rootCause}
               </p>
 
-              <div className="rounded-lg bg-[#050811] border border-slate-800 p-2.5 space-y-1.5">
+              <div className="rounded-lg bg-term border border-slate-800 p-2.5 space-y-1.5">
                 <div className="flex items-center justify-between text-[10px] font-mono text-emerald-400">
                   <span className="inline-flex items-center gap-1">
                     <Terminal className="w-3 h-3" />

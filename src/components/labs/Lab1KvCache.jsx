@@ -177,7 +177,7 @@ export default function Lab1KvCache({ preset, presetNonce }) {
               className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                 p.agentic && agenticMode
                   ? 'border-sky-400 bg-sky-500/15 text-sky-700 dark:text-sky-300 font-semibold'
-                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] hover:border-sky-400/60 text-slate-700 dark:text-slate-300'
+                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-surface hover:border-sky-400/60 text-slate-700 dark:text-slate-300'
               }`}
             >
               {p.label}
@@ -225,12 +225,12 @@ export default function Lab1KvCache({ preset, presetNonce }) {
           </div>
 
           <div className="grid sm:grid-cols-3 gap-3">
-            <div className="p-3.5 rounded-xl bg-white/80 dark:bg-[#0B1120]/90 border border-rose-500/30">
+            <div className="p-3.5 rounded-xl bg-white/80 dark:bg-surface border border-rose-500/30">
               <div className="text-[11px] font-mono text-rose-500">方案 A：全塞本地 HBM</div>
               <div className="text-lg font-mono font-bold text-rose-500 mt-0.5">OOM 爆表 (116 GB)</div>
               <p className="text-xs text-slate-500 mt-1">8 并发 × 100K 历史 KV 远超 80GB HBM 上限。</p>
             </div>
-            <div className="p-3.5 rounded-xl bg-white/80 dark:bg-[#0B1120]/90 border border-slate-200 dark:border-slate-800">
+            <div className="p-3.5 rounded-xl bg-white/80 dark:bg-surface border border-slate-200 dark:border-slate-800">
               <div className="text-[11px] font-mono text-slate-500">外部 KV I/O 拉取耗时占比</div>
               <div className={`text-lg font-mono font-bold mt-0.5 ${agenticFp8Prefetch ? 'text-emerald-500' : 'text-amber-500'}`}>
                 {agenticFp8Prefetch ? '34%（I/O 减半并重叠）' : '70%（GPU 功耗仅 25%）'}
@@ -241,7 +241,7 @@ export default function Lab1KvCache({ preset, presetNonce }) {
                   : '前缀命中 90%，但 GPU 在干等网卡/SSD 传回历史 KV。'}
               </p>
             </div>
-            <div className="p-3.5 rounded-xl bg-white/80 dark:bg-[#0B1120]/90 border border-slate-200 dark:border-slate-800">
+            <div className="p-3.5 rounded-xl bg-white/80 dark:bg-surface border border-slate-200 dark:border-slate-800">
               <div className="text-[11px] font-mono text-slate-500">端到端 TTFT 首字延迟</div>
               <div className={`text-lg font-mono font-bold mt-0.5 ${agenticFp8Prefetch ? 'text-emerald-500' : 'text-rose-500'}`}>
                 {agenticFp8Prefetch ? '210 ms (丝滑达标)' : '640 ms (严重卡顿)'}
@@ -255,7 +255,7 @@ export default function Lab1KvCache({ preset, presetNonce }) {
       {/* Main Split Workspace */}
       <div className="grid lg:grid-cols-12 gap-6 items-start">
         {/* Left Control Panel */}
-        <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95 p-5 sm:p-6 space-y-6 shadow-sm">
+        <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-6 shadow-sm">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
             <Sliders className="w-4 h-4 text-sky-400" />
             <h2 className="font-bold text-base text-slate-900 dark:text-white">
@@ -397,7 +397,7 @@ export default function Lab1KvCache({ preset, presetNonce }) {
             className={`rounded-2xl border p-5 sm:p-6 transition-all space-y-4 ${
               sim.isOOM
                 ? 'border-rose-500 bg-rose-500/5 dark:bg-rose-950/20 shadow-glow-oom'
-                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95 shadow-sm'
+                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-surface shadow-sm'
             }`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -505,7 +505,7 @@ export default function Lab1KvCache({ preset, presetNonce }) {
           </div>
 
           {/* Card 2: Compute Time vs Memory Transfer Time */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]/95 p-5 sm:p-6 space-y-5 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-5 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Gauge className="w-5 h-5 text-emerald-400" />
