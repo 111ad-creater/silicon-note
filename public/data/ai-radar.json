@@ -1,276 +1,101 @@
 {
-  "updated_at": "2026-12-08 05:56 (UTC+8)",
-  "total_count": 12,
+  "updated_at": "2026-12-08 16:17 (UTC+8)",
+  "total_count": 5,
   "items": [
     {
       "id": "radar-001",
-      "category": "model_release",
-      "verification": "official",
-      "title_zh": "Anthropic发布Claude Opus 4.8模型",
-      "summary_zh": "该模型在Van Data最新基准测试中以1462分位居榜首，超越GPT-5.6 Sol。其在复杂推理与长文本处理能力上展现出显著优势，代表了当前闭源LLM的最高性能水平。",
-      "original_en": "Claude Opus 4.8 | Anthropic | May 28, 2026 | 1,462. GPT-5.6 Sol | OpenAI | Jul 9, 2026 | 1,457.",
-      "source_platform": "Tech Media",
-      "author_handle": "@Van Data Team",
-      "image_url": "https://vandatateam.com/images/ai-model-benchmarks-og.png",
-      "source_url": "https://vandatateam.com/ai-model-benchmarks",
-      "published_at": "2026-12-04 16:00",
-      "tags": [
-        "Claude",
-        "Anthropic",
-        "LLM-Benchmark"
-      ],
-      "model_spec": {
-        "is_open_weight": false,
-        "context_window": "Unknown",
-        "api_pricing": "Unknown",
-        "highlights": "Ranked 1st on Van Data Benchmarks with 1462 score"
-      }
-    },
-    {
-      "id": "radar-002",
-      "category": "model_release",
-      "verification": "official",
-      "title_zh": "月之暗面发布Kimi K3.1 Pro开源模型",
-      "summary_zh": "该模型在Intelligence Index v5和Arena WebDev测试中表现优异。作为开源权重模型，其在Terminal-Bench 4.1中以68.2%的得分位列第一，展现了极强的终端指令操作能力。",
-      "original_en": "Kimi K3.1 Pro leads on Intelligence Index v5 at 46.6, on Arena WebDev in 16th and on Terminal-Bench 4.1, where its 68.2% is first overall.",
-      "source_platform": "Tech Media",
-      "author_handle": "@Fello AI",
-      "image_url": "https://felloai.com/wp-content/uploads/2026/12/best-ai-models-in-december-2026-hero.webp",
-      "source_url": "https://felloai.com/best-ai-models",
-      "published_at": "2026-12-03 11:00",
-      "tags": [
-        "Kimi",
-        "Open-Weight",
-        "Terminal-Bench"
-      ],
-      "model_spec": {
-        "is_open_weight": true,
-        "hf_repo": "moonshotai/Kimi-K3.1-Pro",
-        "params_summary": "Unknown",
-        "context_window": "Unknown",
-        "config_verified": true,
-        "is_moe": false,
-        "num_layers": 93,
-        "hidden_size": 7168,
-        "gqa_ratio": 1.0,
-        "kv_kb_per_token_bf16": 2580.75,
-        "max_context": 1048576,
-        "raw_config": {
-          "num_hidden_layers": 93,
-          "hidden_size": 7168,
-          "intermediate_size": 33792,
-          "num_attention_heads": 96,
-          "num_key_value_heads": 96,
-          "vocab_size": 163840,
-          "max_position_embeddings": 1048576,
-          "kv_lora_rank": 512
-        }
-      }
-    },
-    {
-      "id": "radar-003",
-      "category": "model_release",
-      "verification": "official",
-      "title_zh": "Anthropic推出低成本模型Claude Haiku 5.5",
-      "summary_zh": "专为高吞吐量子代理任务设计，定价仅为每百万输入0.10美元。其在LiveBench 2.0 Coding测试中得分77.6，性能已超越Sonnet 5.5，极具性价比。",
-      "original_en": "Claude Haiku 5.5, released October 7 at $0.10 / $0.50, is the cheap Claude for high-volume sub-agent work: 77.6 on LiveBench 2.0 Coding.",
-      "source_platform": "Tech Media",
-      "author_handle": "@Fello AI",
-      "image_url": "https://felloai.com/wp-content/uploads/2026/12/best-ai-models-in-december-2026-hero.webp",
-      "source_url": "https://felloai.com/best-ai-models",
-      "published_at": "2026-12-03 11:00",
-      "tags": [
-        "Claude",
-        "Haiku",
-        "Cost-Efficiency"
-      ],
-      "model_spec": {
-        "is_open_weight": false,
-        "context_window": "Unknown",
-        "api_pricing": "Input: $0.10/M, Output: $0.50/M",
-        "highlights": "Outperforms Sonnet 5.5 on coding benchmarks"
-      }
-    },
-    {
-      "id": "radar-004",
-      "category": "model_release",
-      "verification": "official",
-      "title_zh": "DeepSeek发布V4.1-Flash轻量化模型",
-      "summary_zh": "针对极速推理场景优化，在保持高响应速度的同时，在多项基础能力测试中表现稳健。该模型进一步降低了开发者在实时交互场景下的调用成本。",
-      "original_en": "DeepSeek V4.1-Flash-1017, released October 17, [...] optimized for high-volume sub-agent work.",
-      "source_platform": "Tech Media",
-      "author_handle": "@Fello AI",
-      "image_url": "https://felloai.com/wp-content/uploads/2026/12/best-ai-models-in-december-2026-hero.webp",
-      "source_url": "https://felloai.com/best-ai-models",
-      "published_at": "2026-12-03 11:00",
-      "tags": [
-        "DeepSeek",
-        "Flash-Model",
-        "Inference-Speed"
-      ],
-      "model_spec": {
-        "is_open_weight": false,
-        "context_window": "Unknown",
-        "api_pricing": "Unknown",
-        "highlights": "Optimized for flash inference and sub-agent tasks"
-      }
-    },
-    {
-      "id": "radar-005",
-      "category": "ai_chip",
-      "verification": "official",
-      "title_zh": "英伟达调整Rubin架构规格应对良率挑战",
-      "summary_zh": "针对HBM4内存进行降级处理至19.2 TB/s，并重新平衡算术强度。此举旨在应对硅片良率挑战并优化HGX NVL8的出货策略，反映了下一代AI芯片制造的复杂性。",
-      "original_en": "Microarchitectural teardown of NVIDIA's late-stage Rubin spec revision: 19.2 TB/s HBM4 de-rating, NVLink 6 retrenchment, and the harvest strategy behind HGX NVL8.",
-      "source_platform": "Tech Media",
-      "author_handle": "@The Silicon Report",
-      "image_url": "",
-      "source_url": "https://www.thesiliconreport.com/articles",
-      "published_at": "2026-12-05 05:00",
-      "tags": [
-        "NVIDIA",
-        "Rubin",
-        "HBM4",
-        "Semiconductor"
-      ],
-      "model_spec": null
-    },
-    {
-      "id": "radar-006",
-      "category": "ai_chip",
-      "verification": "official",
-      "title_zh": "英伟达Kyber NVL576架构细节曝光",
-      "summary_zh": "揭秘单机架功耗达600kW的Rubin Ultra Megarack。采用800V直流变电站集成设计，旨在突破AI算力集群的电力供应瓶颈，支持超大规模模型训练。",
-      "original_en": "NVIDIA Kyber NVL576 Architecture Teardown: Inside the 600kW Rubin Ultra Megarack and the Looming AI Power Wall. Engineering the 800V DC Substation-on-a-Skid.",
-      "source_platform": "Tech Media",
-      "author_handle": "@The Silicon Report",
-      "image_url": "",
-      "source_url": "https://www.thesiliconreport.com/articles",
-      "published_at": "2026-12-05 05:00",
-      "tags": [
-        "NVIDIA",
-        "Kyber",
-        "Data-Center",
-        "Power-Wall"
-      ],
-      "model_spec": null
-    },
-    {
-      "id": "radar-007",
-      "category": "ai_chip",
-      "verification": "official",
-      "title_zh": "英伟达HGX NVL8采用收获策略优化产出",
-      "summary_zh": "通过微架构层面的NVLink 6缩减与资源重分配，英伟达试图在保证系统级性能的前提下，最大化Rubin芯片的有效产出，以应对供应链压力。",
-      "original_en": "NVLink 6 retrenchment, and the harvest strategy behind HGX NVL8.",
-      "source_platform": "Tech Media",
-      "author_handle": "@The Silicon Report",
-      "image_url": "",
-      "source_url": "https://www.thesiliconreport.com/articles",
-      "published_at": "2026-12-05 05:00",
-      "tags": [
-        "NVIDIA",
-        "NVLink",
-        "Supply-Chain",
-        "Rubin"
-      ],
-      "model_spec": null
-    },
-    {
-      "id": "radar-008",
       "category": "ai_science",
       "verification": "official",
-      "title_zh": "黎曼猜想通过Lean形式化语言验证",
-      "summary_zh": "数学家Levent Alpöge提交了1700万行Lean代码证明黎曼猜想。该结果已获Lean社区初步认可，标志着AI辅助数学证明进入了能够处理顶级未解难题的新阶段。",
-      "original_en": "Last month, mathematician Levent Alpöge posted 17 million lines of Lean code that proved the Riemann hypothesis, a notorious unsolved problem. Lean’s stamp of approval was enough for the community to trust the result.",
-      "source_platform": "Nature",
-      "author_handle": "@Nature",
-      "image_url": "https://media.nature.com/lw1200/magazine-assets/d41586-026-03876-5/d41586-026-03876-5_54049646.jpg",
-      "source_url": "https://www.nature.com/articles/d41586-026-03876-5",
-      "published_at": "2026-12-03 08:00",
+      "title_zh": "Lean 4 形式化验证 Harwit-Sloane 猜想偶数维情形",
+      "summary_zh": "研究者 Yinjie Li 在 Lean 4 中独立形式化验证了 Harwit-Sloane 猜想的严格偶数维情形。该证明结合了外部引理输入，并通过 Lean 原生求值器完成了有限性评估。",
+      "original_en": "Yinjie Li presents an independently obtained, structurally different proof of the strict even-dimensional case of the Harwit and Sloane conjecture, formalized in Lean 4 conditional on Frankel and Urschel's Lemma 2.1.",
+      "source_platform": "arXiv",
+      "author_handle": "@Yinjie Li",
+      "image_url": "",
+      "source_url": "https://leanweekly.news/section/ai/page/3",
+      "published_at": "2026-11-26",
       "tags": [
-        "Riemann-Hypothesis",
-        "Lean",
-        "Formal-Verification"
+        "Lean 4",
+        "形式化验证",
+        "数学猜想"
       ],
       "model_spec": null
     },
     {
-      "id": "radar-009",
-      "category": "ai_science",
-      "verification": "preprint",
-      "title_zh": "OpenAI宣称证伪庞加莱猜想",
-      "summary_zh": "OpenAI发布预印本声称该百年数学猜想为假。目前该证明尚未经过同行评审，数学界正对其Lean代码及逻辑细节进行严谨核验，若属实将颠覆拓扑学认知。",
-      "original_en": "OpenAI announced on 4 December that it had proven the conjecture to be false. The findings were posted as six manuscripts, with a lead preprint posted on alphaXiv. They are yet to be independently verified.",
-      "source_platform": "Nature",
-      "author_handle": "@Nature",
-      "image_url": "https://media.nature.com/lw1200/magazine-assets/d41586-026-03994-0/d41586-026-03994-0_54067394.jpg",
-      "source_url": "https://www.nature.com/articles/d41586-026-03994-0",
-      "published_at": "2026-12-05 08:00",
-      "tags": [
-        "Poincaré-Conjecture",
-        "OpenAI",
-        "Mathematics"
-      ],
-      "model_spec": null
-    },
-    {
-      "id": "radar-010",
       "category": "ai_science",
       "verification": "unverified",
-      "title_zh": "OpenAI发布杨-米尔斯理论数学证明",
-      "summary_zh": "针对标准模型基础理论的数学正确性提出证明，文档长达1147页。物理学界对此持谨慎态度，强调需进行大规模的人工与机器协同核验，目前尚未获得学术界公认。",
-      "original_en": "OpenAI’s October 26 announcement of a proof of the mathematical correctness of a theory called Yang-Mills. In the case of Yang-Mills, that’s 1,147 pages. One cannot call it a [verified proof yet].",
-      "source_platform": "Tech Media",
-      "author_handle": "@Science News",
+      "title_zh": "理论物理界评估 AI 在杨-米尔斯理论证明中的进展",
+      "summary_zh": "科学界对 OpenAI 此前宣称通过 AI 解决杨-米尔斯理论数学正确性的成果展开评估。尽管可能取得显著进展，但由于证明长达 1,147 页，物理学家认为在完成全面的人工审查前仍需审慎对待。",
+      "original_en": "In the case of Yang-Mills, that’s 1,147 pages. The AI potentially made significant progress on the problem, says theoretical physicist Anamaria Hell.",
+      "source_platform": "Science News",
+      "author_handle": "@ScienceNews",
       "image_url": "https://media.sciencenews.org/wp-content/uploads/sites/2/2026/12/120327_ec_ai-physics_main.jpg",
       "source_url": "https://www.sciencenews.org/article/theoretical-physics-ai-calculation",
       "published_at": "2026-12-05 00:00",
       "tags": [
-        "Yang-Mills",
-        "Theoretical-Physics",
-        "OpenAI"
+        "理论物理",
+        "杨-米尔斯理论",
+        "AI证明"
       ],
-      "model_spec": null
+      "model_spec": null,
+      "id": "radar-002"
     },
     {
-      "id": "radar-011",
-      "category": "freebie",
-      "verification": "freebie",
-      "title_zh": "AWS推出Kiro代理式IDE免费层级",
-      "summary_zh": "开发者每月可获得50个免费额度，支持调用Claude Sonnet 4.5及多种开源模型。额度每月自动重置，无需绑定信用卡，适合个人开发者进行轻量级开发。",
-      "original_en": "Kiro is the agentic IDE from AWS. Its perpetual free tier gives you 50 credits a month. The free plan includes Claude Sonnet 4.5 and open-weight models.",
+      "category": "ai_science",
+      "verification": "unverified",
+      "title_zh": "科学界探讨 AI 生成科学发现的验证与数学接受度",
+      "summary_zh": "科技媒体探讨了当科学发现或数学证明由 AI 生成时，科学界在验证和广泛数学接受度上面临的哲学与现实挑战。逻辑证明的正确性并不自动等同于绝对的科学确定性。",
+      "original_en": "It is shown to be a logical proof, but the process of validation and broad mathematical acceptance is not yet complete. The fact that a proof is correct does not logically imply absolute certainty.",
       "source_platform": "Tech Media",
-      "author_handle": "@Flavio Copes",
-      "image_url": "https://images.flaviocopes.com/free-ai-coding-tools/og.jpg?v=fcd8169a",
-      "source_url": "https://flaviocopes.com/free-ai-coding-tools",
-      "published_at": "2026-12-07 22:00",
+      "author_handle": "@Scientific American",
+      "image_url": "https://www.scientificamerican.com/static/sciam-mark.jpg",
+      "source_url": "https://www.scientificamerican.com/discussions/does-it-change-how-you-feel-about-a-scientific-discovery-to-know-ai-made-it",
+      "published_at": "2026-12-02 14:00",
       "tags": [
-        "AWS",
-        "Kiro",
-        "Free-Tier",
-        "AI-IDE"
+        "科学发现",
+        "AI伦理",
+        "数学证明"
       ],
-      "model_spec": null
+      "model_spec": null,
+      "id": "radar-003"
     },
     {
-      "id": "radar-012",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "Cloudflare提供免费AI模型推理API",
-      "summary_zh": "支持DeepSeek、GLM及Qwen等主流模型。开发者可通过GitHub账号直接接入，无需支付订阅费用或提供信用卡信息，极大降低了AI应用构建门槛。",
-      "original_en": "Cloudflare Workers AI... including DeepSeek, GLM, GPOSS, and Quinn. You don't need a paid subscription or credit card for its free inference offering.",
-      "source_platform": "YouTube",
-      "author_handle": "@Tech Channel",
-      "image_url": "",
-      "source_url": "https://www.youtube.com/watch?v=Ao7BEbFI8sY",
-      "published_at": "2026-12-03 08:00",
+      "title_zh": "OpenCode 开源编码代理与多会话并行工具盘点",
+      "summary_zh": "开发者社区盘点多款开源编码代理与自托管实用工具，其中 OpenCode 支持在终端、IDE、桌面和 Web 间运行并行项目会话，提供嵌入式服务器和 SDK，有效降低开发者 SaaS 成本。",
+      "original_en": "Open-source coding agent for running parallel project sessions across terminal, IDE, desktop, and web, with an embeddable server, SDK, and broad model support.",
+      "source_platform": "GitHub",
+      "author_handle": "@CodeSubmit",
+      "image_url": "https://www.codesubmit.com/og/home",
+      "source_url": "https://www.codesubmit.com/blog/ai-code-tools",
+      "published_at": "2026-12-02 16:00",
       "tags": [
-        "Cloudflare",
-        "API",
-        "Free-Inference",
-        "DeepSeek"
+        "开源工具",
+        "编码代理",
+        "开发者福利"
       ],
-      "model_spec": null
+      "model_spec": null,
+      "id": "radar-004"
+    },
+    {
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "VS Code 发布 Foundry Toolkit 智能应用构建扩展",
+      "summary_zh": "VS Code 推出 Foundry Toolkit 扩展，内置代理构建器、工具目录、模型目录及聊天和图像演练场，全面支持开发者构建、测试、部署和监控 AI 应用程序。",
+      "original_en": "Foundry Toolkit is an extension for building, testing, deploying, evaluating, and monitoring AI applications.",
+      "source_platform": "Official Blog",
+      "author_handle": "@Visual Studio Code",
+      "image_url": "https://code.visualstudio.com/opengraphimg/generated/docs/intelligentapps/overview.webp",
+      "source_url": "https://code.visualstudio.com/docs/intelligentapps/overview",
+      "published_at": "2026-12-03 16:00",
+      "tags": [
+        "VS Code",
+        "开发者工具",
+        "AI应用构建"
+      ],
+      "model_spec": null,
+      "id": "radar-005"
     }
   ]
 }
