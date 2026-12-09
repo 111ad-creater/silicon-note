@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-09 16:17 (UTC+8)",
+  "updated_at": "2026-12-10 07:29 (UTC+8)",
   "retention_days": 90,
-  "total_count": 19,
+  "total_count": 21,
   "items": [
     {
       "id": "radar-20261209-754c6dfe",
@@ -27,21 +27,21 @@
       "id": "radar-20261209-bf64ef3a",
       "category": "ai_science",
       "verification": "preprint",
-      "title_zh": "学者报告八项由 AI 辅助完成的数论与数学难题突破",
-      "summary_zh": "Anthropic 员工兼数学家 Levent Alpöge 协助完成了包括黎曼猜想改进证明、雅可比猜想否定在内的八项重大数论难题。尽管部分成果尚待全面同行评议，但被同行视为具有里程碑意义的成果。",
+      "title_zh": "Anthropic研究员发布八项数论命题AI辅助解决方案",
+      "summary_zh": "Anthropic研究员兼数学家Levent Alpöge公开了借助AI推导的八大数论重大猜想解决方案，包括黎曼猜想改进证明与雅可比猜想反例。相关推导正在接受学术界审查，若形式化复核成立将重塑纯数学研究范式。",
       "original_en": "Eight major number theory puzzles, including an improved proof of the Riemann hypothesis, have been solved with the help of AI, according to an Anthropic employee and mathematician. The work has not yet been verified.",
       "source_platform": "Tech Media",
-      "author_handle": "@New Scientist",
+      "author_handle": "@NewScientist",
       "image_url": "https://www.newscientist.com/wp-content/uploads/2026/12/SEI_323531327.jpg",
       "source_url": "https://www.newscientist.com/article/2603171-mathematician-reports-eight-career-defining-ai-assisted-solutions",
       "published_at": "2026-12-09 01:31",
       "tags": [
-        "Number Theory",
-        "AI-assisted Math",
-        "Preprint"
+        "数论",
+        "黎曼猜想",
+        "Anthropic"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-09 16:17"
+      "collected_at": "2026-12-10 07:29"
     },
     {
       "id": "radar-20261209-681e416e",
@@ -154,24 +154,44 @@
       "collected_at": "2026-12-09 04:31"
     },
     {
+      "id": "radar-20261205-25ada52f",
+      "category": "ai_science",
+      "verification": "unverified",
+      "title_zh": "OpenAI宣称通过AI推翻庞加莱猜想，尚待独立同行评审",
+      "summary_zh": "OpenAI宣布利用AI证明了拓扑学核心命题庞加莱猜想为假，相关论文以6篇预印本形式发布于alphaXiv平台。目前该成果尚未经过独立的数学界同行评审与形式化验证，其反例证明真实性仍存巨大争议，学界保持高度审慎观察。",
+      "original_en": "OpenAI announced on 4 December that it had proven the conjecture to be false. The findings were posted as six manuscripts, with a lead preprint posted on alphaXiv. They are yet to be independently verified.",
+      "source_platform": "Nature",
+      "author_handle": "@Nature",
+      "image_url": "https://media.nature.com/lw1200/magazine-assets/d41586-026-03994-0/d41586-026-03994-0_54067394.jpg",
+      "source_url": "https://www.nature.com/articles/d41586-026-03994-0",
+      "published_at": "2026-12-05 08:00",
+      "tags": [
+        "庞加莱猜想",
+        "拓扑学",
+        "形式化证明"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-10 07:29"
+    },
+    {
       "id": "radar-20261205-7d3798a2",
       "category": "ai_science",
-      "verification": "official",
-      "title_zh": "理论物理学界应对 AI 带来的计算与定理证明革命",
-      "summary_zh": "随着 OpenAI 先后宣布完成纳维-斯托克斯方程及杨-米尔斯理论的数学正确性证明，理论物理学界正积极评估 AI 在基础科学计算与复杂公式推导方面产生的颠覆性影响。",
-      "original_en": "These include OpenAI’s October 26 announcement of a proof of the mathematical correctness of a theory called Yang-Mills, which underlies the standard model of particle physics.",
+      "verification": "preprint",
+      "title_zh": "理论物理学界建立委员会复核AI版杨-米尔斯理论证明",
+      "summary_zh": "OpenAI此前宣称完成了粒子物理标准模型基石杨-米尔斯理论的数学正确性证明，并转译为Lean形式化代码。目前诺贝尔物理学奖得主David Gross已牵头成立专业专家委员会，正对该项AI数学证明展开系统性审查。",
+      "original_en": "OpenAI needed an expert to check the Lean version of the Yang-Mills proof. They enlisted Nobel Prize–winning physicist David Gross, who picked a committee to assess it.",
       "source_platform": "Tech Media",
-      "author_handle": "@Science News",
+      "author_handle": "@ScienceNews",
       "image_url": "https://media.sciencenews.org/wp-content/uploads/sites/2/2026/12/120327_ec_ai-physics_main.jpg",
       "source_url": "https://www.sciencenews.org/article/theoretical-physics-ai-calculation",
       "published_at": "2026-12-05 00:00",
       "tags": [
-        "Theoretical Physics",
-        "Yang-Mills",
-        "Navier-Stokes"
+        "杨米尔斯理论",
+        "理论物理",
+        "形式化核验"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-09 16:17"
+      "collected_at": "2026-12-10 07:29"
     },
     {
       "id": "radar-20261204-42da365d",
@@ -197,21 +217,21 @@
       "id": "radar-20261204-d4b9a873",
       "category": "ai_science",
       "verification": "preprint",
-      "title_zh": "科学界探讨如何负责任地开发科研 AI 智能体",
-      "summary_zh": "围绕 Nature 发表的 Co-scientist 等科学 AI 智能体进展，最新 arXiv 预印本论文探讨了如何在科学探索中负责任地构建与部署 AI 助手，强调保持人机协作与透明可信。",
-      "original_en": "Accelerating scientific discovery with co-scientist. Nature, pages 1–3, 2026. ... Alongside us and not against us: Scientists on How Scientific AI Agents Can be Developed Responsibly.",
+      "title_zh": "科学家联合发文探讨科学发现类AI智能体的负责任落地",
+      "summary_zh": "arXiv预印本刊登了关于科研AI智能体负责任发展的系统性研究，梳理了包括Google Co-scientist等AI科研系统的落地标准。论文强调在科研智能体加速物理与生物实验假说生成的同时，必须建立严格的信任与可解释性防护框架。",
+      "original_en": "Scientists on How Scientific AI Agents Can be Developed Responsibly, referencing recent advances like Accelerating scientific discovery with co-scientist.",
       "source_platform": "arXiv",
       "author_handle": "@arXiv",
       "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
       "source_url": "https://arxiv.org/html/2612.04648v1",
       "published_at": "2026-12-04 17:00",
       "tags": [
-        "AI Agents",
-        "Scientific Discovery",
-        "Responsible AI"
+        "科学智能体",
+        "AI安全",
+        "学术伦理"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-09 16:17"
+      "collected_at": "2026-12-10 07:29"
     },
     {
       "id": "radar-20261204-73c64bec",
@@ -259,43 +279,26 @@
       "id": "radar-20261204-a157d576",
       "category": "model_release",
       "verification": "official",
-      "title_zh": "Inkling 2 Small 开源发布",
-      "summary_zh": "Thinking Machines 发布 Inkling 2 Small，成为目前非中国区表现最强的开源权重模型。其在数据分析任务中表现优异，且运行成本极低。",
-      "original_en": "Inkling 2 Small (Thinking Machines) is the best open-weight model from outside China, earning an A score.",
+      "title_zh": "Plotly发布大模型数据分析评测，GPT-6.2与Gemini 4领跑",
+      "summary_zh": "Plotly发布2024至2026年大模型数据分析能力演进基准，全球共有14家机构模型获得A级评级。最新测试中，Gemini 4 Neon取得43分最高成绩，OpenAI的GPT-6.2 Astra与GPT-6.2 Sol分别斩获41分与40分。开源阵营中Thinking Machines的Inkling 2 Small表现突出。",
+      "original_en": "Between July and December 2026, models from 14 labs earned an A. Gemini 4 Neon scored 43 (A) while GPT-6.2 Astra scored 41 (A).",
       "source_platform": "Official Blog",
       "author_handle": "@Plotly",
       "image_url": "https://plotly.com/cms/img/-36daoBRuWVWBSyJ_grades-by-season-v9.png?auto=compress&fm=webp",
       "source_url": "https://plotly.com/blog/llm-progress-data-analysis-2024-2026",
       "published_at": "2026-12-04 15:00",
       "tags": [
-        "Inkling",
-        "Open Source",
-        "Efficiency"
+        "数据分析",
+        "基准评测",
+        "大语言模型"
       ],
       "model_spec": {
-        "is_open_weight": true,
-        "hf_repo": "thinkingmachines/Inkling-2-Small",
-        "params_summary": "Small-scale optimized",
-        "context_window": "Unknown",
-        "config_verified": true,
-        "is_moe": true,
-        "num_layers": 48,
-        "hidden_size": 4608,
-        "gqa_ratio": 6.0,
-        "kv_kb_per_token_bf16": 192.0,
-        "max_context": 0,
-        "raw_config": {
-          "num_hidden_layers": 48,
-          "hidden_size": 4608,
-          "intermediate_size": 2304,
-          "num_attention_heads": 48,
-          "num_key_value_heads": 8,
-          "vocab_size": 201024,
-          "num_experts_per_tok": 8,
-          "head_dim": 128
-        }
+        "is_open_weight": false,
+        "context_window": "未知",
+        "api_pricing": "GPT-6.2 Astra 单次运行成本约 4.11 美元，Sol 约 1.22 美元，Gemini 4 Neon 约 17.03 美元",
+        "highlights": "在Plotly长期数据分析基准测试中获得最高A级评级"
       },
-      "collected_at": "2026-12-09 04:31"
+      "collected_at": "2026-12-10 07:29"
     },
     {
       "category": "freebie",
@@ -341,21 +344,41 @@
       "id": "radar-20261203-acff1817",
       "category": "ai_science",
       "verification": "official",
-      "title_zh": "数学界依赖 Lean 系统形式化验证 AI 带来的历史级数学突破",
-      "summary_zh": "由AWS科学家Leonardo de Moura开发的交互式定理证明器 Lean 4 正在成为数学界不可或缺的工具。近期数学家用其对 AI 协助证明的黎曼猜想等百年难题进行了形式化验证，Nature对此进行了深度解析。",
-      "original_en": "Last month, mathematician Levent Alpöge posted 17 million lines of Lean code that proved the Riemann hypothesis, a notorious unsolved problem. ... Nevertheless, Lean’s stamp of approval was enough for researchers.",
+      "title_zh": "Lean系统确立为AI数学证明机器核验核心工具",
+      "summary_zh": "Nature深度解析交互式定理证明工具Lean在机器验证AI生成数学证明中的核心地位。数学家Levent Alpöge近期提交了1700万行Lean代码形式化验证相关数论猜想，Lean的逻辑自洽性检查已成为数学界接纳复杂AI证明的关键门槛。",
+      "original_en": "Many mathematicians have come to depend on the technology to check AI-written proofs of centuries-old problems. Lean's stamp of approval was enough for mathematicians to take notice.",
       "source_platform": "Nature",
       "author_handle": "@Nature",
       "image_url": "https://media.nature.com/lw1200/magazine-assets/d41586-026-03876-5/d41586-026-03876-5_54049646.jpg",
       "source_url": "https://www.nature.com/articles/d41586-026-03876-5?code=2505e75f-2d73-434b-8faf-e4c7daed07b2&error=cookies_not_supported&linkId=64565023",
       "published_at": "2026-12-03 08:00",
       "tags": [
-        "Lean",
-        "Formal Verification",
-        "Riemann Hypothesis"
+        "Lean4",
+        "定理证明",
+        "数学形式化"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-09 16:17"
+      "collected_at": "2026-12-10 07:29"
+    },
+    {
+      "id": "radar-20261203-48074b73",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "Google开放Gemini Flash系列免费API编程接入层",
+      "summary_zh": "针对开发者社区，Google持续提供Gemini Flash及轻量级Flashlight模型的免费调用层，支持免绑定信用卡接入。开发者可将其整合至Cline、OpenRouter及VS Code等开源编码辅助工作流中，降低轻量级Agent开发门槛。",
+      "original_en": "Google provides a free API tier for selected Gemini models, including Flash and Flashlight variants.",
+      "source_platform": "Tech Media",
+      "author_handle": "@HMAWeb",
+      "image_url": "",
+      "source_url": "https://www.youtube.com/watch?v=Ao7BEbFI8sY",
+      "published_at": "2026-12-03 08:00",
+      "tags": [
+        "免费API",
+        "GeminiFlash",
+        "开发工具"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-10 07:29"
     },
     {
       "id": "radar-20261203-3116ce0b",
