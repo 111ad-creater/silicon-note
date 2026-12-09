@@ -1,27 +1,92 @@
 {
-  "updated_at": "2026-12-09 04:31 (UTC+8)",
+  "updated_at": "2026-12-09 16:17 (UTC+8)",
   "retention_days": 90,
-  "total_count": 11,
+  "total_count": 19,
   "items": [
+    {
+      "id": "radar-20261209-754c6dfe",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "Anthropic 扩展安全保护，禁止 Claude 用于破解密码学",
+      "summary_zh": "Anthropic 宣布扩大其网络安全防护机制，明令禁止旗下 Claude 语言模型被用于推进破解现实系统中广泛使用的密码学方法。此前，Anthropic 与 OpenAI 曾联合警示 AI 在密码学弱点挖掘上的能力提升。",
+      "original_en": "Anthropic on Tuesday said it expanded its cyber safeguards to prevent its Claude artificial intelligence models from advancing methods to 'break widely used cryptography deployed in real-world systems.'",
+      "source_platform": "Tech Media",
+      "author_handle": "@CNBC",
+      "image_url": "https://image.cnbcfm.com/api/v1/image/108556064-1795129228949-gettyimages-2305334314-ANTHROPIC_IPO.jpeg?v=1796758272&w=1920&h=1080",
+      "source_url": "https://www.cnbc.com/2026/12/08/anthropic-claude-ai-cryptography.html",
+      "published_at": "2026-12-09 02:19",
+      "tags": [
+        "Anthropic",
+        "Claude",
+        "Cybersecurity"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-09 16:17"
+    },
     {
       "id": "radar-20261209-bf64ef3a",
       "category": "ai_science",
       "verification": "preprint",
-      "title_zh": "纳维-斯托克斯方程新解",
-      "summary_zh": "Anthropic 研究员利用 AI 辅助解决了描述流体运动的纳维-斯托克斯方程相关难题。目前该成果已发布在预印本平台，正等待数学界进一步同行评审。",
-      "original_en": "Levent Alpöge at AI company Anthropic has been involved in a host of recent discoveries, including a solution to the Navier-Stokes problem. The work has not yet been verified.",
+      "title_zh": "学者报告八项由 AI 辅助完成的数论与数学难题突破",
+      "summary_zh": "Anthropic 员工兼数学家 Levent Alpöge 协助完成了包括黎曼猜想改进证明、雅可比猜想否定在内的八项重大数论难题。尽管部分成果尚待全面同行评议，但被同行视为具有里程碑意义的成果。",
+      "original_en": "Eight major number theory puzzles, including an improved proof of the Riemann hypothesis, have been solved with the help of AI, according to an Anthropic employee and mathematician. The work has not yet been verified.",
       "source_platform": "Tech Media",
       "author_handle": "@New Scientist",
       "image_url": "https://www.newscientist.com/wp-content/uploads/2026/12/SEI_323531327.jpg",
       "source_url": "https://www.newscientist.com/article/2603171-mathematician-reports-eight-career-defining-ai-assisted-solutions",
       "published_at": "2026-12-09 01:31",
       "tags": [
-        "Navier-Stokes",
-        "Fluid Dynamics",
-        "Anthropic"
+        "Number Theory",
+        "AI-assisted Math",
+        "Preprint"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-09 04:31"
+      "collected_at": "2026-12-09 16:17"
+    },
+    {
+      "id": "radar-20261209-681e416e",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "谷歌发布 Nano Banana 3 图像模型，支持图层非破坏性编辑",
+      "summary_zh": "谷歌DeepMind推出了全新图像生成与编辑模型Nano Banana 3。该模型面向专业编辑市场，支持原生1K/2K分辨率、多轮交互修改及图层分离的非破坏性编辑能力，并已开始向Gemini推送。",
+      "original_en": "Google on Tuesday released its latest image generation model, Nano Banana 3, which takes aim at the professional image editing market with the ability to break images down into layers.",
+      "source_platform": "Tech Media",
+      "author_handle": "@TechCrunch",
+      "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/pdf-page-002-image-01.jpeg?resize=1200,680",
+      "source_url": "https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/",
+      "published_at": "2026-12-09 01:00",
+      "tags": [
+        "Google",
+        "Image Generation",
+        "Gemini"
+      ],
+      "model_spec": {
+        "is_open_weight": false,
+        "context_window": "未知",
+        "api_pricing": "集成于 Gemini 及相关 API",
+        "highlights": "支持图层分离、透明背景、点击涂抹精确编辑。"
+      },
+      "collected_at": "2026-12-09 16:17"
+    },
+    {
+      "id": "radar-20261207-c76ed61c",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "Anthropic CEO：支持全球范围内可验证的AI研发暂停",
+      "summary_zh": "Anthropic首席执行官Dario Amodei在接受采访时表示，他支持对前沿人工智能研发实施暂停，但前提是必须达成真正包含中国在内的全球性、可验证的联合停滞协议。",
+      "original_en": "Anthropic CEO Dario Amodei said Sunday he would support a pause on frontier artificial intelligence development — on the strict condition that it is a truly global, verifiable halt that includes China.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Fox Business",
+      "image_url": "https://a57.foxnews.com/static.foxbusiness.com/foxbusiness.com/content/uploads/2026/12/0/0/dario-amodei-anthropic-ipo.jpg?ve=1&tl=1",
+      "source_url": "https://www.foxbusiness.com/fox-news-tech/anthropic-ceo-backs-ai-pause-one-condition",
+      "published_at": "2026-12-07 20:04",
+      "tags": [
+        "Anthropic",
+        "AI Regulation",
+        "Global Policy"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-09 16:17"
     },
     {
       "id": "radar-20261207-729bfe2c",
@@ -42,6 +107,31 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-09 04:31"
+    },
+    {
+      "id": "radar-20261206-0ddf52fc",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "DeepSeek发布新安全政策，或停止开源最强模型权重",
+      "summary_zh": "DeepSeek发布了最新的安全政策文件，明确表示如果其未来开发的模型在四大风险领域达到世界领先水平，可能会选择不再以开源权重形式发布。该政策旨在平衡模型能力与潜在安全风险，引发开源社区广泛关注。",
+      "original_en": "DeepSeek, the Chinese lab known for giving away its AI models, may stop releasing its most powerful ones as open weights. Its new safety policy, published on Thursday, holds back any model that matches the world’s leading systems in one of four risk areas.",
+      "source_platform": "Tech Media",
+      "author_handle": "@The Next Web",
+      "image_url": "https://media.thenextweb.com/2026/04/DeepSeek.jpg",
+      "source_url": "https://thenextweb.com/news/deepseek-open-weights-safety-policy-frontier-models",
+      "published_at": "2026-12-06 23:59",
+      "tags": [
+        "DeepSeek",
+        "Open Weights",
+        "AI Safety"
+      ],
+      "model_spec": {
+        "is_open_weight": false,
+        "context_window": "未知",
+        "api_pricing": "未知",
+        "highlights": "引入更严格的安全性评估和分级开源策略。"
+      },
+      "collected_at": "2026-12-09 16:17"
     },
     {
       "id": "radar-20261205-d481f009",
@@ -67,21 +157,61 @@
       "id": "radar-20261205-7d3798a2",
       "category": "ai_science",
       "verification": "official",
-      "title_zh": "杨-米尔斯理论数学证明",
-      "summary_zh": "OpenAI 宣布证明了杨-米尔斯理论的数学正确性，该理论是粒子物理标准模型的基础。诺贝尔奖得主 David Gross 领导的委员会对该证明进行了评估。",
-      "original_en": "OpenAI’s October 26 announcement of a proof of the mathematical correctness of a theory called Yang-Mills. Nobel Prize–winning physicist David Gross picked a committee to assess it.",
+      "title_zh": "理论物理学界应对 AI 带来的计算与定理证明革命",
+      "summary_zh": "随着 OpenAI 先后宣布完成纳维-斯托克斯方程及杨-米尔斯理论的数学正确性证明，理论物理学界正积极评估 AI 在基础科学计算与复杂公式推导方面产生的颠覆性影响。",
+      "original_en": "These include OpenAI’s October 26 announcement of a proof of the mathematical correctness of a theory called Yang-Mills, which underlies the standard model of particle physics.",
       "source_platform": "Tech Media",
       "author_handle": "@Science News",
       "image_url": "https://media.sciencenews.org/wp-content/uploads/sites/2/2026/12/120327_ec_ai-physics_main.jpg",
       "source_url": "https://www.sciencenews.org/article/theoretical-physics-ai-calculation",
       "published_at": "2026-12-05 00:00",
       "tags": [
+        "Theoretical Physics",
         "Yang-Mills",
-        "Physics",
-        "OpenAI"
+        "Navier-Stokes"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-09 04:31"
+      "collected_at": "2026-12-09 16:17"
+    },
+    {
+      "id": "radar-20261204-42da365d",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "开发者 $0 AI 工具栈盘点：主流 IDE 与开源本地大模型",
+      "summary_zh": "近期开发者生态中涌现出多款零门槛免费层或开源方案，包括提供每月免费补全与对话的 GitHub Copilot Free、Windsurf、Google Antigravity 个人版，以及 Ollama 与 Continue.dev 组合。",
+      "original_en": "There are genuinely great free tiers out there right now—no credit card required. Here is the complete $0 AI developer stack covered in this carousel.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Shubham",
+      "image_url": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/943440868_18123036929519659_6050994291656657859_n.jpg?stp=c288.0.864.864a_dst-jpg_e35_s640x640_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=4ZL_7tqWsXwQ7kNvwEhM1su&_nc_oc=AdoJxJs8f-Rvyi3f_AbBGKKjqXuDLCPueczqAtzolKMf_P0xnSzCd68QuuA0HBUHZIs&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=o75hdHa0qOpY05LQUjgt7Q&_nc_ss=7b70f&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQV1kfnd6BVaqUJNQYnVnDqPdP4pG0H0xE-Sch7M7sgT3w&oe=6B1EE3ED",
+      "source_url": "https://www.instagram.com/p/Dght3cYoKft",
+      "published_at": "2026-12-04 20:35",
+      "tags": [
+        "Freebie",
+        "Developer Tools",
+        "GitHub Copilot"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-09 16:17"
+    },
+    {
+      "id": "radar-20261204-d4b9a873",
+      "category": "ai_science",
+      "verification": "preprint",
+      "title_zh": "科学界探讨如何负责任地开发科研 AI 智能体",
+      "summary_zh": "围绕 Nature 发表的 Co-scientist 等科学 AI 智能体进展，最新 arXiv 预印本论文探讨了如何在科学探索中负责任地构建与部署 AI 助手，强调保持人机协作与透明可信。",
+      "original_en": "Accelerating scientific discovery with co-scientist. Nature, pages 1–3, 2026. ... Alongside us and not against us: Scientists on How Scientific AI Agents Can be Developed Responsibly.",
+      "source_platform": "arXiv",
+      "author_handle": "@arXiv",
+      "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+      "source_url": "https://arxiv.org/html/2612.04648v1",
+      "published_at": "2026-12-04 17:00",
+      "tags": [
+        "AI Agents",
+        "Scientific Discovery",
+        "Responsible AI"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-09 16:17"
     },
     {
       "id": "radar-20261204-73c64bec",
@@ -188,24 +318,64 @@
       "collected_at": "2026-12-08 16:17"
     },
     {
+      "id": "radar-20261203-d43b7c95",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "2026年主流“Vibe Coding”工具免费层与价格对比",
+      "summary_zh": "针对非程序员快速构建应用的AI浪潮，科技博客对比了 Lovable、Bolt.new、Cursor、v0 等主流 vibe coding 工具的免费额度与付费标准，方便开发者按需选择。",
+      "original_en": "Best Vibe Coding Tools in 2026: Free Plans and Prices Compared... Lovable, Bolt.new, Cursor, v0.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Masai School",
+      "image_url": "https://www.masaischool.com/blog/content/images/size/w1200/2026/12/best-vibe-coding-tools.webp",
+      "source_url": "https://www.masaischool.com/blog/best-vibe-coding-tools",
+      "published_at": "2026-12-03 14:55",
+      "tags": [
+        "Freebie",
+        "Vibe Coding",
+        "App Builder"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-09 16:17"
+    },
+    {
       "id": "radar-20261203-acff1817",
       "category": "ai_science",
       "verification": "official",
-      "title_zh": "Lean 验证黎曼猜想证明",
-      "summary_zh": "数学家 Levent Alpöge 利用 Lean 形式化验证系统提交了 1700 万行代码，证明了黎曼猜想。Nature 确认 Lean 的验证为这一世纪难题提供了可靠的机器证明。",
-      "original_en": "Levent Alpöge posted 17 million lines of Lean code that proved the Riemann hypothesis. Lean’s stamp of approval was enough for mathematicians.",
+      "title_zh": "数学界依赖 Lean 系统形式化验证 AI 带来的历史级数学突破",
+      "summary_zh": "由AWS科学家Leonardo de Moura开发的交互式定理证明器 Lean 4 正在成为数学界不可或缺的工具。近期数学家用其对 AI 协助证明的黎曼猜想等百年难题进行了形式化验证，Nature对此进行了深度解析。",
+      "original_en": "Last month, mathematician Levent Alpöge posted 17 million lines of Lean code that proved the Riemann hypothesis, a notorious unsolved problem. ... Nevertheless, Lean’s stamp of approval was enough for researchers.",
       "source_platform": "Nature",
       "author_handle": "@Nature",
       "image_url": "https://media.nature.com/lw1200/magazine-assets/d41586-026-03876-5/d41586-026-03876-5_54049646.jpg",
       "source_url": "https://www.nature.com/articles/d41586-026-03876-5?code=2505e75f-2d73-434b-8faf-e4c7daed07b2&error=cookies_not_supported&linkId=64565023",
       "published_at": "2026-12-03 08:00",
       "tags": [
-        "Riemann Hypothesis",
         "Lean",
-        "Formal Verification"
+        "Formal Verification",
+        "Riemann Hypothesis"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-09 04:31"
+      "collected_at": "2026-12-09 16:17"
+    },
+    {
+      "id": "radar-20261203-3116ce0b",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "Kiro IDE 发布定价方案：每月包含 50 点免费额度",
+      "summary_zh": "Kiro 编程工具公布定价明细，其免费层每月提供 50 点 Auto 模式额度，支持 Claude Sonnet 4.5 及 Qwen3 Coder Next、MiniMax M2.5、GLM-5 等五款开源模型。",
+      "original_en": "Includes: 50 credits a month for Auto, Claude Sonnet 4.5, Claude Sonnet 4.0 and five open-weight models such as Qwen3 Coder Next, MiniMax M2.5 and GLM-5.",
+      "source_platform": "Tech Media",
+      "author_handle": "@ToolColumn",
+      "image_url": "",
+      "source_url": "https://www.toolcolumn.com/tools/kiro",
+      "published_at": "2026-12-03 00:00",
+      "tags": [
+        "Freebie",
+        "Kiro IDE",
+        "Coding Assistant"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-09 16:17"
     },
     {
       "category": "freebie",
