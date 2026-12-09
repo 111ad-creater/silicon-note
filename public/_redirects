@@ -1,0 +1,2 @@
+# Same-origin proxy for SiliconNote Cloudflare KV sync (bypasses *.workers.dev DNS block & CORS)
+/api/sync/*  https://silicon-note-sync.silicon-note-1004.workers.dev/:splat  200!

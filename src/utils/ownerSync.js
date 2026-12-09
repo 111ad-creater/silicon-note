@@ -22,20 +22,38 @@ export const CLOUD_HYDRATED_EVENT = 'silicon-note-cloud-hydrated';
 export const LOCAL_SYNC_DIRTY_EVENT = 'silicon-note-local-dirty';
 export const OWNER_BLOCKED_EVENT = 'silicon-note-owner-blocked';
 
-// 部署完 Cloudflare Worker 后，可在 .env / GitHub Secrets 设置 VITE_SYNC_API_URL，
-// 或直接在此常量填入你的 Worker 域名（如 'https://silicon-note-sync.xxx.workers.dev'）
-export const DEFAULT_SYNC_API_URL = (
-  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SYNC_API_URL) ||
-  'https://silicon-note-sync.silicon-note-1004.workers.dev'
-)
-  .trim()
-  .replace(/\/+$/, '');
+export const DIRECT_WORKER_URL = 'https://silicon-note-sync.silicon-note-1004.workers.dev';
+const PROXY_SYNC_PATH = '/api/sync';
+
+function isLocalDevHost() {
+  try {
+    const host = window.location?.hostname || '';
+    return host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+  } catch {
+    return true;
+  }
+}
+
+// 线上生产环境默认走 Netlify 同源反代 `/api/sync`（绕开国内对 *.workers.dev 的阻断与 CORS），
+// 本地 localhost / 127.0.0.1 开发环境默认直连 Cloudflare Worker；也可通过 VITE_SYNC_API_URL 覆盖。
+export function getDefaultSyncApiUrl() {
+  const envUrl = (
+    (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SYNC_API_URL) ||
+    ''
+  )
+    .trim()
+    .replace(/\/+$/, '');
+  if (envUrl) return envUrl;
+  return isLocalDevHost() ? DIRECT_WORKER_URL : PROXY_SYNC_PATH;
+}
+
+export const DEFAULT_SYNC_API_URL = getDefaultSyncApiUrl();
 
 export function normalizeSyncUrl(raw) {
   if (!raw || typeof raw !== 'string') return '';
   const trimmed = raw.trim().replace(/\/+$/, '');
   if (!trimmed) return '';
-  if (!/^https?:\/\//i.test(trimmed)) return '';
+  if (!/^https?:\/\//i.test(trimmed) && !/^\/(?!\/)/.test(trimmed)) return '';
   return trimmed;
 }
 
@@ -43,11 +61,21 @@ export function getSyncApiUrl() {
   try {
     const saved = localStorage.getItem(SYNC_URL_STORAGE_KEY);
     const norm = normalizeSyncUrl(saved || '');
-    if (norm) return norm;
+    if (norm) {
+      if (!isLocalDevHost() && norm === DIRECT_WORKER_URL) {
+        try {
+          localStorage.setItem(SYNC_URL_STORAGE_KEY, PROXY_SYNC_PATH);
+        } catch {
+          // ignore storage errors
+        }
+        return PROXY_SYNC_PATH;
+      }
+      return norm;
+    }
   } catch {
     // ignore storage errors
   }
-  return DEFAULT_SYNC_API_URL;
+  return getDefaultSyncApiUrl();
 }
 
 export function saveSyncApiUrl(url) {
@@ -164,7 +192,7 @@ export function applyCloudSnapshot(data) {
   return applied;
 }
 
-async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {

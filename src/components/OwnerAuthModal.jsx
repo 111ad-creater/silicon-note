@@ -247,14 +247,14 @@ export default function OwnerAuthModal() {
               {showUrlConfig && (
                 <div className="mt-2 space-y-1">
                   <input
-                    type="url"
+                    type="text"
                     value={urlInput}
                     onChange={(e) => setUrlInput(e.target.value)}
-                    placeholder="https://silicon-note-sync.你的子域.workers.dev"
+                    placeholder="/api/sync 或 https://silicon-note-sync.你的子域.workers.dev"
                     className="w-full h-9 px-3 rounded-xl border border-line bg-well font-mono text-xs text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-accent/40"
                   />
                   <p className="text-[11px] text-fg-subtle leading-relaxed">
-                    填一次后自动记住；也可写入仓库 GitHub Variable <code className="font-mono">VITE_SYNC_API_URL</code> 让所有设备免填直连。
+                    默认线上走同源代理 <code className="font-mono">/api/sync</code>（国内 iPad 免梯子直连），本地自动直连 Cloudflare Worker；也可写入 GitHub Variable <code className="font-mono">VITE_SYNC_API_URL</code> 覆盖。
                   </p>
                 </div>
               )}
@@ -308,10 +308,10 @@ export default function OwnerAuthModal() {
               {showUrlConfig && (
                 <div className="mt-2 flex gap-2">
                   <input
-                    type="url"
+                    type="text"
                     value={urlInput}
                     onChange={(e) => setUrlInput(e.target.value)}
-                    placeholder="https://silicon-note-sync.你的子域.workers.dev"
+                    placeholder="/api/sync 或 https://silicon-note-sync.你的子域.workers.dev"
                     className="flex-1 h-9 px-3 rounded-xl border border-line bg-well font-mono text-xs text-fg focus:outline-none focus:ring-2 focus:ring-accent/40"
                   />
                   <button
@@ -320,7 +320,9 @@ export default function OwnerAuthModal() {
                       const saved = setSyncApiUrl(urlInput);
                       setFeedback({
                         ok: Boolean(saved),
-                        msg: saved ? '已保存同步地址' : '请输入有效的 https:// 地址',
+                        msg: saved
+                          ? '已保存同步地址'
+                          : '请输入有效的 https:// 地址或同源路径（如 /api/sync）',
                       });
                     }}
                     className="h-9 px-3 rounded-xl border border-line bg-surface-2 text-xs font-medium text-fg hover:bg-surface"

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'silicon-note-pwa-v3';
+const CACHE_NAME = 'silicon-note-pwa-v4';
 const CORE_ASSETS = ['/', '/index.html', '/manifest.json'];
 
 self.addEventListener('install', (event) => {
@@ -25,6 +25,8 @@ self.addEventListener('fetch', (event) => {
 
   // Network-Only for all dynamic JSON & upstream data sources (never read or write SW cache)
   const isDynamicDataRequest =
+    url.pathname.startsWith('/api/') ||
+    url.hostname.endsWith('.workers.dev') ||
     request.url.includes('.json') ||
     url.pathname.includes('/data/') ||
     url.hostname.includes('cdn.jsdelivr.net') ||
