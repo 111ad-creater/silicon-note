@@ -8,8 +8,11 @@ import {
   Pencil,
   Eye,
   RotateCcw,
+  Lock,
 } from 'lucide-react';
 import { copyTextToClipboard } from './CodeBlock';
+import { useOwnerMode } from '../context/OwnerModeContext';
+import { CLOUD_HYDRATED_EVENT, notifySyncedStorageChanged } from '../utils/ownerSync';
 
 const STORAGE_KEY = 'sn_resume_blueprint_v1';
 
@@ -169,6 +172,7 @@ function ResumePreview({ content }) {
 }
 
 export default function ResumeBlueprintCard({ defaultExpanded = false }) {
+  const { isOwner, requireOwnerAction } = useOwnerMode();
   const [expanded, setExpanded] = useState(defaultExpanded);
   const [editing, setEditing] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -182,12 +186,32 @@ export default function ResumeBlueprintCard({ defaultExpanded = false }) {
   });
 
   useEffect(() => {
+    if (!isOwner && editing) setEditing(false);
+  }, [isOwner, editing]);
+
+  useEffect(() => {
+    const onHydrated = () => {
+      try {
+        const saved = window.localStorage.getItem(STORAGE_KEY);
+        setContent(saved && saved.trim().length > 0 ? saved : DEFAULT_RESUME_BLUEPRINT);
+      } catch {
+        // ignore
+      }
+    };
+    window.addEventListener(CLOUD_HYDRATED_EVENT, onHydrated);
+    return () => window.removeEventListener(CLOUD_HYDRATED_EVENT, onHydrated);
+  }, []);
+
+  const handleContentChange = (nextVal) => {
+    if (!requireOwnerAction('编辑简历蓝图')) return;
+    setContent(nextVal);
     try {
-      window.localStorage.setItem(STORAGE_KEY, content);
+      window.localStorage.setItem(STORAGE_KEY, nextVal);
     } catch {
       // ignore storage quota errors
     }
-  }, [content]);
+    notifySyncedStorageChanged();
+  };
 
   const placeholderCount = useMemo(() => {
     const matches = content.match(/\[[^\]]+\]/g);
@@ -207,7 +231,14 @@ export default function ResumeBlueprintCard({ defaultExpanded = false }) {
 
   const handleReset = (e) => {
     e?.stopPropagation();
+    if (!requireOwnerAction('重置简历蓝图')) return;
     setContent(DEFAULT_RESUME_BLUEPRINT);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, DEFAULT_RESUME_BLUEPRINT);
+    } catch {
+      // ignore
+    }
+    notifySyncedStorageChanged();
   };
 
   return (
@@ -256,27 +287,36 @@ export default function ResumeBlueprintCard({ defaultExpanded = false }) {
         <div className="flex items-center gap-1.5 shrink-0">
           {expanded && (
             <>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setEditing((v) => !v);
-                }}
-                className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full text-[11.5px] font-medium border border-line bg-well text-fg hover:bg-surface-2 transition-colors"
-              >
-                {editing ? <Eye className="w-3 h-3" /> : <Pencil className="w-3 h-3" />}
-                <span>{editing ? '预览' : '在线填空'}</span>
-              </button>
-              {isModified && (
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  title="恢复初始模板"
-                  className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full text-[11.5px] font-medium border border-line bg-well text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors"
-                >
-                  <RotateCcw className="w-3 h-3" />
-                  <span>重置</span>
-                </button>
+              {isOwner ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setEditing((v) => !v);
+                    }}
+                    className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full text-[11.5px] font-medium border border-line bg-well text-fg hover:bg-surface-2 transition-colors"
+                  >
+                    {editing ? <Eye className="w-3 h-3" /> : <Pencil className="w-3 h-3" />}
+                    <span>{editing ? '预览' : '在线填空'}</span>
+                  </button>
+                  {isModified && (
+                    <button
+                      type="button"
+                      onClick={handleReset}
+                      title="恢复初始模板"
+                      className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full text-[11.5px] font-medium border border-line bg-well text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors"
+                    >
+                      <RotateCcw className="w-3 h-3" />
+                      <span>重置</span>
+                    </button>
+                  )}
+                </>
+              ) : (
+                <span className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full text-[11px] font-mono border border-line bg-well text-fg-subtle">
+                  <Lock className="w-3 h-3" />
+                  <span>只读</span>
+                </span>
               )}
               <button
                 type="button"
@@ -298,14 +338,14 @@ export default function ResumeBlueprintCard({ defaultExpanded = false }) {
       {/* Expandable Body */}
       {expanded && (
         <div className="px-5 pb-5 pt-3 border-t border-line-soft">
-          {editing ? (
+          {editing && isOwner ? (
             <div className="space-y-2">
               <p className="text-[11.5px] text-fg-subtle">
                 直接把方括号 <code className="font-mono text-fg">[...]</code> 替换成你的真实实测数据与 PR 链接，修改会自动保存在本地浏览器（localStorage）。
               </p>
               <textarea
                 value={content}
-                onChange={(e) => setContent(e.target.value)}
+                onChange={(e) => handleContentChange(e.target.value)}
                 rows={22}
                 spellCheck={false}
                 className="w-full rounded-xl border border-line bg-well p-3.5 font-mono text-[12.5px] leading-relaxed text-fg focus:outline-none focus:ring-2 focus:ring-accent/40 resize-y"

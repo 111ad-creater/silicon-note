@@ -27,6 +27,8 @@ import AnalogSchematic from '../components/AnalogSchematics.tsx';
 import Semiconductor806View, {
   STORAGE_806_CHAPTERS_KEY,
 } from '../components/campus/Semiconductor806View';
+import { useOwnerMode } from '../context/OwnerModeContext';
+import { CLOUD_HYDRATED_EVENT, notifySyncedStorageChanged } from '../utils/ownerSync';
 
 const STORAGE_CAMPUS_PROGRESS_KEY = 'silicon-note-campus-progress-v1';
 
@@ -43,6 +45,7 @@ function loadCampusProgress() {
 }
 
 export default function CampusPage() {
+  const { requireOwnerAction } = useOwnerMode();
   const [selectedCourseId, setSelectedCourseId] = useState(null);
   const [activeSubTab, setActiveSubTab] = useState('lessons'); // 'lessons' | 'cheatsheet'
   const [activeLessonId, setActiveLessonId] = useState('1.1');
@@ -88,15 +91,23 @@ export default function CampusPage() {
   }, [searchQuery, analogCourse]);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(
-        STORAGE_CAMPUS_PROGRESS_KEY,
-        JSON.stringify(progressByCourse)
-      );
-    } catch {
-      // ignore storage errors
-    }
-  }, [progressByCourse]);
+    const onHydrated = () => {
+      setProgressByCourse(loadCampusProgress());
+      try {
+        const raw = localStorage.getItem(STORAGE_806_CHAPTERS_KEY);
+        if (!raw) {
+          setSemi806Mastered([]);
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        setSemi806Mastered(Array.isArray(parsed) ? parsed : []);
+      } catch {
+        setSemi806Mastered([]);
+      }
+    };
+    window.addEventListener(CLOUD_HYDRATED_EVENT, onHydrated);
+    return () => window.removeEventListener(CLOUD_HYDRATED_EVENT, onHydrated);
+  }, []);
 
   const activeCourse = useMemo(
     () => CAMPUS_COURSES.find((c) => c.id === selectedCourseId) || null,
@@ -163,13 +174,21 @@ export default function CampusPage() {
   );
 
   const toggleLessonMastered = (courseId, lessonId) => {
+    if (!requireOwnerAction('修改校内课程进度')) return;
     setProgressByCourse((prev) => {
       const current = Array.isArray(prev[courseId]) ? prev[courseId] : [];
       const exists = current.includes(lessonId);
       const updated = exists
         ? current.filter((id) => id !== lessonId)
         : [...current, lessonId];
-      return { ...prev, [courseId]: updated };
+      const next = { ...prev, [courseId]: updated };
+      try {
+        localStorage.setItem(STORAGE_CAMPUS_PROGRESS_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      notifySyncedStorageChanged();
+      return next;
     });
   };
 

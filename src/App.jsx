@@ -12,7 +12,15 @@ import PortfolioView from './components/PortfolioView';
 import SpotlightSearch from './components/SpotlightSearch';
 import FormulaQuickRefModal from './components/FormulaQuickRefModal';
 import WrongQuestionsModal from './components/WrongQuestionsModal';
+import CodeVerifyQueueModal from './components/CodeVerifyQueueModal';
 import DataBackupModal from './components/DataBackupModal';
+import OwnerAuthModal from './components/OwnerAuthModal';
+import { OwnerModeProvider, useOwnerMode } from './context/OwnerModeContext';
+import { CLOUD_HYDRATED_EVENT, notifySyncedStorageChanged } from './utils/ownerSync';
+import {
+  getCodeVerifyCounts,
+  CODE_VERIFY_UPDATED_EVENT,
+} from './utils/codeVerifyQueue';
 import { CURRICULUM_STAGES } from './data/curriculum';
 import { loadWrongBook, recordDailyActivity } from './utils/activityStore';
 import { getTrackEntryLesson, DEPTH_FILTERS } from './utils/depth';
@@ -29,7 +37,8 @@ const LEGACY_STORAGE_PROGRESS_KEY = 'silicon-note-completed-lessons-v3';
 const LEGACY_V3_ALL_COUNT = 51;
 const TOTAL_LESSON_COUNT = CURRICULUM_STAGES.reduce((acc, s) => acc + s.lessons.length, 0);
 
-export default function App() {
+function AppContent() {
+  const { isOwner, requireOwnerAction } = useOwnerMode();
   const [initialRoute] = useState(() => parseInitialRouteFromUrl());
   const [activePage, setActivePage] = useState(initialRoute.page || 'home');
   const [activeLessonId, setActiveLessonId] = useState(initialRoute.lessonId || '0.1');
@@ -49,8 +58,10 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [quickRefOpen, setQuickRefOpen] = useState(false);
   const [wrongBookOpen, setWrongBookOpen] = useState(false);
+  const [verifyQueueOpen, setVerifyQueueOpen] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
   const [wrongCount, setWrongCount] = useState(() => loadWrongBook().length);
+  const [verifyQueuedCount, setVerifyQueuedCount] = useState(() => getCodeVerifyCounts().queued);
   const [benchmarksInitTab, setBenchmarksInitTab] = useState(null);
   const [benchmarksTabNonce, setBenchmarksTabNonce] = useState(0);
   const [focusedResourceId, setFocusedResourceId] = useState(null);
@@ -105,12 +116,22 @@ export default function App() {
   }, [isDark]);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_PROGRESS_KEY, JSON.stringify(completedLessons));
-    } catch {
-      // ignore storage errors
-    }
-  }, [completedLessons]);
+    const onCloudHydrated = () => {
+      try {
+        const saved = localStorage.getItem(STORAGE_PROGRESS_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) setCompletedLessons(parsed);
+        }
+      } catch {
+        // ignore
+      }
+      setWrongCount(loadWrongBook().length);
+      setVerifyQueuedCount(getCodeVerifyCounts().queued);
+    };
+    window.addEventListener(CLOUD_HYDRATED_EVENT, onCloudHydrated);
+    return () => window.removeEventListener(CLOUD_HYDRATED_EVENT, onCloudHydrated);
+  }, []);
 
   useEffect(() => {
     syncLabUrl(activePage, activeLab, labPreset);
@@ -118,7 +139,9 @@ export default function App() {
 
   useEffect(() => {
     const refreshWrong = () => setWrongCount(loadWrongBook().length);
+    const refreshVerify = () => setVerifyQueuedCount(getCodeVerifyCounts().queued);
     window.addEventListener('silicon-note-wrongbook-updated', refreshWrong);
+    window.addEventListener(CODE_VERIFY_UPDATED_EVENT, refreshVerify);
 
     const onKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -136,6 +159,7 @@ export default function App() {
     window.addEventListener('keydown', onKeyDown);
     return () => {
       window.removeEventListener('silicon-note-wrongbook-updated', refreshWrong);
+      window.removeEventListener(CODE_VERIFY_UPDATED_EVENT, refreshVerify);
       window.removeEventListener('keydown', onKeyDown);
     };
   }, []);
@@ -265,10 +289,18 @@ export default function App() {
   }, []);
 
   const handleToggleComplete = (lessonId) => {
+    if (!requireOwnerAction('修改课程掌握进度')) return;
     setCompletedLessons((prev) => {
       const adding = !prev.includes(lessonId);
+      const next = adding ? [...prev, lessonId] : prev.filter((id) => id !== lessonId);
+      try {
+        localStorage.setItem(STORAGE_PROGRESS_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
       if (adding) recordDailyActivity(2);
-      return adding ? [...prev, lessonId] : prev.filter((id) => id !== lessonId);
+      notifySyncedStorageChanged();
+      return next;
     });
   };
 
@@ -286,6 +318,8 @@ export default function App() {
         onOpenQuickRef={() => setQuickRefOpen(true)}
         onOpenWrongBook={() => setWrongBookOpen(true)}
         wrongCount={wrongCount}
+        onOpenVerifyQueue={() => setVerifyQueueOpen(true)}
+        verifyQueueCount={verifyQueuedCount}
         onOpenBackup={() => setBackupOpen(true)}
       />
 
@@ -376,10 +410,16 @@ export default function App() {
         isOpen={wrongBookOpen}
         onClose={() => setWrongBookOpen(false)}
       />
+      <CodeVerifyQueueModal
+        isOpen={verifyQueueOpen}
+        onClose={() => setVerifyQueueOpen(false)}
+        onJumpToLesson={(lessonId) => handleOpenLesson(lessonId)}
+      />
       <DataBackupModal
         isOpen={backupOpen}
         onClose={() => setBackupOpen(false)}
       />
+      <OwnerAuthModal />
 
       <footer className="print:hidden border-t border-line bg-surface/60 py-6 mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-fg-subtle">
@@ -393,5 +433,13 @@ export default function App() {
         </div>
       </footer>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <OwnerModeProvider>
+      <AppContent />
+    </OwnerModeProvider>
   );
 }

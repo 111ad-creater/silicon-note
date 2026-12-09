@@ -1,6 +1,7 @@
 // LocalStorage CRUD & 安全外链规范化工具（好站笔记中心）
 import { SEED_RESOURCES, RESOURCE_KIND_MAP } from '../data/seedResources';
 import { DEPTH_ORDER, PILLAR_MAP } from '../data/depthTracks';
+import { isOwnerSessionActive, notifySyncedStorageChanged } from './ownerSync.js';
 
 export const STORAGE_RESOURCES_KEY = 'silicon-note-resources-v1';
 export const STORAGE_DISMISSED_SEEDS_KEY = 'silicon-note-resources-dismissed-seeds-v1';
@@ -104,9 +105,11 @@ function readStoredRecords() {
 }
 
 function writeStoredRecords(records) {
+  if (!isOwnerSessionActive()) return;
   try {
     localStorage.setItem(STORAGE_RESOURCES_KEY, JSON.stringify(records));
     emitResourcesUpdated();
+    if (isOwnerSessionActive()) notifySyncedStorageChanged();
   } catch {
     // ignore quota / privacy mode errors
   }
@@ -124,9 +127,11 @@ export function readDismissedSeedIds() {
 }
 
 function writeDismissedSeedIds(ids) {
+  if (!isOwnerSessionActive()) return;
   try {
     localStorage.setItem(STORAGE_DISMISSED_SEEDS_KEY, JSON.stringify(Array.from(new Set(ids))));
     emitResourcesUpdated();
+    if (isOwnerSessionActive()) notifySyncedStorageChanged();
   } catch {
     // ignore storage errors
   }

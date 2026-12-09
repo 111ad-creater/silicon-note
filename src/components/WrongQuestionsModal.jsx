@@ -1,13 +1,16 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { X, BookX, Check, Trash2, Star, RotateCcw } from 'lucide-react';
+import { X, BookX, Check, Trash2, Star, RotateCcw, Lock } from 'lucide-react';
 import {
   loadWrongBook,
   removeWrongQuestion,
   saveWrongBook,
   recordDailyActivity,
 } from '../utils/activityStore';
+import { useOwnerMode } from '../context/OwnerModeContext';
+import { CLOUD_HYDRATED_EVENT } from '../utils/ownerSync';
 
 export default function WrongQuestionsModal({ isOpen, onClose }) {
+  const { isOwner, requireOwnerAction } = useOwnerMode();
   const [items, setItems] = useState(loadWrongBook);
   const [catFilter, setCatFilter] = useState('全部'); // '全部' | 'AI芯片' | '模拟CMOS/校内' | '仅星标'
   const [answers, setAnswers] = useState({});
@@ -19,7 +22,11 @@ export default function WrongQuestionsModal({ isOpen, onClose }) {
     }
     const refresh = () => setItems(loadWrongBook());
     window.addEventListener('silicon-note-wrongbook-updated', refresh);
-    return () => window.removeEventListener('silicon-note-wrongbook-updated', refresh);
+    window.addEventListener(CLOUD_HYDRATED_EVENT, refresh);
+    return () => {
+      window.removeEventListener('silicon-note-wrongbook-updated', refresh);
+      window.removeEventListener(CLOUD_HYDRATED_EVENT, refresh);
+    };
   }, [isOpen]);
 
   useEffect(() => {
@@ -47,11 +54,13 @@ export default function WrongQuestionsModal({ isOpen, onClose }) {
   };
 
   const handleMasteredRemove = (uid) => {
+    if (!requireOwnerAction('修改错题本')) return;
     removeWrongQuestion(uid);
     setItems(loadWrongBook());
   };
 
   const handleClearAll = () => {
+    if (!requireOwnerAction('修改错题本')) return;
     saveWrongBook([]);
     setItems([]);
   };
@@ -82,7 +91,13 @@ export default function WrongQuestionsModal({ isOpen, onClose }) {
           </div>
 
           <div className="flex items-center gap-2">
-            {items.length > 0 && (
+            {!isOwner && (
+              <span className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full text-[11px] font-mono border border-line bg-well text-fg-subtle">
+                <Lock className="w-3 h-3" />
+                <span>访客只读</span>
+              </span>
+            )}
+            {isOwner && items.length > 0 && (
               <button
                 type="button"
                 onClick={handleClearAll}
@@ -150,14 +165,16 @@ export default function WrongQuestionsModal({ isOpen, onClose }) {
                       )}
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => handleMasteredRemove(item.uid)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-mono bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/20"
-                    >
-                      <Trash2 className="w-3 h-3" />
-                      <span>已掌握 · 移出错题本</span>
-                    </button>
+                    {isOwner && (
+                      <button
+                        type="button"
+                        onClick={() => handleMasteredRemove(item.uid)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-mono bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/20"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                        <span>已掌握 · 移出错题本</span>
+                      </button>
+                    )}
                   </div>
 
                   <p className="text-sm font-medium text-slate-900 dark:text-white leading-relaxed">
@@ -196,9 +213,13 @@ export default function WrongQuestionsModal({ isOpen, onClose }) {
                     <div className="rounded-lg border border-amber-500/30 bg-amber-500/[0.07] p-3 text-xs space-y-1">
                       <div className="flex items-center justify-between font-mono font-bold">
                         <span className={isCorrect ? 'text-emerald-500' : 'text-rose-500'}>
-                          {isCorrect ? '✅ 二刷答对！可点击右上角移出错题本' : `❌ 再巩固一下，正确答案：${item.correctKey}`}
+                          {isCorrect
+                            ? isOwner
+                              ? '✅ 二刷答对！可点击右上角移出错题本'
+                              : '✅ 二刷答对！'
+                            : `❌ 再巩固一下，正确答案：${item.correctKey}`}
                         </span>
-                        {isCorrect && (
+                        {isCorrect && isOwner && (
                           <button
                             type="button"
                             onClick={() => handleMasteredRemove(item.uid)}

@@ -19,7 +19,10 @@ import {
   AlertTriangle,
   Tag,
   ArrowUpDown,
+  Lock,
 } from 'lucide-react';
+import { useOwnerMode } from '../context/OwnerModeContext';
+import { CLOUD_HYDRATED_EVENT } from '../utils/ownerSync';
 import {
   RESOURCES_UPDATED_EVENT,
   normalizeSafeUrl,
@@ -413,6 +416,7 @@ export default function ResourcesPage({
   focusedResourceId = null,
   onClearFocus,
 }) {
+  const { isOwner, requireOwnerAction } = useOwnerMode();
   const [items, setItems] = useState(() => loadResources());
   const [dismissedCount, setDismissedCount] = useState(() => getDismissedSeedCount());
 
@@ -435,13 +439,21 @@ export default function ResourcesPage({
   const cardRefs = useRef({});
 
   useEffect(() => {
+    if (!isOwner && editorOpen) {
+      setEditorOpen(false);
+    }
+  }, [isOwner, editorOpen]);
+
+  useEffect(() => {
     const syncFromStorage = () => {
       setItems(loadResources());
       setDismissedCount(getDismissedSeedCount());
     };
     window.addEventListener(RESOURCES_UPDATED_EVENT, syncFromStorage);
+    window.addEventListener(CLOUD_HYDRATED_EVENT, syncFromStorage);
     return () => {
       window.removeEventListener(RESOURCES_UPDATED_EVENT, syncFromStorage);
+      window.removeEventListener(CLOUD_HYDRATED_EVENT, syncFromStorage);
       if (undoTimerRef.current) clearTimeout(undoTimerRef.current);
       if (bannerTimerRef.current) clearTimeout(bannerTimerRef.current);
     };
@@ -524,23 +536,27 @@ export default function ResourcesPage({
   };
 
   const openCreateModal = () => {
+    if (!requireOwnerAction('编辑好站与笔记')) return;
     setEditingItem(null);
     setEditorFocusField('title');
     setEditorOpen(true);
   };
 
   const openEditModal = (item, focusField = 'title') => {
+    if (!requireOwnerAction('编辑好站与笔记')) return;
     setEditingItem(item);
     setEditorFocusField(focusField);
     setEditorOpen(true);
   };
 
   const handleTogglePin = (id) => {
+    if (!requireOwnerAction('编辑好站与笔记')) return;
     const next = togglePinResource(id);
     setItems(next);
   };
 
   const handleDelete = (id) => {
+    if (!requireOwnerAction('编辑好站与笔记')) return;
     const res = deleteResource(id);
     if (!res.ok) return;
     setItems(res.items);
@@ -559,6 +575,7 @@ export default function ResourcesPage({
   };
 
   const handleUndoDelete = () => {
+    if (!requireOwnerAction('编辑好站与笔记')) return;
     if (!undoToast?.item) return;
     if (undoTimerRef.current) clearTimeout(undoTimerRef.current);
     const next = undoDeleteResource(undoToast.item);
@@ -568,6 +585,7 @@ export default function ResourcesPage({
   };
 
   const handleRestoreDefaults = () => {
+    if (!requireOwnerAction('编辑好站与笔记')) return;
     const res = restoreDismissedSeeds();
     setItems(res.items);
     setDismissedCount(getDismissedSeedCount());
@@ -611,33 +629,42 @@ export default function ResourcesPage({
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          <button
-            type="button"
-            onClick={handleRestoreDefaults}
-            disabled={dismissedCount === 0}
-            title={
-              dismissedCount > 0
-                ? '恢复曾被删除的内置默认推荐（保留所有自建与修改）'
-                : '当前没有已移除的内置推荐'
-            }
-            className={`sn-btn-sm border transition-colors ${
-              dismissedCount > 0
-                ? 'border-line bg-surface text-fg hover:border-line-strong hover:bg-surface-2'
-                : 'border-line-soft bg-well text-fg-subtle opacity-65 cursor-not-allowed'
-            }`}
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>恢复默认推荐 ({dismissedCount})</span>
-          </button>
+          {isOwner ? (
+            <>
+              <button
+                type="button"
+                onClick={handleRestoreDefaults}
+                disabled={dismissedCount === 0}
+                title={
+                  dismissedCount > 0
+                    ? '恢复曾被删除的内置默认推荐（保留所有自建与修改）'
+                    : '当前没有已移除的内置推荐'
+                }
+                className={`sn-btn-sm border transition-colors ${
+                  dismissedCount > 0
+                    ? 'border-line bg-surface text-fg hover:border-line-strong hover:bg-surface-2'
+                    : 'border-line-soft bg-well text-fg-subtle opacity-65 cursor-not-allowed'
+                }`}
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>恢复默认推荐 ({dismissedCount})</span>
+              </button>
 
-          <button
-            type="button"
-            onClick={openCreateModal}
-            className="sn-btn-primary h-10 px-4 text-[13px]"
-          >
-            <Plus className="w-4 h-4" />
-            <span>添加好站 / 笔记</span>
-          </button>
+              <button
+                type="button"
+                onClick={openCreateModal}
+                className="sn-btn-primary h-10 px-4 text-[13px]"
+              >
+                <Plus className="w-4 h-4" />
+                <span>添加好站 / 笔记</span>
+              </button>
+            </>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-xs font-mono border border-line bg-well text-fg-subtle">
+              <Lock className="w-3.5 h-3.5" />
+              <span>访客只读 · 仅站长可增删改</span>
+            </span>
+          )}
         </div>
       </header>
 
@@ -838,14 +865,16 @@ export default function ResourcesPage({
                 重置筛选
               </button>
             )}
-            <button
-              type="button"
-              onClick={openCreateModal}
-              className="sn-btn-sm bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-glow-cyber"
-            >
-              <Plus className="w-4 h-4" />
-              <span>添加第一条好站 / 笔记</span>
-            </button>
+            {isOwner && (
+              <button
+                type="button"
+                onClick={openCreateModal}
+                className="sn-btn-sm bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-glow-cyber"
+              >
+                <Plus className="w-4 h-4" />
+                <span>添加第一条好站 / 笔记</span>
+              </button>
+            )}
           </div>
         </div>
       ) : (
@@ -905,42 +934,53 @@ export default function ResourcesPage({
                     </div>
 
                     {/* Quick Actions */}
-                    <div className="flex items-center gap-0.5 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => handleTogglePin(item.id)}
-                        title={item.pinned ? '取消置顶' : '置顶'}
-                        aria-label={item.pinned ? '取消置顶' : '置顶'}
-                        aria-pressed={item.pinned}
-                        className={`h-7 w-7 rounded-lg grid place-items-center transition-colors ${
-                          item.pinned
-                            ? 'bg-warn/15 text-warn-fg border border-warn/30'
-                            : 'text-fg-subtle hover:text-fg hover:bg-surface-2'
-                        }`}
-                      >
-                        <Pin className={`w-3.5 h-3.5 ${item.pinned ? 'fill-current' : ''}`} />
-                      </button>
+                    {isOwner ? (
+                      <div className="flex items-center gap-0.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => handleTogglePin(item.id)}
+                          title={item.pinned ? '取消置顶' : '置顶'}
+                          aria-label={item.pinned ? '取消置顶' : '置顶'}
+                          aria-pressed={item.pinned}
+                          className={`h-7 w-7 rounded-lg grid place-items-center transition-colors ${
+                            item.pinned
+                              ? 'bg-warn/15 text-warn-fg border border-warn/30'
+                              : 'text-fg-subtle hover:text-fg hover:bg-surface-2'
+                          }`}
+                        >
+                          <Pin className={`w-3.5 h-3.5 ${item.pinned ? 'fill-current' : ''}`} />
+                        </button>
 
-                      <button
-                        type="button"
-                        onClick={() => openEditModal(item, 'title')}
-                        title="编辑内容与备注"
-                        aria-label="编辑内容与备注"
-                        className="h-7 w-7 rounded-lg grid place-items-center text-fg-subtle hover:text-accent-fg hover:bg-surface-2 transition-colors"
-                      >
-                        <Pencil className="w-3.5 h-3.5" />
-                      </button>
+                        <button
+                          type="button"
+                          onClick={() => openEditModal(item, 'title')}
+                          title="编辑内容与备注"
+                          aria-label="编辑内容与备注"
+                          className="h-7 w-7 rounded-lg grid place-items-center text-fg-subtle hover:text-accent-fg hover:bg-surface-2 transition-colors"
+                        >
+                          <Pencil className="w-3.5 h-3.5" />
+                        </button>
 
-                      <button
-                        type="button"
-                        onClick={() => handleDelete(item.id)}
-                        title="删除此条"
-                        aria-label="删除此条"
-                        className="h-7 w-7 rounded-lg grid place-items-center text-fg-subtle hover:text-danger-fg hover:bg-danger/10 transition-colors"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
+                        <button
+                          type="button"
+                          onClick={() => handleDelete(item.id)}
+                          title="删除此条"
+                          aria-label="删除此条"
+                          className="h-7 w-7 rounded-lg grid place-items-center text-fg-subtle hover:text-danger-fg hover:bg-danger/10 transition-colors"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    ) : (
+                      item.pinned && (
+                        <span
+                          title="已置顶"
+                          className="h-7 w-7 rounded-lg grid place-items-center bg-warn/15 text-warn-fg border border-warn/30 shrink-0"
+                        >
+                          <Pin className="w-3.5 h-3.5 fill-current" />
+                        </span>
+                      )
+                    )}
                   </div>
 
                   {/* Title & Safe URL */}
@@ -979,20 +1019,22 @@ export default function ResourcesPage({
                         <StickyNote className="w-3 h-3" />
                         <span>我的备注</span>
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => openEditModal(item, 'note')}
-                        className="text-[11px] font-medium text-fg-subtle hover:text-accent-fg transition-colors"
-                      >
-                        编辑备注
-                      </button>
+                      {isOwner && (
+                        <button
+                          type="button"
+                          onClick={() => openEditModal(item, 'note')}
+                          className="text-[11px] font-medium text-fg-subtle hover:text-accent-fg transition-colors"
+                        >
+                          编辑备注
+                        </button>
+                      )}
                     </div>
 
                     {item.note ? (
                       <p className="text-[13px] leading-relaxed text-fg-muted whitespace-pre-wrap break-words">
                         {item.note}
                       </p>
-                    ) : (
+                    ) : isOwner ? (
                       <button
                         type="button"
                         onClick={() => openEditModal(item, 'note')}
@@ -1000,6 +1042,8 @@ export default function ResourcesPage({
                       >
                         暂无备注 — 点击添加你的精读笔记或踩坑记录...
                       </button>
+                    ) : (
+                      <p className="text-xs italic text-fg-subtle">暂无备注</p>
                     )}
                   </div>
                 </div>

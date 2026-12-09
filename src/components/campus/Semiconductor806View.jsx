@@ -15,6 +15,8 @@ import { SEMI_806_QUESTIONS } from '../../data/semiconductor806Questions';
 import Semiconductor806KnowledgeTab from './Semiconductor806KnowledgeTab';
 import Semiconductor806ExamplesTab from './Semiconductor806ExamplesTab';
 import Semiconductor806QuestionsTab from './Semiconductor806QuestionsTab';
+import { useOwnerMode } from '../../context/OwnerModeContext';
+import { CLOUD_HYDRATED_EVENT, notifySyncedStorageChanged } from '../../utils/ownerSync';
 
 export const STORAGE_806_CHAPTERS_KEY = 'silicon-note-806-chapters-v1';
 const STORAGE_806_TERMS_KEY = 'silicon-note-806-terms-v1';
@@ -54,6 +56,7 @@ function loadMaskMode() {
 }
 
 export default function Semiconductor806View({ onBack, onChapterProgressChange }) {
+  const { requireOwnerAction } = useOwnerMode();
   const [activeSubTab, setActiveSubTab] = useState('knowledge'); // 'knowledge' | 'examples' | 'questions'
   const [masteredChapters, setMasteredChapters] = useState(() =>
     loadJsonArray(STORAGE_806_CHAPTERS_KEY)
@@ -65,37 +68,18 @@ export default function Semiconductor806View({ onBack, onChapterProgressChange }
   const [maskMode, setMaskMode] = useState(loadMaskMode);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(
-        STORAGE_806_CHAPTERS_KEY,
-        JSON.stringify(masteredChapters)
-      );
-    } catch {
-      // ignore storage errors
-    }
-    if (onChapterProgressChange) {
-      onChapterProgressChange(masteredChapters);
-    }
+    onChapterProgressChange?.(masteredChapters);
   }, [masteredChapters, onChapterProgressChange]);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_806_TERMS_KEY, JSON.stringify(masteredTerms));
-    } catch {
-      // ignore storage errors
-    }
-  }, [masteredTerms]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(
-        STORAGE_806_QUESTION_MARKS_KEY,
-        JSON.stringify(questionMarks)
-      );
-    } catch {
-      // ignore storage errors
-    }
-  }, [questionMarks]);
+    const onHydrated = () => {
+      setMasteredChapters(loadJsonArray(STORAGE_806_CHAPTERS_KEY));
+      setMasteredTerms(loadJsonArray(STORAGE_806_TERMS_KEY));
+      setQuestionMarks(loadQuestionMarks());
+    };
+    window.addEventListener(CLOUD_HYDRATED_EVENT, onHydrated);
+    return () => window.removeEventListener(CLOUD_HYDRATED_EVENT, onHydrated);
+  }, []);
 
   useEffect(() => {
     try {
@@ -106,22 +90,39 @@ export default function Semiconductor806View({ onBack, onChapterProgressChange }
   }, [maskMode]);
 
   const toggleChapterMastered = (chapterId) => {
-    setMasteredChapters((prev) =>
-      prev.includes(chapterId)
+    if (!requireOwnerAction('修改 806 复习进度')) return;
+    setMasteredChapters((prev) => {
+      const next = prev.includes(chapterId)
         ? prev.filter((id) => id !== chapterId)
-        : [...prev, chapterId]
-    );
+        : [...prev, chapterId];
+      try {
+        localStorage.setItem(STORAGE_806_CHAPTERS_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      notifySyncedStorageChanged();
+      return next;
+    });
   };
 
   const toggleTermMastered = (termId) => {
-    setMasteredTerms((prev) =>
-      prev.includes(termId)
+    if (!requireOwnerAction('修改 806 复习进度')) return;
+    setMasteredTerms((prev) => {
+      const next = prev.includes(termId)
         ? prev.filter((id) => id !== termId)
-        : [...prev, termId]
-    );
+        : [...prev, termId];
+      try {
+        localStorage.setItem(STORAGE_806_TERMS_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      notifySyncedStorageChanged();
+      return next;
+    });
   };
 
   const handleSetQuestionMark = (questionId, mark) => {
+    if (!requireOwnerAction('修改 806 复习进度')) return;
     setQuestionMarks((prev) => {
       const next = { ...prev };
       if (!mark) {
@@ -129,6 +130,12 @@ export default function Semiconductor806View({ onBack, onChapterProgressChange }
       } else {
         next[questionId] = mark;
       }
+      try {
+        localStorage.setItem(STORAGE_806_QUESTION_MARKS_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      notifySyncedStorageChanged();
       return next;
     });
   };

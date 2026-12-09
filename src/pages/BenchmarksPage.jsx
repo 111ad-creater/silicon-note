@@ -54,6 +54,8 @@ import ErrorDecoder from '../components/camp/ErrorDecoder';
 import DeepDiveQaModal from '../components/camp/DeepDiveQaModal';
 import CodeBlock, { copyTextToClipboard } from '../components/CodeBlock';
 import { getCampCodeGuide } from '../data/codeGuides';
+import { useOwnerMode } from '../context/OwnerModeContext';
+import { CLOUD_HYDRATED_EVENT, notifySyncedStorageChanged } from '../utils/ownerSync';
 
 const STORAGE_CHECKLIST_KEY = 'silicon-note-training-checklist-v1';
 
@@ -162,6 +164,7 @@ export default function BenchmarksPage({
   requestedTab = null,
   requestedTabNonce = 0,
 }) {
+  const { requireOwnerAction } = useOwnerMode();
   const [activeTab, setActiveTab] = useState('roadmap');
   const [selectedPostId, setSelectedPostId] = useState(null);
   const [smiMode, setSmiMode] = useState('vllm_burst');
@@ -304,12 +307,24 @@ export default function BenchmarksPage({
   });
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_CHECKLIST_KEY, JSON.stringify(checkedItems));
-    } catch {
-      // ignore storage errors
-    }
-  }, [checkedItems]);
+    const onHydrated = () => {
+      try {
+        const saved = localStorage.getItem(STORAGE_CHECKLIST_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            setCheckedItems(parsed);
+            return;
+          }
+        }
+        setCheckedItems({});
+      } catch {
+        // ignore storage errors
+      }
+    };
+    window.addEventListener(CLOUD_HYDRATED_EVENT, onHydrated);
+    return () => window.removeEventListener(CLOUD_HYDRATED_EVENT, onHydrated);
+  }, []);
 
   useEffect(() => {
     if (!templateModalOpen) return undefined;
@@ -360,18 +375,30 @@ export default function BenchmarksPage({
       : 0;
 
   const toggleChecklistItem = (itemId) => {
+    if (!requireOwnerAction('修改训练营打卡进度')) return;
     setCheckedItems((prev) => {
       const nextVal = !prev[itemId];
+      const next = { ...prev, [itemId]: nextVal };
+      try {
+        localStorage.setItem(STORAGE_CHECKLIST_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
       if (nextVal) recordDailyActivity(1);
-      return {
-        ...prev,
-        [itemId]: nextVal,
-      };
+      notifySyncedStorageChanged();
+      return next;
     });
   };
 
   const handleResetChecklist = () => {
+    if (!requireOwnerAction('重置训练营打卡进度')) return;
     setCheckedItems({});
+    try {
+      localStorage.setItem(STORAGE_CHECKLIST_KEY, JSON.stringify({}));
+    } catch {
+      // ignore
+    }
+    notifySyncedStorageChanged();
   };
 
   const handleCopyAndPreviewTemplate = async (openModal = true) => {

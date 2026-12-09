@@ -19,7 +19,11 @@ import {
   Database,
   Briefcase,
   ChevronDown,
+  Lock,
+  Unlock,
+  Terminal,
 } from 'lucide-react';
+import { useOwnerMode } from '../context/OwnerModeContext';
 
 const HOME_ITEM = { id: 'home', label: '首页', icon: Home };
 
@@ -173,8 +177,11 @@ export default function Navbar({
   onOpenQuickRef,
   onOpenWrongBook,
   wrongCount = 0,
+  onOpenVerifyQueue,
+  verifyQueueCount = 0,
   onOpenBackup,
 }) {
+  const { isOwner, syncStatus, setAuthModalOpen } = useOwnerMode();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -299,6 +306,21 @@ export default function Navbar({
 
             <button
               type="button"
+              onClick={onOpenVerifyQueue}
+              title="统一上机验证台（iPad 标记待跑 → 电脑集中验证）"
+              aria-label="统一上机验证台"
+              className="sn-icon-btn"
+            >
+              <Terminal className="w-4 h-4" />
+              {verifyQueueCount > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-accent text-white font-mono text-[10px] font-bold grid place-items-center ring-2 ring-canvas">
+                  {verifyQueueCount}
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
               onClick={onToggleTheme}
               aria-label="切换深浅色主题"
               title={isDark ? '切换到浅色模式' : '切换到深色模式'}
@@ -327,6 +349,39 @@ export default function Navbar({
             <span className="hidden xl:inline">
               {portfolioMode ? '退出总览' : '作品集'}
             </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setAuthModalOpen(true)}
+            title={
+              isOwner
+                ? '当前为站长编辑模式（点击管理同步或锁定）'
+                : '当前为访客只读模式（点击输入密码切换编辑模式）'
+            }
+            className={`inline-flex items-center gap-1.5 h-8 px-2.5 sm:px-3 rounded-full text-xs font-medium border transition-all active:scale-[0.97] ${
+              isOwner
+                ? 'bg-ok/15 border-ok/40 text-ok-fg'
+                : 'border-line/75 bg-surface text-fg-muted hover:text-fg hover:border-line-strong'
+            }`}
+          >
+            {isOwner ? (
+              <Unlock className="w-3.5 h-3.5 shrink-0" />
+            ) : (
+              <Lock className="w-3.5 h-3.5 shrink-0" />
+            )}
+            <span className="hidden sm:inline">{isOwner ? '站长' : '只读'}</span>
+            {isOwner && (
+              <span
+                className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                  syncStatus === 'syncing'
+                    ? 'bg-accent animate-pulse'
+                    : syncStatus === 'error'
+                    ? 'bg-danger'
+                    : 'bg-ok'
+                }`}
+              />
+            )}
           </button>
 
           <button
@@ -367,7 +422,7 @@ export default function Navbar({
             </div>
           ))}
 
-          <div className="pt-3 border-t border-line-soft grid grid-cols-3 gap-1.5">
+          <div className="pt-3 border-t border-line-soft grid grid-cols-2 gap-1.5">
             <button
               type="button"
               onClick={() => {
@@ -377,6 +432,21 @@ export default function Navbar({
               className="h-10 rounded-lg border border-line-soft bg-well text-[12px] text-fg-muted hover:text-fg transition-colors"
             >
               公式速查
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenVerifyQueue?.();
+              }}
+              className="h-10 rounded-lg border border-line-soft bg-well text-[12px] text-fg-muted hover:text-fg transition-colors inline-flex items-center justify-center gap-1.5"
+            >
+              <span>上机清单</span>
+              {verifyQueueCount > 0 && (
+                <span className="min-w-[16px] h-[16px] px-1 rounded-full bg-accent text-white font-mono text-[10px] font-bold inline-grid place-items-center">
+                  {verifyQueueCount}
+                </span>
+              )}
             </button>
             <button
               type="button"

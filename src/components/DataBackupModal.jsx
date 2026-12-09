@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Download, Upload, CheckCircle2, AlertTriangle, Database, Bookmark } from 'lucide-react';
+import { X, Download, Upload, CheckCircle2, AlertTriangle, Database, Bookmark, Lock } from 'lucide-react';
 import {
   exportAllSiliconNoteData,
   importAllSiliconNoteData,
@@ -10,8 +10,11 @@ import {
   RESOURCES_UPDATED_EVENT,
   getResourcesBackupStats,
 } from '../utils/resourcesStorage';
+import { useOwnerMode } from '../context/OwnerModeContext';
+import { notifySyncedStorageChanged } from '../utils/ownerSync';
 
 export default function DataBackupModal({ isOpen, onClose }) {
+  const { isOwner, syncApiUrl, requireOwnerAction, pushNow } = useOwnerMode();
   const [status, setStatus] = useState(null); // { ok: boolean, msg: string }
   const [resStats, setResStats] = useState(null);
 
@@ -62,10 +65,14 @@ export default function DataBackupModal({ isOpen, onClose }) {
   };
 
   const handleImport = (e) => {
+    if (!requireOwnerAction('导入 JSON 恢复覆盖数据')) {
+      if (e?.target) e.target.value = '';
+      return;
+    }
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = () => {
+    reader.onload = async () => {
       try {
         const json = JSON.parse(String(reader.result || ''));
         const count = importAllSiliconNoteData(json);
@@ -83,6 +90,11 @@ export default function DataBackupModal({ isOpen, onClose }) {
         }
         window.dispatchEvent(new Event(RESOURCES_UPDATED_EVENT));
         setResStats(getResourcesBackupStats());
+        notifySyncedStorageChanged();
+
+        if (syncApiUrl) {
+          await pushNow();
+        }
 
         setStatus({
           ok: true,
@@ -128,7 +140,7 @@ export default function DataBackupModal({ isOpen, onClose }) {
         </div>
 
         <p className="text-xs text-fg-muted leading-relaxed">
-          将当前浏览器保存的 57 课掌握进度、好站与个人笔记收藏（含自建链接、备注与置顶状态）、训练营 L0~L6 打卡记录、校内 CMOS/806 进度、学习热力图与智能错题本打包为一个 JSON 文件，零服务器成本实现电脑与 iPad 互相同步。
+          将当前浏览器保存的 69 课掌握进度、简历蓝图、好站与个人笔记收藏（含自建链接、备注与置顶状态）、训练营 L0~L6 打卡记录、校内 CMOS/806 进度、学习热力图与智能错题本打包为一个 JSON 文件，实现本地导出备份或跨设备恢复同步。
         </p>
 
         {resStats && (
@@ -156,11 +168,22 @@ export default function DataBackupModal({ isOpen, onClose }) {
             <span>导出学习数据 JSON</span>
           </button>
 
-          <label className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs font-bold border border-ok/40 bg-ok/15 hover:bg-ok/25 text-ok-fg cursor-pointer transition-colors">
-            <Upload className="w-4 h-4" />
-            <span>导入 JSON 恢复同步</span>
-            <input type="file" accept=".json" onChange={handleImport} className="hidden" />
-          </label>
+          {isOwner ? (
+            <label className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs font-bold border border-ok/40 bg-ok/15 hover:bg-ok/25 text-ok-fg cursor-pointer transition-colors">
+              <Upload className="w-4 h-4" />
+              <span>导入 JSON 恢复同步</span>
+              <input type="file" accept=".json" onChange={handleImport} className="hidden" />
+            </label>
+          ) : (
+            <button
+              type="button"
+              onClick={() => requireOwnerAction('导入 JSON 恢复覆盖数据')}
+              className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs font-bold border border-line bg-well text-fg-subtle hover:border-line-strong transition-colors"
+            >
+              <Lock className="w-4 h-4" />
+              <span>仅站长可导入恢复</span>
+            </button>
+          )}
         </div>
 
         {status && (

@@ -41,6 +41,13 @@ import LessonLabCard from '../components/LessonLabCard';
 import { LESSON_LAB_WIDGETS } from '../data/labCatalog';
 import CodeBlock, { copyTextToClipboard } from '../components/CodeBlock';
 import { getCurriculumCodeGuide } from '../data/codeGuides';
+import { getCodeWalkthrough } from '../data/codeWalkthroughs';
+import {
+  loadCodeVerifyMap,
+  cycleCodeVerifyStatus,
+  CODE_VERIFY_UPDATED_EVENT,
+} from '../utils/codeVerifyQueue';
+import { CLOUD_HYDRATED_EVENT } from '../utils/ownerSync';
 import {
   upsertWrongQuestion,
   recordDailyActivity,
@@ -782,6 +789,17 @@ export default function DocsPage({
     }
   });
   const [expandedCollapsedBlocks, setExpandedCollapsedBlocks] = useState({});
+  const [codeVerifyMap, setCodeVerifyMap] = useState(() => loadCodeVerifyMap());
+
+  useEffect(() => {
+    const refreshVerifyMap = () => setCodeVerifyMap(loadCodeVerifyMap());
+    window.addEventListener(CODE_VERIFY_UPDATED_EVENT, refreshVerifyMap);
+    window.addEventListener(CLOUD_HYDRATED_EVENT, refreshVerifyMap);
+    return () => {
+      window.removeEventListener(CODE_VERIFY_UPDATED_EVENT, refreshVerifyMap);
+      window.removeEventListener(CLOUD_HYDRATED_EVENT, refreshVerifyMap);
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -1401,7 +1419,10 @@ export default function DocsPage({
         (currentItem.blocks || [])
           .slice(0, idx + 1)
           .filter((b) => b && b.type === 'code').length || 1;
+      const codeKey = `${currentItem.id}#${codeOrdinal}`;
       const codeGuide = block.guide || getCurriculumCodeGuide(currentItem.id, codeOrdinal);
+      const codeWalkthrough = getCodeWalkthrough(codeKey);
+      const codeVerifyStatus = codeVerifyMap[codeKey]?.status || 'none';
       const envJumpHandler =
         currentItem.id !== '0.1' ? () => handleVerticalJump('0.1', 'intro') : null;
 
@@ -1416,6 +1437,10 @@ export default function DocsPage({
             guide={codeGuide}
             defaultGuideOpen={true}
             onOpenEnvGuide={envJumpHandler}
+            codeKey={codeKey}
+            walkthrough={codeWalkthrough}
+            verifyStatus={codeVerifyStatus}
+            onCycleVerifyStatus={(k) => setCodeVerifyMap({ ...cycleCodeVerifyStatus(k) })}
           />
           {!codeGuide && envJumpHandler && (
             <div className="mt-1.5 flex justify-end">
