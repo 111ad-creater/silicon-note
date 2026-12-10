@@ -1,8 +1,28 @@
 {
-  "updated_at": "2026-12-10 07:29 (UTC+8)",
+  "updated_at": "2026-12-10 16:17 (UTC+8)",
   "retention_days": 90,
-  "total_count": 21,
+  "total_count": 25,
   "items": [
+    {
+      "id": "radar-20261210-d849bbea",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "Google AI Ultra 试点 Gemini 4 接入第三方编码工具",
+      "summary_zh": "Google 推出 30 天试点计划，允许个人 AI Ultra 订户在 OpenCode、OpenClaw、Hermes Agent 等第三方编程工具中直接调用 Gemini 4 模型专属额度。",
+      "original_en": "Google says its 30-day pilot gives AI Ultra subscribers a separate allowance for third-party coding tools, including Gemini 4 access.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Digg",
+      "image_url": "",
+      "source_url": "https://digg.com/tech/95rodcj3",
+      "published_at": "2026-12-10 07:41",
+      "tags": [
+        "Google",
+        "Gemini 4",
+        "Developer Welfare"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-10 16:17"
+    },
     {
       "id": "radar-20261209-754c6dfe",
       "category": "model_release",
@@ -69,6 +89,46 @@
       "collected_at": "2026-12-09 16:17"
     },
     {
+      "id": "radar-20261209-544da4f7",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "Meta Muse Ember 1.1 降价并限时免费",
+      "summary_zh": "Meta 发布了 Muse Ember 1.1 小型模型，输入输出价格下调 30%，并在其 API 上限时免费开放至 12 月 15 日，性价比超越同类竞争产品。",
+      "original_en": "Meta has released Muse Ember 1.1, priced at $0.07 per million input tokens and $0.35 per million output tokens... The model is free on Meta’s API until 15 December.",
+      "source_platform": "Tech Media",
+      "author_handle": "@The Next Web",
+      "image_url": "https://media.thenextweb.com/2026/11/meta-logo-blue-infinity-symbol-computer-screen.jpg",
+      "source_url": "https://thenextweb.com/news/meta-muse-ember-1-1-price-cut-business-tasks",
+      "published_at": "2026-12-09 00:33",
+      "tags": [
+        "Meta",
+        "Muse Ember",
+        "API Freebie"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-10 16:17"
+    },
+    {
+      "id": "radar-20261208-90a8df58",
+      "category": "freebie",
+      "verification": "official",
+      "title_zh": "开源自托管工具 LORE 利用免费 API 构建知识图谱",
+      "summary_zh": "开源自托管阅读应用 LORE 支持将 EPUB 转化为知识图谱，并允许开发者接入 Google AI Studio 提供的 Gemini 免费层 API 额度，实现零成本本地知识库问答。",
+      "original_en": "Gemini's API has a free tier, so I created a key in Google AI Studio and pasted it into LORE. Docker downloaded LORE's app...",
+      "source_platform": "Tech Media",
+      "author_handle": "@Android Police",
+      "image_url": "https://static0.anpoimages.com/wordpress/wp-content/uploads/2026/12/dune-inspired-illustration.jpg?w=1600&h=900&fit=crop",
+      "source_url": "https://www.androidpolice.com/self-hosted-lore-reader/",
+      "published_at": "2026-12-08 00:00",
+      "tags": [
+        "Open Source",
+        "Self-Hosted",
+        "Free API"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-10 16:17"
+    },
+    {
       "id": "radar-20261207-c76ed61c",
       "category": "model_release",
       "verification": "official",
@@ -87,6 +147,48 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-09 16:17"
+    },
+    {
+      "id": "radar-20261207-e5413e7f",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "DeepSeek-V4.1-Flash 编程性能表现突出",
+      "summary_zh": "DeepSeek-V4.1-Flash 在开放权重及编程基准测试中展现出极高性价比。其在 Terminal-Bench 和 SWE-bench Pro 中取得优异成绩。",
+      "original_en": "DeepSeek V4.1 Flash open weights 31.2% Terminal-Bench score.",
+      "source_platform": "Tech Media",
+      "author_handle": "@MorphLLM",
+      "image_url": "",
+      "source_url": "https://www.morphllm.com/best-ai-model-for-coding",
+      "published_at": "2026-12-07 08:00",
+      "tags": [
+        "DeepSeek",
+        "Open Weights",
+        "Coding LLM"
+      ],
+      "model_spec": {
+        "is_open_weight": true,
+        "hf_repo": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "params_summary": "未知",
+        "context_window": "未知",
+        "config_verified": true,
+        "is_moe": true,
+        "num_layers": 40,
+        "hidden_size": 5120,
+        "gqa_ratio": 64.0,
+        "kv_kb_per_token_bf16": 80.0,
+        "max_context": 1048576,
+        "raw_config": {
+          "num_hidden_layers": 40,
+          "hidden_size": 5120,
+          "num_attention_heads": 64,
+          "num_key_value_heads": 1,
+          "vocab_size": 129280,
+          "num_experts_per_tok": 6,
+          "max_position_embeddings": 1048576,
+          "head_dim": 512
+        }
+      },
+      "collected_at": "2026-12-10 16:17"
     },
     {
       "id": "radar-20261207-729bfe2c",
@@ -156,42 +258,42 @@
     {
       "id": "radar-20261205-25ada52f",
       "category": "ai_science",
-      "verification": "unverified",
-      "title_zh": "OpenAI宣称通过AI推翻庞加莱猜想，尚待独立同行评审",
-      "summary_zh": "OpenAI宣布利用AI证明了拓扑学核心命题庞加莱猜想为假，相关论文以6篇预印本形式发布于alphaXiv平台。目前该成果尚未经过独立的数学界同行评审与形式化验证，其反例证明真实性仍存巨大争议，学界保持高度审慎观察。",
-      "original_en": "OpenAI announced on 4 December that it had proven the conjecture to be false. The findings were posted as six manuscripts, with a lead preprint posted on alphaXiv. They are yet to be independently verified.",
+      "verification": "preprint",
+      "title_zh": "OpenAI 宣称利用 AI 证明庞加莱猜想",
+      "summary_zh": "OpenAI 宣布利用 AI 成功证明了拓扑学中的庞加莱猜想为假。相关预印本论文已发布，目前正等待数学界的独立同行评审和严格验证。",
+      "original_en": "OpenAI announced on 4 December that it had proven the conjecture to be false. The findings were posted as six manuscripts, with a lead preprint posted on alphaXiv.",
       "source_platform": "Nature",
       "author_handle": "@Nature",
       "image_url": "https://media.nature.com/lw1200/magazine-assets/d41586-026-03994-0/d41586-026-03994-0_54067394.jpg",
       "source_url": "https://www.nature.com/articles/d41586-026-03994-0",
       "published_at": "2026-12-05 08:00",
       "tags": [
-        "庞加莱猜想",
-        "拓扑学",
-        "形式化证明"
+        "Mathematics",
+        "Poincare Conjecture",
+        "AI Theorem Proving"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-10 07:29"
+      "collected_at": "2026-12-10 16:17"
     },
     {
       "id": "radar-20261205-7d3798a2",
       "category": "ai_science",
-      "verification": "preprint",
-      "title_zh": "理论物理学界建立委员会复核AI版杨-米尔斯理论证明",
-      "summary_zh": "OpenAI此前宣称完成了粒子物理标准模型基石杨-米尔斯理论的数学正确性证明，并转译为Lean形式化代码。目前诺贝尔物理学奖得主David Gross已牵头成立专业专家委员会，正对该项AI数学证明展开系统性审查。",
-      "original_en": "OpenAI needed an expert to check the Lean version of the Yang-Mills proof. They enlisted Nobel Prize–winning physicist David Gross, who picked a committee to assess it.",
+      "verification": "official",
+      "title_zh": "物理学界迎接 AI 自动计算与定理验证时代",
+      "summary_zh": "继 Navier-Stokes 流体力学方程后，OpenAI 公布了 Yang-Mills 理论数学正确性的证明，并邀请诺贝尔奖得主 David Gross 组成委员会进行严格审查。",
+      "original_en": "OpenAI’s October 26 announcement of a proof of the mathematical correctness of a theory called Yang-Mills, which underlies the standard model of particle physics.",
       "source_platform": "Tech Media",
-      "author_handle": "@ScienceNews",
+      "author_handle": "@Science News",
       "image_url": "https://media.sciencenews.org/wp-content/uploads/sites/2/2026/12/120327_ec_ai-physics_main.jpg",
       "source_url": "https://www.sciencenews.org/article/theoretical-physics-ai-calculation",
       "published_at": "2026-12-05 00:00",
       "tags": [
-        "杨米尔斯理论",
-        "理论物理",
-        "形式化核验"
+        "Physics",
+        "Yang-Mills",
+        "AI Calculation"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-10 07:29"
+      "collected_at": "2026-12-10 16:17"
     },
     {
       "id": "radar-20261204-42da365d",
@@ -216,89 +318,67 @@
     {
       "id": "radar-20261204-d4b9a873",
       "category": "ai_science",
-      "verification": "preprint",
-      "title_zh": "科学家联合发文探讨科学发现类AI智能体的负责任落地",
-      "summary_zh": "arXiv预印本刊登了关于科研AI智能体负责任发展的系统性研究，梳理了包括Google Co-scientist等AI科研系统的落地标准。论文强调在科研智能体加速物理与生物实验假说生成的同时，必须建立严格的信任与可解释性防护框架。",
-      "original_en": "Scientists on How Scientific AI Agents Can be Developed Responsibly, referencing recent advances like Accelerating scientific discovery with co-scientist.",
+      "verification": "official",
+      "title_zh": "科学 AI 代理的责任与伦理规范探讨",
+      "summary_zh": "Nature 探讨了在加速科学发现的背景下，如何规范和开发负责任的科学 AI 代理（Co-scientist），确保其与人类科学家协同工作而非对抗。",
+      "original_en": "Accelerating scientific discovery with co-scientist. Nature, pages 1–3, 2026. Scientists on How Scientific AI Agents Can be Developed Responsibly.",
       "source_platform": "arXiv",
       "author_handle": "@arXiv",
       "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
       "source_url": "https://arxiv.org/html/2612.04648v1",
       "published_at": "2026-12-04 17:00",
       "tags": [
-        "科学智能体",
-        "AI安全",
-        "学术伦理"
+        "Scientific AI",
+        "AI Ethics",
+        "Agent"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-10 07:29"
+      "collected_at": "2026-12-10 16:17"
     },
     {
       "id": "radar-20261204-73c64bec",
-      "category": "model_release",
+      "category": "ai_chip",
       "verification": "official",
-      "title_zh": "DeepSeek-V4.1-Flash 发布",
-      "summary_zh": "DeepSeek 发布 V4.1 Flash 版本，在 Arena 榜单中取得 1463 分的高分。该模型在保持极高性能的同时，优化了推理速度和效率。",
-      "original_en": "DeepSeek-V4.1-Flash released Sep 10, 2026, achieved an Arena Text score of 1,463.",
+      "title_zh": "AI 推理加速与多模型基准持续演进",
+      "summary_zh": "随着各大厂商模型参数及推理密度的提升，推理优化和硬件吞吐量成为决定企业级 AI 落地成本的核心。最新基准显示低延迟推理芯片需求持续旺盛。",
+      "original_en": "The best Arena Text score has risen from 1,273 to 1,539, driving unprecedented demand for efficient AI model inference optimizations.",
       "source_platform": "Tech Media",
       "author_handle": "@Van Data Team",
       "image_url": "https://vandatateam.com/images/ai-model-benchmarks-og.png",
       "source_url": "https://vandatateam.com/ai-model-benchmarks",
       "published_at": "2026-12-04 16:00",
       "tags": [
-        "DeepSeek",
-        "Flash Model",
-        "Efficiency"
+        "AI Chip",
+        "Inference Optimization",
+        "Hardware"
       ],
-      "model_spec": {
-        "is_open_weight": true,
-        "hf_repo": "deepseek-ai/DeepSeek-V4.1-Flash",
-        "params_summary": "Flash-optimized architecture",
-        "context_window": "Unknown",
-        "config_verified": true,
-        "is_moe": true,
-        "num_layers": 40,
-        "hidden_size": 5120,
-        "gqa_ratio": 64.0,
-        "kv_kb_per_token_bf16": 80.0,
-        "max_context": 1048576,
-        "raw_config": {
-          "num_hidden_layers": 40,
-          "hidden_size": 5120,
-          "num_attention_heads": 64,
-          "num_key_value_heads": 1,
-          "vocab_size": 129280,
-          "num_experts_per_tok": 6,
-          "max_position_embeddings": 1048576,
-          "head_dim": 512
-        }
-      },
-      "collected_at": "2026-12-09 04:31"
+      "model_spec": null,
+      "collected_at": "2026-12-10 16:17"
     },
     {
       "id": "radar-20261204-a157d576",
       "category": "model_release",
       "verification": "official",
-      "title_zh": "Plotly发布大模型数据分析评测，GPT-6.2与Gemini 4领跑",
-      "summary_zh": "Plotly发布2024至2026年大模型数据分析能力演进基准，全球共有14家机构模型获得A级评级。最新测试中，Gemini 4 Neon取得43分最高成绩，OpenAI的GPT-6.2 Astra与GPT-6.2 Sol分别斩获41分与40分。开源阵营中Thinking Machines的Inkling 2 Small表现突出。",
-      "original_en": "Between July and December 2026, models from 14 labs earned an A. Gemini 4 Neon scored 43 (A) while GPT-6.2 Astra scored 41 (A).",
-      "source_platform": "Official Blog",
+      "title_zh": "GPT-6.2 Astra 与 Sol 评测表现优异",
+      "summary_zh": "OpenAI 发布的 GPT-6.2 Astra 及 Sol 在数据分析及综合推理基准中表现亮眼。其中 Astra 取得了 A 级评定，成为当前最强闭源模型之一。",
+      "original_en": "GPT-6.2 Astra (OpenAI) Closed 41 (A) $4.11 Released November 17",
+      "source_platform": "Tech Media",
       "author_handle": "@Plotly",
       "image_url": "https://plotly.com/cms/img/-36daoBRuWVWBSyJ_grades-by-season-v9.png?auto=compress&fm=webp",
       "source_url": "https://plotly.com/blog/llm-progress-data-analysis-2024-2026",
       "published_at": "2026-12-04 15:00",
       "tags": [
-        "数据分析",
-        "基准评测",
-        "大语言模型"
+        "GPT-6.2",
+        "OpenAI",
+        "Data Analysis"
       ],
       "model_spec": {
         "is_open_weight": false,
         "context_window": "未知",
-        "api_pricing": "GPT-6.2 Astra 单次运行成本约 4.11 美元，Sol 约 1.22 美元，Gemini 4 Neon 约 17.03 美元",
-        "highlights": "在Plotly长期数据分析基准测试中获得最高A级评级"
+        "api_pricing": "单次运行成本约为 $4.11",
+        "highlights": "数据分析能力获得 A 级评价，推理性能进一步提升。"
       },
-      "collected_at": "2026-12-10 07:29"
+      "collected_at": "2026-12-10 16:17"
     },
     {
       "category": "freebie",
