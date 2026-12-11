@@ -1,8 +1,28 @@
 {
-  "updated_at": "2026-12-10 16:17 (UTC+8)",
+  "updated_at": "2026-12-11 09:37 (UTC+8)",
   "retention_days": 90,
-  "total_count": 25,
+  "total_count": 27,
   "items": [
+    {
+      "id": "radar-20261210-0835f3cc",
+      "category": "ai_science",
+      "verification": "preprint",
+      "title_zh": "arXiv论文论证AI作为认知增强器在科学发现中的角色",
+      "summary_zh": "最新arXiv论文探讨了AI作为认知增强器在科学理解与物理定律发现中的作用演进。研究回溯了从自动化定理证明到现代数据驱动范式的发展，强调了符号推理与深度学习融合对科学发现的认识论影响。",
+      "original_en": "AI as an epistemic enhancer and its role in scientific understanding. Today, there are almost no advances in physics that are not enabled by some aspect of computer simulation.",
+      "source_platform": "arXiv",
+      "author_handle": "@arXiv",
+      "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+      "source_url": "https://arxiv.org/html/2612.15328v1",
+      "published_at": "2026-12-10 15:00",
+      "tags": [
+        "AIforScience",
+        "认知增强",
+        "科学计算"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-11 09:37"
+    },
     {
       "id": "radar-20261210-d849bbea",
       "category": "freebie",
@@ -22,6 +42,26 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-10 16:17"
+    },
+    {
+      "id": "radar-20261210-ea4b789e",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "谷歌开启AI Ultra在第三方编程智能体中的独立额度公测",
+      "summary_zh": "谷歌启动为期30天的试点计划，允许Google AI Ultra订阅用户在OpenCode、Amp及Hermes Agent等第三方编码智能体中直接调用Gemini 4系列模型。该权益配备独立额度，不扣减用户在Google Antigravity及AI Studio的基础配额。",
+      "original_en": "Google today announced a pilot program to let AI Ultra subscribers use their personal plan to access Gemini 4 models directly inside eligible third-party coding tools and agents without impacting existing usage limits.",
+      "source_platform": "Tech Media",
+      "author_handle": "@9to5Google",
+      "image_url": "https://9to5google.com/wp-content/uploads/sites/4/2026/12/Google-AI-Ultra-Gemini-3P-agents.jpg?quality=82&strip=all&resize=1200,628",
+      "source_url": "https://9to5google.com/2026/12/09/google-ai-ultra-gemini-agents/",
+      "published_at": "2026-12-10 06:56",
+      "tags": [
+        "Gemini 4",
+        "开发者福利",
+        "编程智能体"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-11 09:37"
     },
     {
       "id": "radar-20261209-754c6dfe",
@@ -90,43 +130,48 @@
     },
     {
       "id": "radar-20261209-544da4f7",
-      "category": "freebie",
-      "verification": "freebie",
-      "title_zh": "Meta Muse Ember 1.1 降价并限时免费",
-      "summary_zh": "Meta 发布了 Muse Ember 1.1 小型模型，输入输出价格下调 30%，并在其 API 上限时免费开放至 12 月 15 日，性价比超越同类竞争产品。",
-      "original_en": "Meta has released Muse Ember 1.1, priced at $0.07 per million input tokens and $0.35 per million output tokens... The model is free on Meta’s API until 15 December.",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "Meta发布Muse Ember 1.1且限时免费开放API",
+      "summary_zh": "Meta推出轻量级模型Muse Ember 1.1，调用价格下调30%至每百万输入Token 0.07美元、输出0.35美元，定价低于同级竞品。官方同时宣布在12月15日前通过Meta API向开发者完全免费开放测试。",
+      "original_en": "Meta has released Muse Ember 1.1, priced at $0.07 per million input tokens and $0.35 per million output tokens, down 30% from November. It is free on Meta’s API until 15 December.",
       "source_platform": "Tech Media",
-      "author_handle": "@The Next Web",
+      "author_handle": "@TheNextWeb",
       "image_url": "https://media.thenextweb.com/2026/11/meta-logo-blue-infinity-symbol-computer-screen.jpg",
       "source_url": "https://thenextweb.com/news/meta-muse-ember-1-1-price-cut-business-tasks",
       "published_at": "2026-12-09 00:33",
       "tags": [
-        "Meta",
         "Muse Ember",
-        "API Freebie"
+        "API降价",
+        "轻量模型"
       ],
-      "model_spec": null,
-      "collected_at": "2026-12-10 16:17"
+      "model_spec": {
+        "is_open_weight": false,
+        "context_window": "未知",
+        "api_pricing": "$0.07/M input, $0.35/M output",
+        "highlights": "价格较前代下调30%，商用任务性能强化，12月15日前免费调用"
+      },
+      "collected_at": "2026-12-11 09:37"
     },
     {
       "id": "radar-20261208-90a8df58",
       "category": "freebie",
-      "verification": "official",
-      "title_zh": "开源自托管工具 LORE 利用免费 API 构建知识图谱",
-      "summary_zh": "开源自托管阅读应用 LORE 支持将 EPUB 转化为知识图谱，并允许开发者接入 Google AI Studio 提供的 Gemini 免费层 API 额度，实现零成本本地知识库问答。",
-      "original_en": "Gemini's API has a free tier, so I created a key in Google AI Studio and pasted it into LORE. Docker downloaded LORE's app...",
+      "verification": "freebie",
+      "title_zh": "开源自托管工具LORE利用免费大模型API构建知识图谱",
+      "summary_zh": "开源自托管阅读工具LORE上线，支持用户将本地EPUB电子书自动化解析为知识图谱且具备防剧透机制。该程序完全开源并支持Docker本地部署，可无缝对接Google AI Studio提供的免费Gemini API或本地Ollama进行免成本推理。",
+      "original_en": "It's a reading app that answers questions about files you own... LORE has no AI of its own, so it borrows one from Gemini, Claude or OpenAI. Gemini's API has a free tier, so I created a key in Google AI Studio and pasted it into LORE.",
       "source_platform": "Tech Media",
-      "author_handle": "@Android Police",
+      "author_handle": "@AndroidPolice",
       "image_url": "https://static0.anpoimages.com/wordpress/wp-content/uploads/2026/12/dune-inspired-illustration.jpg?w=1600&h=900&fit=crop",
       "source_url": "https://www.androidpolice.com/self-hosted-lore-reader/",
       "published_at": "2026-12-08 00:00",
       "tags": [
-        "Open Source",
-        "Self-Hosted",
-        "Free API"
+        "开源工具",
+        "知识图谱",
+        "免费API"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-10 16:17"
+      "collected_at": "2026-12-11 09:37"
     },
     {
       "id": "radar-20261207-c76ed61c",
@@ -258,42 +303,42 @@
     {
       "id": "radar-20261205-25ada52f",
       "category": "ai_science",
-      "verification": "preprint",
-      "title_zh": "OpenAI 宣称利用 AI 证明庞加莱猜想",
-      "summary_zh": "OpenAI 宣布利用 AI 成功证明了拓扑学中的庞加莱猜想为假。相关预印本论文已发布，目前正等待数学界的独立同行评审和严格验证。",
-      "original_en": "OpenAI announced on 4 December that it had proven the conjecture to be false. The findings were posted as six manuscripts, with a lead preprint posted on alphaXiv.",
+      "verification": "unverified",
+      "title_zh": "OpenAI宣称推翻庞加莱猜想但尚未同行评审",
+      "summary_zh": "OpenAI发布6篇预印本论文宣称证伪了拓扑学核心难题庞加莱猜想。该项声明目前仅发布在预印本平台alphaXiv上，尚未经由学术界独立同行评审复核，其真实性仍待数学界进一步验证。",
+      "original_en": "OpenAI announced on 4 December that it had proven the conjecture to be false. The findings were posted as six manuscripts, with a lead preprint posted on alphaXiv. They are yet to be independently verified.",
       "source_platform": "Nature",
       "author_handle": "@Nature",
       "image_url": "https://media.nature.com/lw1200/magazine-assets/d41586-026-03994-0/d41586-026-03994-0_54067394.jpg",
       "source_url": "https://www.nature.com/articles/d41586-026-03994-0",
       "published_at": "2026-12-05 08:00",
       "tags": [
-        "Mathematics",
-        "Poincare Conjecture",
-        "AI Theorem Proving"
+        "庞加莱猜想",
+        "拓扑学",
+        "预印本核验"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-10 16:17"
+      "collected_at": "2026-12-11 09:37"
     },
     {
       "id": "radar-20261205-7d3798a2",
       "category": "ai_science",
       "verification": "official",
-      "title_zh": "物理学界迎接 AI 自动计算与定理验证时代",
-      "summary_zh": "继 Navier-Stokes 流体力学方程后，OpenAI 公布了 Yang-Mills 理论数学正确性的证明，并邀请诺贝尔奖得主 David Gross 组成委员会进行严格审查。",
-      "original_en": "OpenAI’s October 26 announcement of a proof of the mathematical correctness of a theory called Yang-Mills, which underlies the standard model of particle physics.",
+      "title_zh": "诺奖得主委员会复核杨-米尔斯理论形式化证明",
+      "summary_zh": "OpenAI宣称完成了粒子物理标准模型基石杨-米尔斯理论的形式化证明，并引入诺贝尔物理学奖得主David Gross牵头的委员会评估其Lean代码实现。此举标志着形式化定理证明工具正式深度介入理论物理最前沿。",
+      "original_en": "OpenAI needed an expert to check the Lean version of the Yang-Mills proof. They enlisted Nobel Prize–winning physicist David Gross, who picked a committee to assess it.",
       "source_platform": "Tech Media",
-      "author_handle": "@Science News",
+      "author_handle": "@ScienceNews",
       "image_url": "https://media.sciencenews.org/wp-content/uploads/sites/2/2026/12/120327_ec_ai-physics_main.jpg",
       "source_url": "https://www.sciencenews.org/article/theoretical-physics-ai-calculation",
       "published_at": "2026-12-05 00:00",
       "tags": [
-        "Physics",
-        "Yang-Mills",
-        "AI Calculation"
+        "杨-米尔斯理论",
+        "Lean形式化验证",
+        "理论物理"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-10 16:17"
+      "collected_at": "2026-12-11 09:37"
     },
     {
       "id": "radar-20261204-42da365d",
