@@ -1,8 +1,28 @@
 {
-  "updated_at": "2026-12-11 09:37 (UTC+8)",
+  "updated_at": "2026-12-11 16:17 (UTC+8)",
   "retention_days": 90,
-  "total_count": 27,
+  "total_count": 31,
   "items": [
+    {
+      "id": "radar-20261211-acd45127",
+      "category": "model_release",
+      "verification": "unverified",
+      "title_zh": "LLM全维指标统计平台上线多款新型号参数",
+      "summary_zh": "大模型综合统计平台更新了超百款主流语言模型的性能、上下文窗口、价格及吞吐量数据。最新收录的Grok-4 Fast Reasoning和DeepSeek-V3.2等模型为开发者提供了更丰富的量化选型依据。",
+      "original_en": "The most prominent class today are large language models (LLM models) like GPT, Claude, Gemini, Llama, Qwen, and DeepSeek — they predict the next token of text",
+      "source_platform": "Tech Media",
+      "author_handle": "@LLM-Stats",
+      "image_url": "https://llm-stats.com/og/main.png",
+      "source_url": "https://llm-stats.com/ai-models?page=5",
+      "published_at": "2026-12-11 09:00",
+      "tags": [
+        "大模型参数",
+        "性能评测",
+        "推理优化"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-11 16:17"
+    },
     {
       "id": "radar-20261210-0835f3cc",
       "category": "ai_science",
@@ -47,21 +67,41 @@
       "id": "radar-20261210-ea4b789e",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "谷歌开启AI Ultra在第三方编程智能体中的独立额度公测",
-      "summary_zh": "谷歌启动为期30天的试点计划，允许Google AI Ultra订阅用户在OpenCode、Amp及Hermes Agent等第三方编码智能体中直接调用Gemini 4系列模型。该权益配备独立额度，不扣减用户在Google Antigravity及AI Studio的基础配额。",
-      "original_en": "Google today announced a pilot program to let AI Ultra subscribers use their personal plan to access Gemini 4 models directly inside eligible third-party coding tools and agents without impacting existing usage limits.",
+      "title_zh": "谷歌面向AI Ultra订阅者推出第三方编程代理授权试点",
+      "summary_zh": "谷歌宣布开展为期30天的试点项目，允许AI Ultra订阅者使用独立额度，直接在OpenCode、OpenClaw、Amp及Hermes Agent等第三方主流编程工具中调用Gemini 4系列模型。",
+      "original_en": "Google today announced a pilot program to let AI Ultra subscribers “use their personal plan to access Gemini 4 models directly inside eligible third-party coding tools and agents.”",
       "source_platform": "Tech Media",
       "author_handle": "@9to5Google",
       "image_url": "https://9to5google.com/wp-content/uploads/sites/4/2026/12/Google-AI-Ultra-Gemini-3P-agents.jpg?quality=82&strip=all&resize=1200,628",
       "source_url": "https://9to5google.com/2026/12/09/google-ai-ultra-gemini-agents/",
       "published_at": "2026-12-10 06:56",
       "tags": [
-        "Gemini 4",
         "开发者福利",
-        "编程智能体"
+        "Gemini",
+        "编程工具"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-11 09:37"
+      "collected_at": "2026-12-11 16:17"
+    },
+    {
+      "id": "radar-20261209-78301a56",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "光子AI芯片初创Ceres获得6500万美元A轮融资",
+      "summary_zh": "前身为Opticore的光子计算初创公司Ceres完成6500万美元A轮融资，由Maverick Silicon领投，红杉与美光等参投。该公司专注于研发面向AI推理的256x256矩阵处理器硅光芯片。",
+      "original_en": "Ceres, the photonic computing startup formerly known as Opticore, emerged from stealth today with a $65 million Series A to build silicon photonic chips for AI inference.",
+      "source_platform": "Tech Media",
+      "author_handle": "@StorageReview",
+      "image_url": "https://www.storagereview.com/wp-content/uploads/2025/05/StorageReviewSquare.webp",
+      "source_url": "https://www.storagereview.com/news",
+      "published_at": "2026-12-09 09:00",
+      "tags": [
+        "光子芯片",
+        "AI芯片",
+        "融资"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-11 16:17"
     },
     {
       "id": "radar-20261209-754c6dfe",
@@ -130,28 +170,23 @@
     },
     {
       "id": "radar-20261209-544da4f7",
-      "category": "model_release",
-      "verification": "official",
-      "title_zh": "Meta发布Muse Ember 1.1且限时免费开放API",
-      "summary_zh": "Meta推出轻量级模型Muse Ember 1.1，调用价格下调30%至每百万输入Token 0.07美元、输出0.35美元，定价低于同级竞品。官方同时宣布在12月15日前通过Meta API向开发者完全免费开放测试。",
-      "original_en": "Meta has released Muse Ember 1.1, priced at $0.07 per million input tokens and $0.35 per million output tokens, down 30% from November. It is free on Meta’s API until 15 December.",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "Meta发布Muse Ember 1.1并大幅下调API定价",
+      "summary_zh": "Meta发布了Muse Ember 1.1轻量级AI模型，其输入输出价格较11月降价30%至每百万输入token 0.07美元、输出0.35美元，并在12月15日前于Meta API上提供完全免费试用。",
+      "original_en": "Meta has released Muse Ember 1.1, priced at $0.07 per million input tokens and $0.35 per million output tokens, down 30% from November. The model is free on Meta’s API until 15 December.",
       "source_platform": "Tech Media",
-      "author_handle": "@TheNextWeb",
+      "author_handle": "@The Next Web",
       "image_url": "https://media.thenextweb.com/2026/11/meta-logo-blue-infinity-symbol-computer-screen.jpg",
       "source_url": "https://thenextweb.com/news/meta-muse-ember-1-1-price-cut-business-tasks",
       "published_at": "2026-12-09 00:33",
       "tags": [
-        "Muse Ember",
+        "开发者福利",
         "API降价",
-        "轻量模型"
+        "Meta大模型"
       ],
-      "model_spec": {
-        "is_open_weight": false,
-        "context_window": "未知",
-        "api_pricing": "$0.07/M input, $0.35/M output",
-        "highlights": "价格较前代下调30%，商用任务性能强化，12月15日前免费调用"
-      },
-      "collected_at": "2026-12-11 09:37"
+      "model_spec": null,
+      "collected_at": "2026-12-11 16:17"
     },
     {
       "id": "radar-20261208-90a8df58",
@@ -194,46 +229,44 @@
       "collected_at": "2026-12-09 16:17"
     },
     {
+      "id": "radar-20261207-653573ac",
+      "category": "model_release",
+      "verification": "unverified",
+      "title_zh": "顶尖大模型各厂商Opus级梯队对标汇总",
+      "summary_zh": "最新行业动态梳理了各大厂商对标Claude Opus级别的旗舰模型。包括GPT-6.2 Sol、Gemini 3.1 Pro及Grok 4.7等多家主流服务商的高端推理产品在内，共同构成了当前严肃复杂编程与智能体任务的核心主力。",
+      "original_en": "Claude is the yardstick because it is the lineup most developers know. Each line names the models of other vendors that play the same role today.",
+      "source_platform": "Tech Media",
+      "author_handle": "@AgentsRoom",
+      "image_url": "https://agentsroom.dev/og-image-v3.jpg",
+      "source_url": "https://agentsroom.dev/ai-model-equivalents",
+      "published_at": "2026-12-07 12:00",
+      "tags": [
+        "大模型",
+        "行业对标",
+        "旗舰模型"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-11 16:17"
+    },
+    {
       "id": "radar-20261207-e5413e7f",
       "category": "model_release",
-      "verification": "official",
-      "title_zh": "DeepSeek-V4.1-Flash 编程性能表现突出",
-      "summary_zh": "DeepSeek-V4.1-Flash 在开放权重及编程基准测试中展现出极高性价比。其在 Terminal-Bench 和 SWE-bench Pro 中取得优异成绩。",
-      "original_en": "DeepSeek V4.1 Flash open weights 31.2% Terminal-Bench score.",
+      "verification": "unverified",
+      "title_zh": "12月主流大模型编程基准与成本排行分析",
+      "summary_zh": "行业报告对当前15款主流AI大模型在Terminal-Bench和SWE-bench等编程基准上的表现及任务成本进行了综合排名。分析显示，不同厂商在代码生成效率与价格之间存在显著差异。开发者可借此评估各模型在实际工程中的性价比。",
+      "original_en": "Best AI Model for Coding (Best LLM for Coding), December 2026: 15 Models Ranked by Benchmarks and Cost per Task",
       "source_platform": "Tech Media",
       "author_handle": "@MorphLLM",
       "image_url": "",
       "source_url": "https://www.morphllm.com/best-ai-model-for-coding",
       "published_at": "2026-12-07 08:00",
       "tags": [
-        "DeepSeek",
-        "Open Weights",
-        "Coding LLM"
+        "模型评测",
+        "大模型",
+        "编程辅助"
       ],
-      "model_spec": {
-        "is_open_weight": true,
-        "hf_repo": "deepseek-ai/DeepSeek-V4.1-Flash",
-        "params_summary": "未知",
-        "context_window": "未知",
-        "config_verified": true,
-        "is_moe": true,
-        "num_layers": 40,
-        "hidden_size": 5120,
-        "gqa_ratio": 64.0,
-        "kv_kb_per_token_bf16": 80.0,
-        "max_context": 1048576,
-        "raw_config": {
-          "num_hidden_layers": 40,
-          "hidden_size": 5120,
-          "num_attention_heads": 64,
-          "num_key_value_heads": 1,
-          "vocab_size": 129280,
-          "num_experts_per_tok": 6,
-          "max_position_embeddings": 1048576,
-          "head_dim": 512
-        }
-      },
-      "collected_at": "2026-12-10 16:17"
+      "model_spec": null,
+      "collected_at": "2026-12-11 16:17"
     },
     {
       "id": "radar-20261207-729bfe2c",
@@ -281,6 +314,26 @@
       "collected_at": "2026-12-09 16:17"
     },
     {
+      "id": "radar-20261206-f72e674a",
+      "category": "ai_science",
+      "verification": "preprint",
+      "title_zh": "MechBench基准测试评估AI科学智能体机制发现能力",
+      "summary_zh": "研究人员推出了MechBench基准测试，旨在评估AI科学智能体在物理、化学、生物和材料科学四个领域中发现超越现象规律的深层机制的能力。该基准为衡量AI在复杂自然科学规律挖掘上的水平提供了标准化测试框架。",
+      "original_en": "MechBench contains 16 task families, with four families drawn from each of physics, chemistry, biology, and materials science. Each family is organized around a standard scientific construction.",
+      "source_platform": "arXiv",
+      "author_handle": "@arXiv",
+      "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+      "source_url": "https://arxiv.org/html/2609.35515v2",
+      "published_at": "2026-12-06 04:00",
+      "tags": [
+        "AI科学",
+        "基准测试",
+        "科学智能体"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-11 16:17"
+    },
+    {
       "id": "radar-20261205-d481f009",
       "category": "freebie",
       "verification": "freebie",
@@ -303,22 +356,22 @@
     {
       "id": "radar-20261205-25ada52f",
       "category": "ai_science",
-      "verification": "unverified",
-      "title_zh": "OpenAI宣称推翻庞加莱猜想但尚未同行评审",
-      "summary_zh": "OpenAI发布6篇预印本论文宣称证伪了拓扑学核心难题庞加莱猜想。该项声明目前仅发布在预印本平台alphaXiv上，尚未经由学术界独立同行评审复核，其真实性仍待数学界进一步验证。",
-      "original_en": "OpenAI announced on 4 December that it had proven the conjecture to be false. The findings were posted as six manuscripts, with a lead preprint posted on alphaXiv. They are yet to be independently verified.",
+      "verification": "preprint",
+      "title_zh": "OpenAI宣称利用AI攻克庞加莱猜想",
+      "summary_zh": "OpenAI宣布利用AI技术证明了数学界的世纪难题庞加莱猜想不成立，相关成果已作为预印本论文发布在alphaXiv上。该宣称如果经同行评议独立证实，将成为继黎曼猜想和纳维-斯托克斯挑战之后AI在数学领域的又一重大突破。",
+      "original_en": "OpenAI, the AI company in San Francisco, California, announced on 4 December that it had proven the conjecture to be false. If confirmed, this proof is the closing chapter in a saga that lasted more than a century",
       "source_platform": "Nature",
       "author_handle": "@Nature",
       "image_url": "https://media.nature.com/lw1200/magazine-assets/d41586-026-03994-0/d41586-026-03994-0_54067394.jpg",
       "source_url": "https://www.nature.com/articles/d41586-026-03994-0",
       "published_at": "2026-12-05 08:00",
       "tags": [
-        "庞加莱猜想",
-        "拓扑学",
-        "预印本核验"
+        "AI科学",
+        "数学突破",
+        "形式化验证"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-11 09:37"
+      "collected_at": "2026-12-11 16:17"
     },
     {
       "id": "radar-20261205-7d3798a2",
