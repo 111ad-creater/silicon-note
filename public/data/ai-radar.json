@@ -1,8 +1,29 @@
 {
-  "updated_at": "2026-12-11 16:17 (UTC+8)",
+  "updated_at": "2026-12-12 09:35 (UTC+8)",
   "retention_days": 90,
-  "total_count": 31,
+  "total_count": 34,
   "items": [
+    {
+      "id": "radar-20261212-d5c82f4c",
+      "category": "ai_science",
+      "verification": "official",
+      "title_zh": "MIT通过机器验证证明材料超音速断裂命题",
+      "summary_zh": "麻省理工学院科研团队宣布完成一项机器形式化验证的数学证明，证实材料可以在超音速状态下发生断裂。该证明完全建立在微观纯原子性第一性原理之上，完全摆脱了宏观连续介质力学的近似假设。",
+      "original_en": "We have a machine-verified mathematical proof that materials can break at supersonic speeds - starting from purely atomistic principles, with no continuum assumptions.",
+      "source_platform": "X (Twitter)",
+      "author_handle": "@ProfBuehlerMIT",
+      "image_url": "",
+      "source_url": "https://x.com/ProfBuehlerMIT/status/2131487101304922183",
+      "published_at": "2026-12-12 04:31",
+      "tags": [
+        "形式化验证",
+        "计算物理",
+        "材料力学",
+        "科学智能"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-12 09:35"
+    },
     {
       "id": "radar-20261211-acd45127",
       "category": "model_release",
@@ -24,24 +45,67 @@
       "collected_at": "2026-12-11 16:17"
     },
     {
+      "id": "radar-20261211-153e631c",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "NVIDIA全面量产Vera Rubin平台与NVL72机架",
+      "summary_zh": "NVIDIA在GTC 2026上宣布七芯片架构的Vera Rubin AI平台进入全面量产阶段。该平台涵盖Vera Rubin NVL72机架，并集成了Groq 3 LPU推理机架，旨在提供更极致的超大规模大模型计算与推理吞吐能力。",
+      "original_en": "NVIDIA announced full production across its seven-chip Vera Rubin platform—including Vera Rubin NVL72 racks and integrated Groq 3 LPU inference racks.",
+      "source_platform": "Tech Media",
+      "author_handle": "@SiliconFlock",
+      "image_url": "https://siliconflock.com/og.png",
+      "source_url": "https://siliconflock.com/articles",
+      "published_at": "2026-12-11 04:00",
+      "tags": [
+        "NVIDIA",
+        "Vera Rubin",
+        "NVL72",
+        "AI芯片"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-12 09:35"
+    },
+    {
+      "id": "radar-20261211-ddb81a07",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "vLLM与SGLang及TensorRT评测基准揭晓",
+      "summary_zh": "针对H100 SXM FP8下的Llama-3.1-8B推理测试表明，SGLang 0.5依托RadixAttention在2k前缀命中下取得4.1倍加速。TensorRT-LLM 1.3在投机解码上提供最高1.9倍吞吐增益，而KV缓存开销各框架已压低至2%至4%区间。",
+      "original_en": "Prefix-cache hit speedup (reuse 2k-token prefix): 1.9x for vLLM 0.11, 2.4x for TensorRT-LLM 1.3, and 4.1x for SGLang 0.5 (RadixAttention, longest-match).",
+      "source_platform": "Tech Media",
+      "author_handle": "@DEVCommunity",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fq8n114lfwjcg2rdl2lys.png",
+      "source_url": "https://dev.to/grfdsasdvef/vllm-vs-tensorrt-llm-vs-sglang-serving-throughput-kv-cache-paging-speculative-decoding-35op",
+      "published_at": "2026-12-11 00:16",
+      "tags": [
+        "vLLM",
+        "SGLang",
+        "TensorRT-LLM",
+        "推理优化"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-12 09:35"
+    },
+    {
       "id": "radar-20261210-0835f3cc",
       "category": "ai_science",
       "verification": "preprint",
-      "title_zh": "arXiv论文论证AI作为认知增强器在科学发现中的角色",
-      "summary_zh": "最新arXiv论文探讨了AI作为认知增强器在科学理解与物理定律发现中的作用演进。研究回溯了从自动化定理证明到现代数据驱动范式的发展，强调了符号推理与深度学习融合对科学发现的认识论影响。",
-      "original_en": "AI as an epistemic enhancer and its role in scientific understanding. Today, there are almost no advances in physics that are not enabled by some aspect of computer simulation.",
+      "title_zh": "从认识论视角重构AI在科学理解中的角色",
+      "summary_zh": "最新arXiv论文深入探讨了AI作为认识论增强工具在自然科学中的演化路径。文章从1956年逻辑理论家与DENDRAL系统切入，系统化论证了自动化符号推理与深度学习模型在凝练定量及定性物理定律中的认识论价值。",
+      "original_en": "Three years after the 'first numerical experiment' the term artificial intelligence was coined and a first attempt was made to use automated reasoning to prove mathematical theorems through the Logic Theorist system.",
       "source_platform": "arXiv",
-      "author_handle": "@arXiv",
+      "author_handle": "@arXiv_org",
       "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
       "source_url": "https://arxiv.org/html/2612.15328v1",
       "published_at": "2026-12-10 15:00",
       "tags": [
-        "AIforScience",
-        "认知增强",
-        "科学计算"
+        "AI4Science",
+        "认识论",
+        "自动推理",
+        "预印本"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-11 09:37"
+      "collected_at": "2026-12-12 09:35"
     },
     {
       "id": "radar-20261210-d849bbea",
@@ -126,9 +190,9 @@
     {
       "id": "radar-20261209-bf64ef3a",
       "category": "ai_science",
-      "verification": "preprint",
-      "title_zh": "Anthropic研究员发布八项数论命题AI辅助解决方案",
-      "summary_zh": "Anthropic研究员兼数学家Levent Alpöge公开了借助AI推导的八大数论重大猜想解决方案，包括黎曼猜想改进证明与雅可比猜想反例。相关推导正在接受学术界审查，若形式化复核成立将重塑纯数学研究范式。",
+      "verification": "unverified",
+      "title_zh": "研究员称利用AI解决黎曼猜想等重大数论谜题",
+      "summary_zh": "Anthropic数学家宣称借助AI完成了包括黎曼猜想改进证明、反驳雅可比猜想在内的八项重大数论研究。目前该系列结论尚未经同行评审与Lean形式化验证核实，学术界仍对其正确性保持审慎态度。",
       "original_en": "Eight major number theory puzzles, including an improved proof of the Riemann hypothesis, have been solved with the help of AI, according to an Anthropic employee and mathematician. The work has not yet been verified.",
       "source_platform": "Tech Media",
       "author_handle": "@NewScientist",
@@ -136,12 +200,13 @@
       "source_url": "https://www.newscientist.com/article/2603171-mathematician-reports-eight-career-defining-ai-assisted-solutions",
       "published_at": "2026-12-09 01:31",
       "tags": [
-        "数论",
         "黎曼猜想",
-        "Anthropic"
+        "数论",
+        "AI定理证明",
+        "待验证"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-10 07:29"
+      "collected_at": "2026-12-12 09:35"
     },
     {
       "id": "radar-20261209-681e416e",
@@ -272,21 +337,22 @@
       "id": "radar-20261207-729bfe2c",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "SambaNova SN50 推理芯片",
-      "summary_zh": "SambaNova 推出 SN50 推理芯片，采用独特的可重构数据流架构。该芯片在处理长文本推理和高并发请求时具有显著的能效比优势。",
-      "original_en": "Nvidia vs AMD vs SambaNova AI chips compared: SambaNova SN50 — training vs inference.",
+      "title_zh": "数据中心AI芯片全景分析与架构横评",
+      "summary_zh": "行业梳理对比了英伟达Blackwell/Vera Rubin系列、AMD搭载开放ROCm生态的Instinct MI400系列，以及SambaNova专为GPU协同设计的SN50推理芯片。评测聚焦于采购模式与实际推理效能声明的客观对比。",
+      "original_en": "Nvidia and AMD both sell general-purpose data-center GPUs — Nvidia's Blackwell and new Vera Rubin, AMD's Instinct MI400 series, and SambaNova's SN50 specialist inference chip.",
       "source_platform": "Tech Media",
-      "author_handle": "@Olympus Services",
+      "author_handle": "@Olympus",
       "image_url": "https://olympusservices.net/og-image.png",
       "source_url": "https://olympusservices.net/ai-chips-nvidia-vs-amd-vs-sambanova",
       "published_at": "2026-12-07 04:00",
       "tags": [
-        "SambaNova",
-        "SN50",
-        "Inference"
+        "AI芯片",
+        "GPU",
+        "AMD MI400",
+        "SambaNova"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-09 04:31"
+      "collected_at": "2026-12-12 09:35"
     },
     {
       "id": "radar-20261206-0ddf52fc",
