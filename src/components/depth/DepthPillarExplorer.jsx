@@ -84,6 +84,7 @@ export default function DepthPillarExplorer({
   }, [continueLesson]);
 
   const [selectedPillarId, setSelectedPillarId] = useState(defaultPillarId);
+  const [hoveredPillarId, setHoveredPillarId] = useState(null);
   const completedSet = useMemo(() => new Set(completedLessons), [completedLessons]);
   const depthStats = useMemo(() => getDepthStats(completedLessons), [completedLessons]);
 
@@ -188,9 +189,15 @@ export default function DepthPillarExplorer({
 
       {/* Desktop/Tablet 7×3 Drilling Cross-Section Matrix */}
       <div className="px-5 sm:px-6 pb-5">
-        <div className="hidden md:grid grid-cols-[6.5rem_repeat(7,minmax(0,1fr))] lg:grid-cols-[9.5rem_repeat(7,minmax(0,1fr))] gap-x-2">
+        <div
+          onMouseLeave={() => setHoveredPillarId(null)}
+          className="hidden md:grid grid-cols-[6.5rem_repeat(7,minmax(0,1fr))] lg:grid-cols-[9.5rem_repeat(7,minmax(0,1fr))] gap-x-2"
+        >
           {/* Col 0: Stratum row headers */}
-          <div className="grid grid-rows-[3.75rem_repeat(3,6rem)] gap-y-2">
+          <div
+            onMouseEnter={() => setHoveredPillarId(null)}
+            className="grid grid-rows-[3.75rem_repeat(3,6rem)] gap-y-2"
+          >
             <div className="flex items-end pb-1.5 px-2 text-[10.5px] font-mono uppercase tracking-[0.08em] text-fg-subtle">
               Strata ↓ / Pillars →
             </div>
@@ -226,6 +233,7 @@ export default function DepthPillarExplorer({
           {/* Cols 1-7: Pillar Wells */}
           {DEPTH_PILLARS.map((pillar, idx) => {
             const selected = pillar.id === selectedPillar.id;
+            const isHighlighted = pillar.id === hoveredPillarId;
             const PillarIcon = PILLAR_ICONS[pillar.id] || Cpu;
             const pProg = getPillarProgress(pillar.id, completedLessons);
 
@@ -239,14 +247,15 @@ export default function DepthPillarExplorer({
                 role="group"
                 aria-label={`${pillar.code} ${pillar.title}`}
                 onKeyDown={(e) => handleWellKeyDown(e, idx)}
+                onMouseEnter={() => setHoveredPillarId(pillar.id)}
                 onClick={() => setSelectedPillarId(pillar.id)}
                 className={`group/well relative grid grid-rows-[3.75rem_repeat(3,6rem)] gap-y-2 rounded-xl p-1 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60
                   before:pointer-events-none before:absolute before:left-1/2 before:top-14 before:bottom-3 before:w-px before:-translate-x-1/2
                   before:bg-gradient-to-b before:from-depth-1/0 before:via-depth-2/50 before:to-depth-3/70
-                  before:opacity-0 hover:before:opacity-100 ${
-                    selected
+                  before:opacity-0 ${
+                    isHighlighted
                       ? 'before:opacity-100 bg-surface-2/40 ring-1 ring-inset ring-line'
-                      : 'hover:bg-surface-2/25'
+                      : ''
                   }`}
               >
                 {/* Well Head */}
@@ -254,7 +263,7 @@ export default function DepthPillarExplorer({
                   <div className="flex items-center gap-1.5">
                     <span
                       className={`w-6 h-6 rounded-lg grid place-items-center ring-1 ring-inset transition-colors ${
-                        selected
+                        isHighlighted
                           ? 'bg-accent/10 text-accent-fg ring-accent/30'
                           : 'bg-surface-2 text-fg-muted ring-line'
                       }`}

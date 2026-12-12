@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { PanelLeftOpen } from 'lucide-react';
 import Navbar from './components/Navbar';
+import FieldGuideSidebar from './components/fieldguide/FieldGuideSidebar';
 import HomePage from './pages/HomePage';
 import DocsPage from './pages/DocsPage';
 import LabPage from './pages/LabPage';
@@ -66,6 +68,15 @@ function AppContent() {
   const [benchmarksTabNonce, setBenchmarksTabNonce] = useState(0);
   const [focusedResourceId, setFocusedResourceId] = useState(null);
   const [docsLensReq, setDocsLensReq] = useState(null);
+  const [activeHomeAnchor, setActiveHomeAnchor] = useState('fg-top');
+  const [fgSidebarCollapsed, setFgSidebarCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem('silicon-note-fg-sidebar-collapsed-v1') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [fgMobileOpen, setFgMobileOpen] = useState(false);
 
   const [isDark, setIsDark] = useState(() => {
     try {
@@ -164,14 +175,53 @@ function AppContent() {
     };
   }, []);
 
+  const handleToggleFgSidebar = useCallback(() => {
+    setFgSidebarCollapsed((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('silicon-note-fg-sidebar-collapsed-v1', next ? '1' : '0');
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  }, []);
+
   const handleNavigate = (pageId) => {
     setPortfolioMode(false);
+    setFgMobileOpen(false);
+    if (pageId === 'home') {
+      setActiveHomeAnchor('fg-top');
+    }
     if (pageId !== 'resources') {
       setFocusedResourceId(null);
     }
     setActivePage(pageId);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const handleJumpHomeSection = useCallback(
+    (anchorId = 'fg-top') => {
+      setPortfolioMode(false);
+      setFgMobileOpen(false);
+      setActiveHomeAnchor(anchorId);
+      const scrollToTarget = () => {
+        if (anchorId === 'fg-top') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const el = document.getElementById(anchorId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      if (activePage !== 'home') {
+        setActivePage('home');
+        setTimeout(scrollToTarget, 80);
+      } else {
+        scrollToTarget();
+      }
+    },
+    [activePage]
+  );
 
   const handleOpenLab = useCallback((labId = 'lab1', preset = null) => {
     setPortfolioMode(false);
@@ -274,6 +324,7 @@ function AppContent() {
   };
 
   const handleOpenLesson = useCallback((lessonId, options = null) => {
+    setFgMobileOpen(false);
     setActiveDepthFilter('all');
     setActiveLessonId(lessonId);
     if (options?.readingLens) {
@@ -304,6 +355,80 @@ function AppContent() {
     });
   };
 
+  const showFieldGuideSidebar = !portfolioMode && activePage !== 'docs';
+
+  const activeContent = portfolioMode ? (
+    <PortfolioView
+      completedLessons={completedLessons}
+      onOpenLab={(labId) => handleOpenLab(labId)}
+      onNavigate={handleNavigate}
+      onExitPortfolio={() => setPortfolioMode(false)}
+      onOpenDepth={handleOpenDepth}
+    />
+  ) : (
+    <>
+      {activePage === 'home' && (
+        <HomePage
+          completedLessons={completedLessons}
+          onStartLessonOne={handleStartLessonOne}
+          onOpenStage={handleOpenStage}
+          onOpenLesson={handleOpenLesson}
+          onOpenDepth={handleOpenDepth}
+          onOpenLab={handleOpenLab}
+          onNavigate={handleNavigate}
+        />
+      )}
+
+      {activePage === 'docs' && (
+        <DocsPage
+          activeLessonId={activeLessonId}
+          onSelectLesson={setActiveLessonId}
+          completedLessons={completedLessons}
+          onToggleComplete={handleToggleComplete}
+          onNavigateLab={handleOpenLab}
+          activeDepthFilter={activeDepthFilter}
+          onChangeDepthFilter={setActiveDepthFilter}
+          requestedLens={docsLensReq}
+        />
+      )}
+
+      {activePage === 'lab' && (
+        <LabPage
+          activeLab={activeLab}
+          onSelectLab={handleSelectLabTab}
+          preset={labPreset}
+          presetNonce={labPresetNonce}
+          onOpenLesson={handleOpenLesson}
+        />
+      )}
+
+      {activePage === 'benchmarks' && (
+        <BenchmarksPage
+          onOpenLesson={handleOpenLesson}
+          requestedTab={benchmarksInitTab}
+          requestedTabNonce={benchmarksTabNonce}
+        />
+      )}
+
+      {activePage === 'glossary' && <GlossaryPage />}
+
+      {activePage === 'resources' && (
+        <ResourcesPage
+          onOpenLesson={handleOpenLesson}
+          onOpenDepth={handleOpenDepth}
+          focusedResourceId={focusedResourceId}
+          onClearFocus={() => setFocusedResourceId(null)}
+        />
+      )}
+
+      {activePage === 'radar' && (
+        <AiRadarPage onSendToChipLadder={handleSendToChipLadder} />
+      )}
+
+      {activePage === 'campus' && <CampusPage />}
+    </>
+  );
+
   return (
     <div className="min-h-screen flex flex-col relative">
       <div className="sn-backdrop" aria-hidden="true" />
@@ -323,77 +448,46 @@ function AppContent() {
         onOpenBackup={() => setBackupOpen(true)}
       />
 
-      <main className="flex-1 max-w-[1160px] w-full mx-auto px-5 sm:px-6">
-        {portfolioMode ? (
-          <PortfolioView
-            completedLessons={completedLessons}
-            onOpenLab={(labId) => handleOpenLab(labId)}
-            onNavigate={handleNavigate}
-            onExitPortfolio={() => setPortfolioMode(false)}
-            onOpenDepth={handleOpenDepth}
-          />
+      <main
+        className={`flex-1 w-full mx-auto px-5 sm:px-6 ${
+          showFieldGuideSidebar ? 'max-w-[1400px]' : 'max-w-[1160px]'
+        }`}
+      >
+        {showFieldGuideSidebar ? (
+          <div className="flex items-start gap-6 xl:gap-7">
+            <FieldGuideSidebar
+              activePage={activePage}
+              activeAnchor={activeHomeAnchor}
+              completedLessons={completedLessons}
+              verifyQueuedCount={verifyQueuedCount}
+              collapsed={fgSidebarCollapsed}
+              onToggleCollapse={handleToggleFgSidebar}
+              onNavigate={handleNavigate}
+              onJumpHomeSection={handleJumpHomeSection}
+              onOpenLesson={handleOpenLesson}
+              onOpenVerifyQueue={() => {
+                setFgMobileOpen(false);
+                setVerifyQueueOpen(true);
+              }}
+              mobileOpen={fgMobileOpen}
+              onCloseMobile={() => setFgMobileOpen(false)}
+            />
+            <div className="flex-1 min-w-0">
+              <div className="lg:hidden pt-3 pb-1 print:hidden">
+                <button
+                  type="button"
+                  onClick={() => setFgMobileOpen(true)}
+                  className="inline-flex items-center gap-2 h-8 px-3 rounded-full border border-line bg-surface/90 text-xs font-medium text-fg hover:bg-surface-2 hover:border-line-strong transition-all shadow-sm active:scale-[0.98]"
+                >
+                  <PanelLeftOpen className="w-3.5 h-3.5 text-fg-subtle" />
+                  <span>全站目录（认识 → 理论 → 实践）</span>
+                </button>
+              </div>
+              {activeContent}
+            </div>
+          </div>
         ) : (
-          <>
-            {activePage === 'home' && (
-              <HomePage
-                completedLessons={completedLessons}
-                onStartLessonOne={handleStartLessonOne}
-                onOpenStage={handleOpenStage}
-                onOpenLesson={handleOpenLesson}
-                onOpenDepth={handleOpenDepth}
-                onOpenLab={handleOpenLab}
-                onNavigate={handleNavigate}
-              />
-            )}
-
-            {activePage === 'docs' && (
-              <DocsPage
-                activeLessonId={activeLessonId}
-                onSelectLesson={setActiveLessonId}
-                completedLessons={completedLessons}
-                onToggleComplete={handleToggleComplete}
-                onNavigateLab={handleOpenLab}
-                activeDepthFilter={activeDepthFilter}
-                onChangeDepthFilter={setActiveDepthFilter}
-                requestedLens={docsLensReq}
-              />
-            )}
-
-            {activePage === 'lab' && (
-              <LabPage
-                activeLab={activeLab}
-                onSelectLab={handleSelectLabTab}
-                preset={labPreset}
-                presetNonce={labPresetNonce}
-                onOpenLesson={handleOpenLesson}
-              />
-            )}
-
-            {activePage === 'benchmarks' && (
-              <BenchmarksPage
-                onOpenLesson={handleOpenLesson}
-                requestedTab={benchmarksInitTab}
-                requestedTabNonce={benchmarksTabNonce}
-              />
-            )}
-
-            {activePage === 'glossary' && <GlossaryPage />}
-
-            {activePage === 'resources' && (
-              <ResourcesPage
-                onOpenLesson={handleOpenLesson}
-                onOpenDepth={handleOpenDepth}
-                focusedResourceId={focusedResourceId}
-                onClearFocus={() => setFocusedResourceId(null)}
-              />
-            )}
-
-            {activePage === 'radar' && (
-              <AiRadarPage onSendToChipLadder={handleSendToChipLadder} />
-            )}
-
-            {activePage === 'campus' && <CampusPage />}
-          </>
+          activeContent
         )}
       </main>
 

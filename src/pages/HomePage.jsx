@@ -24,6 +24,10 @@ import ResumeBlueprintCard from '../components/ResumeBlueprintCard';
 import SpiralRoadmapSection from '../components/depth/SpiralRoadmapSection';
 import DepthPillarExplorer from '../components/depth/DepthPillarExplorer';
 import QuickBookmarks from '../components/home/QuickBookmarks';
+import FieldGuideOverview from '../components/fieldguide/FieldGuideOverview';
+import DeliveryTemplatesSection from '../components/fieldguide/DeliveryTemplatesSection';
+import ReadinessChecklistSection from '../components/fieldguide/ReadinessChecklistSection';
+import { MODULE_DELIVERABLES } from '../data/fieldGuideData';
 import { DEPTH_ORDER, getDepthStyle } from '../components/depth/depthStyles';
 import { SPIRAL_STAGES, getContinueLesson, getStageDepthMix } from '../utils/depth';
 
@@ -38,6 +42,14 @@ const MODULE_ICONS = [
   Network,
   Activity,
   Compass,
+];
+
+const FIELD_GUIDE_JUMPS = [
+  { id: 'fg-role', label: '01 角色与 6 层能力地图' },
+  { id: 'fg-arch', label: '02 系统架构全景' },
+  { id: 'fg-roadmap', label: '03 螺旋路线与 10 模块' },
+  { id: 'fg-templates', label: '04 工程交付模板' },
+  { id: 'fg-readiness', label: '05 20 项求职验收' },
 ];
 
 export default function HomePage({
@@ -103,12 +115,12 @@ export default function HomePage({
   return (
     <div className="space-y-12 sm:space-y-16 lg:space-y-[72px] pb-24">
       {/* Z-A: Hero & Primary Action (Apple Display Typography, Live Dot & Calm Whitespace) */}
-      <section className="relative pt-8 sm:pt-14 pb-1">
+      <section id="fg-top" className="relative pt-4 sm:pt-7 pb-1 scroll-mt-20">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2.5 text-[11.5px] font-mono font-semibold uppercase tracking-[0.12em] text-fg-subtle">
-              <span className="w-2 h-2 rounded-full bg-[#30D158] animate-pulse-dot shrink-0" />
-              <span>SILICONNOTE · 入门所有 → 进阶所有 → 顶尖所有</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-mono font-bold uppercase tracking-[0.08em] fg-lime-pill">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#4D7C0F] dark:bg-[#A3E635] animate-pulse-dot shrink-0" />
+              <span>A PRACTICAL AI INFRA FIELD GUIDE · 2026 EDITION</span>
             </div>
 
             <h1 className="text-[clamp(30px,4.8vw,50px)] font-bold tracking-[-0.032em] text-fg leading-[1.08]">
@@ -121,6 +133,22 @@ export default function HomePage({
             <p className="text-[clamp(15px,2vw,17px)] text-fg-muted max-w-xl leading-[1.68]">
               抛开枯燥公式与 Verilog，用大白话、算账直觉与交互沙盒，看懂 GPU / TPU 架构与大模型推理瓶颈。
             </p>
+
+            <div className="flex flex-wrap items-center gap-2 pt-0.5">
+              {[
+                '69 节核心课程',
+                '12 个交互实验室',
+                '98 段精读代码',
+                '4 份工程交付模板',
+              ].map((metric) => (
+                <span
+                  key={metric}
+                  className="bg-surface border border-line text-fg font-mono text-xs px-2.5 py-1 rounded-lg"
+                >
+                  {metric}
+                </span>
+              ))}
+            </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               {completedCount > 0 && continueLesson ? (
@@ -226,12 +254,42 @@ export default function HomePage({
         </div>
       </section>
 
-      {/* Z-B: Strict 3-Stage Spiral Progression Roadmap */}
-      <SpiralRoadmapSection
+      {/* Field Guide Quick Jump Strip */}
+      <nav
+        aria-label="Field Guide 快速定位"
+        className="print:hidden sn-card px-3 py-2.5 flex flex-wrap items-center gap-1.5"
+      >
+        {FIELD_GUIDE_JUMPS.map((jump) => (
+          <button
+            key={jump.id}
+            type="button"
+            onClick={() =>
+              document.getElementById(jump.id)?.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start',
+              })
+            }
+            className="h-8 px-3 rounded-full bg-well border border-line-soft text-xs font-medium text-fg-muted hover:text-fg hover:bg-surface-2 hover:border-line-strong transition-all whitespace-nowrap active:scale-[0.97]"
+          >
+            {jump.label}
+          </button>
+        ))}
+      </nav>
+
+      {/* Field Guide: 01 Role Clarity, 02 Skill Map, 03 Reference Architecture */}
+      <FieldGuideOverview
         completedLessons={completedLessons}
         onOpenLesson={onOpenLesson}
-        onOpenDepth={onOpenDepth}
       />
+
+      {/* Z-B: Strict 3-Stage Spiral Progression Roadmap */}
+      <div id="fg-roadmap" className="scroll-mt-20">
+        <SpiralRoadmapSection
+          completedLessons={completedLessons}
+          onOpenLesson={onOpenLesson}
+          onOpenDepth={onOpenDepth}
+        />
+      </div>
 
       {/* Z-C: Vertical Depth Matrix & 7 Engineering Pillars */}
       <DepthPillarExplorer
@@ -296,6 +354,8 @@ export default function HomePage({
             const dimmedInCoreMode = isCoreMode && !hasCore;
             const highlightedInCoreMode = isCoreMode && hasCore;
             const depthMix = getStageDepthMix(stage);
+            const moduleCode = `M${String(idx).padStart(2, '0')}`;
+            const deliverable = MODULE_DELIVERABLES[stage.id];
 
             const targetLesson =
               isCoreMode && hasCore ? coreLessons[0] : stage.lessons[0];
@@ -328,7 +388,10 @@ export default function HomePage({
                       <Icon className="w-4 h-4" />
                     </div>
                     <div className="flex items-center gap-2 text-[11px] font-mono text-fg-subtle">
-                      <span>M{stage.number} · {stage.perspectiveTag}</span>
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-well border border-line-soft font-semibold text-fg">
+                        {moduleCode}
+                      </span>
+                      <span>{stage.perspectiveTag}</span>
                       {highlightedInCoreMode && (
                         <span className="font-semibold text-warn-fg">
                           ★ {coreLessons.length}
@@ -376,8 +439,8 @@ export default function HomePage({
                   )}
                 </div>
 
-                {/* Footer: Depth Composition + Progress Bar */}
-                <div className="pt-3 border-t border-line-soft space-y-2">
+                {/* Footer: Depth Composition + Progress Bar + Concrete Deliverable */}
+                <div className="pt-3 border-t border-line-soft space-y-2.5">
                   <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-fg-subtle tabular-nums">
                     <div className="flex items-center gap-2">
                       {DEPTH_ORDER.filter((d) => depthMix[d] > 0).map((d) => {
@@ -400,6 +463,12 @@ export default function HomePage({
                       style={{ width: `${progressPct}%` }}
                     />
                   </div>
+                  {deliverable && (
+                    <div className="rounded-xl border px-3 py-2 text-[11.5px] leading-snug fg-lime-pill">
+                      <span className="font-mono font-bold">产出：</span>
+                      <span>{deliverable}</span>
+                    </div>
+                  )}
                 </div>
               </button>
             );
@@ -446,6 +515,10 @@ export default function HomePage({
           <QuickBookmarks onNavigate={onNavigate} />
         </div>
       </section>
+
+      {/* Field Guide: 04 Delivery Templates & 05 20-Item Readiness Checklist */}
+      <DeliveryTemplatesSection />
+      <ReadinessChecklistSection onOpenLesson={onOpenLesson} />
 
       {/* Z-E: Signature Apple Liquid-Glass CTA (one focal bold moment per apple-design-skill) */}
       <section
@@ -496,7 +569,9 @@ export default function HomePage({
       </section>
 
       {/* Z-E2: Compact Collapsible Internship Resume Blueprint */}
-      <ResumeBlueprintCard defaultExpanded={false} />
+      <div id="fg-resume" className="scroll-mt-20">
+        <ResumeBlueprintCard defaultExpanded={false} />
+      </div>
 
       {/* Z-F: 26-Week Apple-Green Learning Heatmap */}
       <LearningHeatmap completedCount={completedCount} />

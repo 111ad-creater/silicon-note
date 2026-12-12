@@ -25,7 +25,7 @@ import {
 } from 'lucide-react';
 import { useOwnerMode } from '../context/OwnerModeContext';
 
-const HOME_ITEM = { id: 'home', label: '首页', icon: Home };
+const HOME_ITEM = { id: 'home', label: '总览 · Field Guide', icon: Home };
 
 const PRIMARY_ITEMS = [
   { id: 'docs', label: '学习路线', icon: BookOpen, group: 'learn' },
@@ -41,9 +41,17 @@ const OVERFLOW_ITEMS = [
 ];
 
 const MOBILE_GROUPS = [
-  ['学习', PRIMARY_ITEMS.filter((i) => i.group === 'learn')],
-  ['参考', PRIMARY_ITEMS.filter((i) => i.group === 'ref')],
-  ['探索', OVERFLOW_ITEMS],
+  ['KNOWLEDGE BASE · 知识底座', [
+    { id: 'docs', label: '学习路线 (69课)', icon: BookOpen },
+    { id: 'glossary', label: '术语词典', icon: BookMarked },
+    { id: 'radar', label: 'AI 雷达', icon: Radio },
+    { id: 'campus', label: '校内课程', icon: GraduationCap },
+  ]],
+  ['BUILD & SHIP · 实战与交付', [
+    { id: 'lab', label: '交互实验室', icon: FlaskConical },
+    { id: 'benchmarks', label: '实战训练营', icon: Activity },
+    { id: 'resources', label: '好站与开源库', icon: Bookmark },
+  ]],
 ];
 
 function MoreMenu({ items, activePage, onNavigate, onOpenBackup }) {
@@ -98,7 +106,7 @@ function MoreMenu({ items, activePage, onNavigate, onOpenBackup }) {
           role="menu"
           className="absolute left-0 top-[calc(100%-4px)] z-[55] w-60 sn-menu"
         >
-          <div className="sn-menu-label">探索</div>
+          <div className="sn-menu-label">知识底座 · 扩展</div>
           {items.map((it) => {
             const Icon = it.icon;
             const selected = activePage === it.id;
@@ -129,7 +137,7 @@ function MoreMenu({ items, activePage, onNavigate, onOpenBackup }) {
           })}
 
           <div className="my-1 h-px bg-line-soft" />
-          <div className="sn-menu-label">数据</div>
+          <div className="sn-menu-label">数据与交付</div>
           <button
             type="button"
             role="menuitem"
@@ -399,12 +407,15 @@ export default function Navbar({
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div className="lg:hidden border-t border-line/70 sn-glass-modal max-h-[calc(100vh-3.5rem)] overflow-y-auto px-4 pt-3 pb-4 space-y-4 animate-fade-in-up">
-          <MobileNavTile
-            item={HOME_ITEM}
-            wide
-            active={!portfolioMode && activePage === 'home'}
-            onClick={() => handleNav('home')}
-          />
+          <div className="space-y-1.5">
+            <div className="sn-eyebrow text-fg-subtle px-1">START HERE · 起点</div>
+            <MobileNavTile
+              item={HOME_ITEM}
+              wide
+              active={!portfolioMode && activePage === 'home'}
+              onClick={() => handleNav('home')}
+            />
+          </div>
 
           {MOBILE_GROUPS.map(([title, list]) => (
             <div key={title} className="space-y-1.5">

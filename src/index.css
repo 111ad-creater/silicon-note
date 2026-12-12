@@ -4,20 +4,20 @@
 
 @layer base {
   :root {
-    /* Apple Liquid Glass & HIG Light Mode (exact tokens.css ramp) */
-    --sn-canvas: 245 245 247;        /* #F5F5F7 cool grey-white ground */
-    --sn-surface: 255 255 255;       /* #FFFFFF crisp content panel */
-    --sn-surface-2: 239 239 244;     /* #EFEFF4 grouped secondary fill */
-    --sn-raised: 255 255 255;        /* active segment pill & popovers */
-    --sn-well: 245 245 247;          /* #F5F5F7 inset well */
-    --sn-hover: 251 251 253;         /* #FBFBFD row hover tint */
-    --sn-line-soft: 235 235 240;     /* subtle hairline divider */
-    --sn-line: 226 226 232;          /* control border */
-    --sn-line-strong: 210 210 215;   /* #D2D2D7 faint / hover border */
-    --sn-fg: 29 29 31;               /* #1D1D1F Apple Near-Black */
-    --sn-fg-body: 66 66 69;          /* #424245 Apple long-form body */
-    --sn-fg-muted: 110 110 115;      /* #6E6E73 Apple secondary / summary */
-    --sn-fg-subtle: 134 134 139;     /* #86868B Apple tertiary / caption */
+    /* Warm Rice-Paper Light Mode (eye-friendly editorial paper ramp) */
+    --sn-canvas: 243 239 229;        /* #F3EFE5 暖米纸底色 */
+    --sn-surface: 250 247 240;       /* #FAF7F0 柔象牙卡片，消除纯白 #FFF 眩光 */
+    --sn-surface-2: 235 230 218;     /* #EBE6DA 暖亚麻次级填充 */
+    --sn-raised: 252 250 244;        /* #FCFAF4 active segment pill & popovers */
+    --sn-well: 239 234 223;          /* #EFEADF 暖凹槽底 */
+    --sn-hover: 246 242 233;         /* #F6F2E9 row hover tint */
+    --sn-line-soft: 226 220 207;     /* subtle hairline divider */
+    --sn-line: 215 208 193;          /* control border */
+    --sn-line-strong: 196 188 171;   /* faint / hover border */
+    --sn-fg: 34 32 28;               /* #22201C 暖炭黑墨水 */
+    --sn-fg-body: 66 63 56;          /* warm long-form body */
+    --sn-fg-muted: 108 103 93;       /* warm secondary / summary */
+    --sn-fg-subtle: 132 126 114;     /* warm tertiary / caption */
 
     /* Apple System Accents */
     --sn-accent: 0 113 227;          --sn-accent-fg: 0 102 204;     /* #0071E3 / #0066CC */
@@ -43,23 +43,23 @@
     --r-hero: 26px;
 
     /* Two-Layer Apple Shadows (never one hard drop shadow) */
-    --sn-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.05);
+    --sn-shadow-card: 0 1px 2px rgba(42, 36, 24, 0.05), 0 8px 24px rgba(42, 36, 24, 0.05);
     --sn-shadow-panel: 0 1px 3px rgba(0, 0, 0, 0.05), 0 14px 40px rgba(0, 0, 0, 0.05);
     --sn-shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.06), 0 14px 34px rgba(0, 0, 0, 0.10);
     --sn-shadow-cta: 0 20px 54px rgba(0, 113, 227, 0.24);
     --sn-shadow-pop: 0 2px 8px rgba(0, 0, 0, 0.10), 0 30px 80px rgba(0, 0, 0, 0.24);
 
-    --sn-hairline: rgba(0, 0, 0, 0.07);
-    --sn-glass-bg: rgba(245, 245, 247, 0.72);
-    --sn-glass-modal-bg: rgba(255, 255, 255, 0.84);
-    --sn-glass-rim: inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+    --sn-hairline: rgba(48, 40, 24, 0.09);
+    --sn-glass-bg: rgba(243, 239, 229, 0.84);
+    --sn-glass-modal-bg: rgba(250, 247, 240, 0.92);
+    --sn-glass-rim: inset 0 1px 0 0 rgba(255, 252, 245, 0.72);
     --grad-cta: linear-gradient(135deg, #0071e3 0%, #5e5ce6 100%);
     --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
     --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 
     --sn-grid: 29 29 31;  --sn-grid-alpha: 0.025;
     --sn-glow: 0 113 227; --sn-glow-alpha: 0.045;
-    --sn-thumb-ring: 255 255 255;
+    --sn-thumb-ring: 250 247 240;
     --bg-grid-color: rgba(29, 29, 31, 0.03);
     color-scheme: light;
   }
@@ -262,6 +262,52 @@
 
   .sn-row { @apply group relative flex items-start gap-3 px-4 py-3.5 transition-colors hover:bg-surface-2/50 focus-within:bg-surface-2/50; }
   .sn-reveal { @apply transition-opacity [@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100; }
+
+  /* Field Guide Editorial Accents (Light: ink-black pill + lime highlight; Dark: paper-white pill + dark-safe lime) */
+  .fg-pill-active {
+    background-color: #111318;
+    color: #ffffff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+  }
+  .dark .fg-pill-active {
+    background-color: #f5f5f7;
+    color: #0a0a0c;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  }
+
+  .fg-lime-pill {
+    background-color: #e8f2c8;
+    color: #22340b;
+    border-color: #c3d982;
+  }
+  .dark .fg-lime-pill {
+    background-color: rgba(30, 46, 14, 0.9);
+    color: #d9f99d;
+    border-color: rgba(132, 204, 22, 0.38);
+  }
+
+  .fg-lime-card {
+    background-color: #e8f2c8;
+    color: #22340b;
+    border: 1px solid #c3d982;
+  }
+  .dark .fg-lime-card {
+    background-color: rgba(27, 43, 13, 0.88);
+    color: #ecfccb;
+    border: 1px solid rgba(132, 204, 22, 0.34);
+  }
+
+  .fg-sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--sn-fg-subtle) / 0.25) transparent;
+  }
+  .fg-sidebar-scroll::-webkit-scrollbar {
+    width: 4px;
+  }
+  .fg-sidebar-scroll::-webkit-scrollbar-thumb {
+    background: rgb(var(--sn-fg-subtle) / 0.25);
+    border-radius: 999px;
+  }
 }
 
 @layer utilities {
