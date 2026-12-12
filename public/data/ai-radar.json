@@ -1,79 +1,86 @@
 {
-  "updated_at": "2026-12-12 09:35 (UTC+8)",
+  "updated_at": "2026-12-12 16:17 (UTC+8)",
   "retention_days": 90,
-  "total_count": 34,
+  "total_count": 37,
   "items": [
     {
       "id": "radar-20261212-d5c82f4c",
       "category": "ai_science",
-      "verification": "official",
-      "title_zh": "MIT通过机器验证证明材料超音速断裂命题",
-      "summary_zh": "麻省理工学院科研团队宣布完成一项机器形式化验证的数学证明，证实材料可以在超音速状态下发生断裂。该证明完全建立在微观纯原子性第一性原理之上，完全摆脱了宏观连续介质力学的近似假设。",
-      "original_en": "We have a machine-verified mathematical proof that materials can break at supersonic speeds - starting from purely atomistic principles, with no continuum assumptions.",
+      "verification": "unverified",
+      "title_zh": "基于纯原子学原理证明材料超音速断裂的机器验证研究",
+      "summary_zh": "科研人员在社媒披露，已实现从纯原子学原理出发、无连续介质假设的材料超音速断裂数学证明，并通过了机器验证。该突破有待后续正式论文及同行评议验证。",
+      "original_en": "We have a machine-verified mathematical proof that materials can break at supersonic speeds starting from purely atomistic principles.",
       "source_platform": "X (Twitter)",
       "author_handle": "@ProfBuehlerMIT",
       "image_url": "",
       "source_url": "https://x.com/ProfBuehlerMIT/status/2131487101304922183",
       "published_at": "2026-12-12 04:31",
       "tags": [
-        "形式化验证",
-        "计算物理",
-        "材料力学",
-        "科学智能"
+        "AI Science",
+        "Materials Science",
+        "Supersonic Fracture",
+        "Machine Proof"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-12 09:35"
+      "collected_at": "2026-12-12 16:17"
     },
     {
       "id": "radar-20261211-acd45127",
       "category": "model_release",
       "verification": "unverified",
-      "title_zh": "LLM全维指标统计平台上线多款新型号参数",
-      "summary_zh": "大模型综合统计平台更新了超百款主流语言模型的性能、上下文窗口、价格及吞吐量数据。最新收录的Grok-4 Fast Reasoning和DeepSeek-V3.2等模型为开发者提供了更丰富的量化选型依据。",
-      "original_en": "The most prominent class today are large language models (LLM models) like GPT, Claude, Gemini, Llama, Qwen, and DeepSeek — they predict the next token of text",
+      "title_zh": "DeepSeek-V3.2 非思考版性能与价格解析",
+      "summary_zh": "DeepSeek-V3.2 非思考版拥有 685B 参数量以及 131k 上下文支持，API 输入价格为 0.29 美元每百万 Token。其具体的推理效率与吞吐表现目前处于第三方平台的监测阶段。",
+      "original_en": "DeepSeek-V3.2 Non-thinking version comes with 685B parameters and a 131k context window.",
       "source_platform": "Tech Media",
-      "author_handle": "@LLM-Stats",
+      "author_handle": "@LLM Stats",
       "image_url": "https://llm-stats.com/og/main.png",
       "source_url": "https://llm-stats.com/ai-models?page=5",
       "published_at": "2026-12-11 09:00",
       "tags": [
-        "大模型参数",
-        "性能评测",
-        "推理优化"
+        "DeepSeek",
+        "Open Weights",
+        "LLM Benchmark"
       ],
-      "model_spec": null,
-      "collected_at": "2026-12-11 16:17"
+      "model_spec": {
+        "is_open_weight": true,
+        "hf_repo": "",
+        "params_summary": "685B",
+        "context_window": "131k",
+        "api_pricing": "$0.29 per million tokens",
+        "highlights": "Large parameter open weights model providing balance between capacity and cost."
+      },
+      "collected_at": "2026-12-12 16:17"
     },
     {
       "id": "radar-20261211-153e631c",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "NVIDIA全面量产Vera Rubin平台与NVL72机架",
-      "summary_zh": "NVIDIA在GTC 2026上宣布七芯片架构的Vera Rubin AI平台进入全面量产阶段。该平台涵盖Vera Rubin NVL72机架，并集成了Groq 3 LPU推理机架，旨在提供更极致的超大规模大模型计算与推理吞吐能力。",
-      "original_en": "NVIDIA announced full production across its seven-chip Vera Rubin platform—including Vera Rubin NVL72 racks and integrated Groq 3 LPU inference racks.",
-      "source_platform": "Tech Media",
-      "author_handle": "@SiliconFlock",
+      "title_zh": "英伟达七芯片 Vera Rubin AI 平台进入全面量产",
+      "summary_zh": "英伟达在 GTC 2026 上宣布其七芯片 Vera Rubin 平台（包含 Vera Rubin NVL72 机架及 Groq 3 LPU 推理机架）正式进入全面量产阶段，大幅提升数据中心 AI 推理密度。",
+      "original_en": "At GTC 2026, NVIDIA announced full production across its seven-chip Vera Rubin platform including integrated Groq 3 LPU inference racks.",
+      "source_platform": "Official Blog",
+      "author_handle": "@Silicon Flock",
       "image_url": "https://siliconflock.com/og.png",
       "source_url": "https://siliconflock.com/articles",
       "published_at": "2026-12-11 04:00",
       "tags": [
         "NVIDIA",
         "Vera Rubin",
-        "NVL72",
-        "AI芯片"
+        "AI Chip",
+        "Hardware Production"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-12 09:35"
+      "collected_at": "2026-12-12 16:17"
     },
     {
       "id": "radar-20261211-ddb81a07",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "vLLM与SGLang及TensorRT评测基准揭晓",
-      "summary_zh": "针对H100 SXM FP8下的Llama-3.1-8B推理测试表明，SGLang 0.5依托RadixAttention在2k前缀命中下取得4.1倍加速。TensorRT-LLM 1.3在投机解码上提供最高1.9倍吞吐增益，而KV缓存开销各框架已压低至2%至4%区间。",
-      "original_en": "Prefix-cache hit speedup (reuse 2k-token prefix): 1.9x for vLLM 0.11, 2.4x for TensorRT-LLM 1.3, and 4.1x for SGLang 0.5 (RadixAttention, longest-match).",
+      "title_zh": "vLLM 与 SGLang 等推理引擎的吞吐及缓存评测",
+      "summary_zh": "DEV 社区发布了针对 vLLM 0.11、TensorRT-LLM 1.3 及 SGLang 0.5 在 H100 SXM 上的吞吐与 KV 缓存性能对比矩阵。测试表明 SGLang 凭借 RadixAttention 实现了更高的前缀缓存命中加速比。",
+      "original_en": "Comparing serving throughput, KV-cache overhead, and speculative decoding gains across vLLM, TensorRT-LLM, and SGLang on H100.",
       "source_platform": "Tech Media",
-      "author_handle": "@DEVCommunity",
+      "author_handle": "@DEV Community",
       "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fq8n114lfwjcg2rdl2lys.png",
       "source_url": "https://dev.to/grfdsasdvef/vllm-vs-tensorrt-llm-vs-sglang-serving-throughput-kv-cache-paging-speculative-decoding-35op",
       "published_at": "2026-12-11 00:16",
@@ -81,31 +88,51 @@
         "vLLM",
         "SGLang",
         "TensorRT-LLM",
-        "推理优化"
+        "Inference Optimization"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-12 09:35"
+      "collected_at": "2026-12-12 16:17"
     },
     {
       "id": "radar-20261210-0835f3cc",
       "category": "ai_science",
       "verification": "preprint",
-      "title_zh": "从认识论视角重构AI在科学理解中的角色",
-      "summary_zh": "最新arXiv论文深入探讨了AI作为认识论增强工具在自然科学中的演化路径。文章从1956年逻辑理论家与DENDRAL系统切入，系统化论证了自动化符号推理与深度学习模型在凝练定量及定性物理定律中的认识论价值。",
-      "original_en": "Three years after the 'first numerical experiment' the term artificial intelligence was coined and a first attempt was made to use automated reasoning to prove mathematical theorems through the Logic Theorist system.",
+      "title_zh": "探讨人工智能作为认知增强器在科学理解中的角色",
+      "summary_zh": "arXiv 最新论文系统梳理了从早期符号推理到深度学习时代，AI 在科学研究中作为认知增强器（Epistemic enhancers）的历史渊源及寻找定量与定性物理规律的作用机制。",
+      "original_en": "This paper explores the evolution of AI as an epistemic enhancer and its role in scientific understanding across simulation and automated reasoning.",
       "source_platform": "arXiv",
-      "author_handle": "@arXiv_org",
+      "author_handle": "@arXiv",
       "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
       "source_url": "https://arxiv.org/html/2612.15328v1",
       "published_at": "2026-12-10 15:00",
       "tags": [
-        "AI4Science",
-        "认识论",
-        "自动推理",
-        "预印本"
+        "AI Science",
+        "Scientific Discovery",
+        "Epistemology"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-12 09:35"
+      "collected_at": "2026-12-12 16:17"
+    },
+    {
+      "id": "radar-20261210-e616124b",
+      "category": "ai_science",
+      "verification": "preprint",
+      "title_zh": "Google Research 预印本宣称基于 Lean 4 验证对称 q 稳定性猜想",
+      "summary_zh": "Google Research 提交预印本称，利用 Lean 4 形式化验证了布尔函数在特定区间的对称 q 稳定性猜想。虽然社媒流传 Gemini 4 参与生成超大规模验证证明，但学术论文本身未做此宣称。",
+      "original_en": "A Google Research preprint claims a complete, machine-checked proof of the symmetric q-stability conjecture verified in Lean 4.",
+      "source_platform": "arXiv",
+      "author_handle": "@ExplainX Blog",
+      "image_url": "https://explainx.ai/images/blog-library/fact-check-magnifier.webp",
+      "source_url": "https://explainx.ai/blog/google-research-q-stability-conjecture-lean-proof-gemini-4-1-78-billion-lines-claimed-vs-verified-december-2026",
+      "published_at": "2026-12-10 08:00",
+      "tags": [
+        "AI Science",
+        "Lean 4",
+        "Formal Verification",
+        "Mathematics"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-12 16:17"
     },
     {
       "id": "radar-20261210-d849bbea",
@@ -166,6 +193,26 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-11 16:17"
+    },
+    {
+      "id": "radar-20261209-e87b3c22",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "GitHub Copilot Free 快速上手与免费体验指南",
+      "summary_zh": "GitHub Copilot Free 为开发者提供了便捷的零门槛集成方案，用户直接通过 GitHub 账号登录即可快速体验基础的 AI 代码补全与辅助开发福利。",
+      "original_en": "GitHub Copilot Free provides the easiest way to try an AI coding assistant by signing in with a GitHub account.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Emergent",
+      "image_url": "https://cdn.prod.website-files.com/6a0f028de6df6a6fd88c3f89/6b1956d09a242ab9362207ad_AIpPl2DZfMPHWqBMHi7tNIZpoQJqyWp2fC0gzTnBdcLORAhhVpy_wyYkKRxVa0tZ5yDEp1FkT3iErW4Ot8GC0VW3veZkw_9Mbmhw7QeNYXDtZuq72io9LibxmAaYJaffHxe_1oJRd_T35Stms4z-cPwkRIQoB-0ViuT_yIWqxBOhoZUfyNtdbek%3Ds2048.png",
+      "source_url": "https://emergent.sh/learn/best-free-ai-coding-agents",
+      "published_at": "2026-12-09 08:00",
+      "tags": [
+        "Freebie",
+        "GitHub Copilot",
+        "Developer Tool"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-12 16:17"
     },
     {
       "id": "radar-20261209-754c6dfe",
@@ -317,21 +364,49 @@
       "id": "radar-20261207-e5413e7f",
       "category": "model_release",
       "verification": "unverified",
-      "title_zh": "12月主流大模型编程基准与成本排行分析",
-      "summary_zh": "行业报告对当前15款主流AI大模型在Terminal-Bench和SWE-bench等编程基准上的表现及任务成本进行了综合排名。分析显示，不同厂商在代码生成效率与价格之间存在显著差异。开发者可借此评估各模型在实际工程中的性价比。",
-      "original_en": "Best AI Model for Coding (Best LLM for Coding), December 2026: 15 Models Ranked by Benchmarks and Cost per Task",
+      "title_zh": "DeepSeek V4.1 Flash 编程与基准评测",
+      "summary_zh": "行业报告汇总了 DeepSeek V4.1 Flash 在终端基准与编码任务中的开放权重表现，其输入成本相比传统模型具有显著优势。由于缺乏官方完整技术白皮书，其综合推理能力仍待进一步独立复核。",
+      "original_en": "DeepSeek V4.1 Flash open weights ranked strong in coding benchmarks with significantly lower operational costs compared to closed alternatives.",
       "source_platform": "Tech Media",
       "author_handle": "@MorphLLM",
       "image_url": "",
       "source_url": "https://www.morphllm.com/best-ai-model-for-coding",
       "published_at": "2026-12-07 08:00",
       "tags": [
-        "模型评测",
-        "大模型",
-        "编程辅助"
+        "DeepSeek",
+        "Model Release",
+        "Coding LLM"
+      ],
+      "model_spec": {
+        "is_open_weight": true,
+        "hf_repo": "",
+        "params_summary": "Unknown",
+        "context_window": "128k",
+        "api_pricing": "$0.30 per million tokens",
+        "highlights": "Open weights model optimized for coding tasks with high cost-efficiency."
+      },
+      "collected_at": "2026-12-12 16:17"
+    },
+    {
+      "id": "radar-20261207-d6bbe452",
+      "category": "ai_science",
+      "verification": "unverified",
+      "title_zh": "OpenAI 推进光滑四维庞加莱猜想反例的形式化验证",
+      "summary_zh": "围绕 OpenAI 相关数学反例的工作引发数学界关注。Nature 报道称多位数学家正对该形式化证明的细节与 Khovanov 同调论的应用展开独立审查与同行复核。",
+      "original_en": "Mathematicians at Hamburg and Stanford are examining the details of the formal proof related to the smooth 4D Poincaré conjecture counterexample.",
+      "source_platform": "Nature",
+      "author_handle": "@XenoSpectrum",
+      "image_url": "https://media.xenospectrum.com/openai_4d_smooth_poincare_conjecture_counterexample_e7ae22349e.webp",
+      "source_url": "https://xenospectrum.com/en/openai-smooth-poincare-lean-proof",
+      "published_at": "2026-12-07 05:44",
+      "tags": [
+        "AI Science",
+        "Poincare Conjecture",
+        "Topology",
+        "Lean Proof"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-11 16:17"
+      "collected_at": "2026-12-12 16:17"
     },
     {
       "id": "radar-20261207-729bfe2c",
