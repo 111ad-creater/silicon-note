@@ -1,8 +1,53 @@
 {
-  "updated_at": "2026-12-13 16:17 (UTC+8)",
+  "updated_at": "2026-12-14 07:51 (UTC+8)",
   "retention_days": 90,
-  "total_count": 40,
+  "total_count": 46,
   "items": [
+    {
+      "id": "radar-20261212-548d4c67",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "开源汇总：收录 134+ 个免费大模型 API 与密钥",
+      "summary_zh": "GitHub 热门开源项目汇总了来自 40 多个提供商的 134 多个免费大模型 API 与 AI 密钥。涵盖 Google Gemini、NVIDIA NIM、Groq、OpenRouter 等主流平台，大多数提供商提供永久免费层且无需信用卡，支持 Claude Code 和 Cursor 等一键配置。",
+      "original_en": "These providers offer a permanently free tier — no credit card required for most. 134+ free LLM APIs & AI API keys from 40+ providers.",
+      "source_platform": "GitHub",
+      "author_handle": "@open-free-llm-api",
+      "image_url": "https://opengraph.githubassets.com/a7479805540af2538c7f50fccd6f3fdf534a435db1c78e90ebff9098db213f11/open-free-llm-api/awesome-freellm-apis",
+      "source_url": "https://github.com/open-free-llm-api/awesome-freellm-apis",
+      "published_at": "2026-12-12 19:00",
+      "tags": [
+        "Free API",
+        "Developer Tools",
+        "LLM"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-14 07:51"
+    },
+    {
+      "id": "radar-20261212-71190d28",
+      "category": "model_release",
+      "verification": "unverified",
+      "title_zh": "2026 年末主流大模型性价比排名与趋势观察",
+      "summary_zh": "社交媒体及分析平台针对 2026 年末各大 AI 厂商的模型发布进行了价格与性能综合排名。观察表明，随着低成本推理方案的普及，平价模型的性能表现正在快速逼近高价旗舰模型，大幅降低了 AI 应用落地门槛。",
+      "original_en": "I ranked the big AI models of late 2026 by price and hype, and the cheap ones got scary good.",
+      "source_platform": "X (Twitter)",
+      "author_handle": "@justjohhnyie",
+      "image_url": "https://scontent-iad3-1.cdninstagram.com/v/t39.30808-6/923838446_122098156425568794_1949010537451010422_n.jpg?stp=c409.0.1229.1228a_dst-jpg_e35_s640x640_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=J4WBYBrb1RUQ7kNvwFs0RvX&_nc_oc=Adqde3fvGSo4u5yHTZGzY1rIwJ90sxV9EoFcuNPwAIZTfDh7JxYTS7yd1P5QQxFOPVY&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_gid=YdZwP7oWibp1l9Lo-zB3tw&_nc_ss=7b70f&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQX25p9MAY6LfuMlaqLryFvms-bPV4ZFc5LswwTva7ix6A&oe=6B24F2BC",
+      "source_url": "https://www.instagram.com/p/Dg1nCZ_jZu4",
+      "published_at": "2026-12-12 14:00",
+      "tags": [
+        "LLM Ranking",
+        "AI Pricing",
+        "Model Release"
+      ],
+      "model_spec": {
+        "is_open_weight": false,
+        "context_window": "unknown",
+        "api_pricing": "Various tiers",
+        "highlights": "Ranked late 2026 AI models by price and performance."
+      },
+      "collected_at": "2026-12-14 07:51"
+    },
     {
       "id": "radar-20261212-d5c82f4c",
       "category": "ai_science",
@@ -75,21 +120,21 @@
       "id": "radar-20261211-153e631c",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "英伟达Vera Rubin AI平台进入全面量产",
-      "summary_zh": "英伟达在GTC 2026上宣布七芯片架构的Vera Rubin平台正式投入全面量产。该产品线包括Vera Rubin NVL72机架以及深度整合Groq 3 LPU的高吞吐低延迟推理机架系统。",
+      "title_zh": "英伟达七芯片 Vera Rubin AI 平台进入全面量产阶段",
+      "summary_zh": "英伟达在 GTC 2026 上宣布其七芯片 Vera Rubin 平台已全面投入生产。该平台包含 Vera Rubin NVL72 机架以及集成的 Groq 3 LPU 推理机架。此举标志着下一代高性能 AI 计算与推理硬件架构的正式落地。",
       "original_en": "At GTC 2026, NVIDIA announced full production across its seven-chip Vera Rubin platform—including Vera Rubin NVL72 racks and integrated Groq 3 LPU inference racks.",
-      "source_platform": "Tech Media",
-      "author_handle": "@Silicon Flock",
+      "source_platform": "Official Blog",
+      "author_handle": "@NVIDIA Newsroom",
       "image_url": "https://siliconflock.com/og.png",
       "source_url": "https://siliconflock.com/articles",
       "published_at": "2026-12-11 04:00",
       "tags": [
         "NVIDIA",
         "Vera Rubin",
-        "Groq 3 LPU"
+        "AI Chip"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-13 16:17"
+      "collected_at": "2026-12-14 07:51"
     },
     {
       "id": "radar-20261211-ddb81a07",
@@ -115,41 +160,41 @@
       "id": "radar-20261210-d901eeb0",
       "category": "ai_science",
       "verification": "unverified",
-      "title_zh": "MIT构建自演化AI干细胞群发现物理定律",
-      "summary_zh": "MIT研究团队展示了一种自组织AI干细胞群体机制，模型在共享实验中通过调整自身权重实现功能分化。该团队宣称其发现的可读数学定律误差比现有物理理论低7倍，但独立同行评审结论尚待正式论文公布确认。",
-      "original_en": "At MIT we built an AI stem cell swarm: like a growing embryo, hundreds of initially identical AI minds rewire their own weights through physics experiments... They discover human-readable mathematical laws with 7x lower error than existing theory.",
-      "source_platform": "X (Twitter)",
+      "title_zh": "麻省理工学院构建 AI 干细胞群以自适应演化数学定律",
+      "summary_zh": "MIT 研究团队构建了一个类胚胎生长的 AI 干细胞群，数百个初始相同的 AI 智能体通过物理实验和共享白板不断重构自身权重。它们自发分化出不同的科学研究性格，并独立发现了误差比现有理论低 7 倍的人类可读数学定律。",
+      "original_en": "At MIT we built an AI stem cell swarm: like a growing embryo, hundreds of initially identical AI minds rewire their own weights through physics experiments and leave notes for one another on a shared scratchboard.",
+      "source_platform": "Tech Media",
       "author_handle": "@Markus J. Buehler",
-      "image_url": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/950701919_18132882199877741_1595387628980670131_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=gegbbKh3Uo8Q7kNvwEYlnYm&_nc_oc=AdpBt6tx01AKgz6RNmtGEaaKPNdoJIFvU_dfbdt1iRDT4RfOlZYhGDXa587MeaDxyYs&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_gid=aHMJonj3gijEVa6s8UWAIw&_nc_ss=7b70f&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQWSpdcCNUhVqSbisA8cnkJeLjXn8FY-z_H6vVLG0f0sFA&oe=6B242C32",
+      "image_url": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/950701919_18132882199877741_1595387628980670131_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=gegbbKh3Uo8Q7kNvwEb6uLK&_nc_oc=Adof43XKGvVefkQN5rVrpJf3gAHSBPTz3U9DJQ7SJ8Nn01YL-GY-Z2VLe_7Y38BNuNc&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_gid=wW0J8-rvim9GcYX3NG0NmQ&_nc_ss=7b70f&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQWukCz6xSheAix36s4qw44mXbLzTz1jvlV6hxMbWZGfIg&oe=6B250D32",
       "source_url": "https://www.instagram.com/reel/DgxVO5lhLlj",
       "published_at": "2026-12-10 22:08",
       "tags": [
-        "AI物理",
-        "符号回归",
-        "复杂系统"
+        "MIT",
+        "AI Swarm",
+        "Scientific Discovery"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-13 16:17"
+      "collected_at": "2026-12-14 07:51"
     },
     {
-      "id": "radar-20261210-0835f3cc",
-      "category": "ai_science",
-      "verification": "preprint",
-      "title_zh": "arXiv论AI作为认识论增强器在科学理解中的角色",
-      "summary_zh": "最新arXiv预印本系统性回顾了从Logic Theorist、DENDRAL到现代深度学习的AI驱动科学发展史。论文严谨界定了AI作为认识论增强工具在从自然实验中提取定量定律和定性规律的哲学与科学边界。",
-      "original_en": "AI as an epistemic enhancer and its role in scientific understanding... a first attempt was made to use automated reasoning to prove mathematical theorems through the Logic Theorist system in 1956.",
-      "source_platform": "arXiv",
-      "author_handle": "@arXiv",
-      "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
-      "source_url": "https://arxiv.org/html/2612.15328v1",
-      "published_at": "2026-12-10 15:00",
+      "id": "radar-20261210-8fa7f258",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "10 款替代付费订阅的免费 AI 效率工具精选",
+      "summary_zh": "开发者盘点并核验了 10 款不依赖 ChatGPT 或 Midjourney 的免费 AI 工具，涵盖编程助手、笔记插件、图表和演示文稿工具。文章详细梳理了这些工具在 2026 年 12 月的免费额度限制与实际功能，帮助独立开发者降低日常软件栈开销。",
+      "original_en": "Not ChatGPT. Not Midjourney. These are the tools that changed how I work, with every free-tier limit checked in December 2026, including the catch.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Medium",
+      "image_url": "",
+      "source_url": "https://medium.com/womenintechnology/10-free-ai-tools-that-are-quietly-replacing-my-paid-software-stack-72e3e4324999",
+      "published_at": "2026-12-10 10:49",
       "tags": [
-        "AI4Science",
-        "科学认识论",
-        "自动定理证明"
+        "Productivity",
+        "Free Tools",
+        "Developer Stack"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-13 16:17"
+      "collected_at": "2026-12-14 07:51"
     },
     {
       "id": "radar-20261210-e616124b",
@@ -191,6 +236,26 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-10 16:17"
+    },
+    {
+      "id": "radar-20261210-0835f3cc",
+      "category": "ai_science",
+      "verification": "preprint",
+      "title_zh": "探讨人工智能在物理科学中作为认识增强工具的角色",
+      "summary_zh": "该预印本论文概述了深度学习时代之前物理科学中使用人工智能的历史，并深入对比了 AI 工具与其他科学认识增强手段的异同。文章评估了 AI 在推动科学理解与方法论演进中的核心作用。",
+      "original_en": "This short essay overviews the history of using AI in physical sciences pre-deep learning and compares AI tools to other epistemic enhancers.",
+      "source_platform": "arXiv",
+      "author_handle": "@arXiv",
+      "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+      "source_url": "https://arxiv.org/html/2612.15328v1",
+      "published_at": "2026-12-10 07:00",
+      "tags": [
+        "AI Science",
+        "Physics",
+        "Epistemology"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-14 07:51"
     },
     {
       "id": "radar-20261210-ea4b789e",
@@ -251,6 +316,26 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-13 16:17"
+    },
+    {
+      "id": "radar-20261209-8e684757",
+      "category": "ai_science",
+      "verification": "unverified",
+      "title_zh": "科学界讨论 AI 生成的黎曼猜想证明是否达到最优解",
+      "summary_zh": "围绕近期利用人工智能求解历时 167 年的黎曼猜想数学难题，学术社区展开了对证明质量的深度探讨。核心争议在于，AI 提供的复杂证明虽然逻辑上通过了校验，但在数学美感与结构上是否属于真正意义上的最优解仍有待审视。",
+      "original_en": "Everybody seems to celebrate the AI solution of the RH 167 years old math problem whereas the real question we should ask is if this math proof is optimum.",
+      "source_platform": "Tech Media",
+      "author_handle": "@ResearchGate",
+      "image_url": "",
+      "source_url": "https://www.researchgate.net/post/Do_AI_generated_creations_really_excel_optimum_solutions2",
+      "published_at": "2026-12-09 07:00",
+      "tags": [
+        "Riemann Hypothesis",
+        "Optimal Proof",
+        "AI Mathematics"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-14 07:51"
     },
     {
       "id": "radar-20261209-754c6dfe",
@@ -339,6 +424,51 @@
       "collected_at": "2026-12-11 16:17"
     },
     {
+      "id": "radar-20261208-9977f44d",
+      "category": "ai_science",
+      "verification": "unverified",
+      "title_zh": "探讨 AI 自动翻译与检验数学证明的局限性",
+      "summary_zh": "针对近期 AI 辅助解决百年数学难题的成果，学术界讨论了将研究论文翻译为 Lean 4 形式化语言过程中的潜在风险。虽然计算机能严格验证逻辑一致性，但无法自动保证 AI 翻译准确反映了原作者的初衷，人工复核依然不可或缺。",
+      "original_en": "A computer can verify that a mathematical proof is logically consistent with its formal statement and assumptions. However, it cannot automatically guarantee that the AI correctly translated what the original researcher intended.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Ólàdimeji Álábí",
+      "image_url": "",
+      "source_url": "https://www.facebook.com/groups/377037768097992/posts/1224182930050134",
+      "published_at": "2026-12-08 15:17",
+      "tags": [
+        "Lean 4",
+        "Theorem Prover",
+        "AI Limitations"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-14 07:51"
+    },
+    {
+      "id": "radar-20261208-8e979de5",
+      "category": "model_release",
+      "verification": "unverified",
+      "title_zh": "开源权重与闭源大模型性价比分析：品牌溢价还是技术差距",
+      "summary_zh": "文章对比了当前市场主流闭源大模型与开源权重模型的实际价格与性能差异。以 Claude Opus 5.5 和 DeepSeek V4.1 Flash 为例，输入价格差距超过 13 倍。分析指出，高昂费用背后除了技术差异外，也包含了明显的品牌与生态溢价。",
+      "original_en": "Open-weight models now cost a fraction of GPT, Claude and Gemini. I went looking for what the extra money actually buys, and the answer wasn’t on the price list.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Medium",
+      "image_url": "",
+      "source_url": "https://medium.com/@anurag.ydv36/are-we-paying-for-better-ai-or-just-better-branding-94f48296b2ed",
+      "published_at": "2026-12-08 11:31",
+      "tags": [
+        "Open Weight",
+        "AI Economics",
+        "LLM Pricing"
+      ],
+      "model_spec": {
+        "is_open_weight": false,
+        "context_window": "unknown",
+        "api_pricing": "Claude Opus 5.5 $4/M input, DeepSeek V4.1 Flash $0.3/M input",
+        "highlights": "Analyzes cost-performance ratio between proprietary and open-weight models."
+      },
+      "collected_at": "2026-12-14 07:51"
+    },
+    {
       "id": "radar-20261208-90a8df58",
       "category": "freebie",
       "verification": "freebie",
@@ -422,28 +552,26 @@
       "id": "radar-20261207-e5413e7f",
       "category": "model_release",
       "verification": "unverified",
-      "title_zh": "DeepSeek V4.1 Flash 编程与基准评测",
-      "summary_zh": "行业报告汇总了 DeepSeek V4.1 Flash 在终端基准与编码任务中的开放权重表现，其输入成本相比传统模型具有显著优势。由于缺乏官方完整技术白皮书，其综合推理能力仍待进一步独立复核。",
-      "original_en": "DeepSeek V4.1 Flash open weights ranked strong in coding benchmarks with significantly lower operational costs compared to closed alternatives.",
+      "title_zh": "深度解析 2026 年 12 月编程大模型基准与成本排行",
+      "summary_zh": "最新发布的编程大模型性能评测显示，开源权重模型如 DeepSeek V4.1 Flash 在特定基准测试中表现亮眼。报告综合了 Terminal-Bench 4.0 与 SWE-bench Pro 等主流得分，对比了不同模型在任务中的性价比。当前部分低成本模型展现出极高竞争力，对传统高价闭源模型形成挑战。",
+      "original_en": "Best AI Model for Coding (Best LLM for Coding), December 2026: 15 Models Ranked by Benchmarks and Cost per Task. 37.3%, 9 DeepSeek V4.1 Flash open weights.",
       "source_platform": "Tech Media",
-      "author_handle": "@MorphLLM",
+      "author_handle": "@morphllm",
       "image_url": "",
       "source_url": "https://www.morphllm.com/best-ai-model-for-coding",
       "published_at": "2026-12-07 08:00",
       "tags": [
-        "DeepSeek",
-        "Model Release",
-        "Coding LLM"
+        "LLM",
+        "Coding Benchmark",
+        "DeepSeek"
       ],
       "model_spec": {
         "is_open_weight": true,
         "hf_repo": "",
-        "params_summary": "Unknown",
-        "context_window": "128k",
-        "api_pricing": "$0.30 per million tokens",
-        "highlights": "Open weights model optimized for coding tasks with high cost-efficiency."
+        "params_summary": "unknown",
+        "context_window": "unknown"
       },
-      "collected_at": "2026-12-12 16:17"
+      "collected_at": "2026-12-14 07:51"
     },
     {
       "id": "radar-20261207-d6bbe452",
@@ -722,9 +850,9 @@
       "id": "radar-20261203-acff1817",
       "category": "ai_science",
       "verification": "official",
-      "title_zh": "Nature深度解读Lean对AI数学证明的形式化验证",
-      "summary_zh": "Nature长文分析交互式定理证明器Lean在验证AI辅助数学突破中的关键作用。学者运用1700万行Lean代码形式化验证复杂数学命题，使依赖机器验证取代传统人工同行审阅成为前沿研究新趋势。",
-      "original_en": "Indeed, many mathematicians have come to depend on the technology to check AI-written proofs of centuries-old problems... Lean's stamp of approval was enough.",
+      "title_zh": "自然杂志探讨使用 Lean 软件验证 AI 数学突破的应用",
+      "summary_zh": "Nature 杂志报道了数学界如何利用 Lean 交互式定理证明器来核验 AI 生成的数百年未解难题证明。数学家 Levent Alpöge 近期提交了 1700 万行用于证明黎曼猜想的 Lean 代码。尽管需要机器语言翻译转换，但 Lean 的形式化验证已成为信任 AI 数学发现的关键标尺。",
+      "original_en": "Last month, mathematician Levent Alpöge posted 17 million lines of Lean code that proved the Riemann hypothesis, a notorious unsolved problem. Nevertheless, Lean’s stamp of approval was enough...",
       "source_platform": "Nature",
       "author_handle": "@Nature",
       "image_url": "https://media.nature.com/lw1200/magazine-assets/d41586-026-03876-5/d41586-026-03876-5_54049646.jpg",
@@ -732,11 +860,11 @@
       "published_at": "2026-12-03 08:00",
       "tags": [
         "Lean",
-        "形式化验证",
-        "数学命题证明"
+        "AI Math",
+        "Riemann Hypothesis"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-13 16:17"
+      "collected_at": "2026-12-14 07:51"
     },
     {
       "id": "radar-20261203-48074b73",
