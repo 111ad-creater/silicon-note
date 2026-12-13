@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-12 16:17 (UTC+8)",
+  "updated_at": "2026-12-13 08:12 (UTC+8)",
   "retention_days": 90,
-  "total_count": 37,
+  "total_count": 38,
   "items": [
     {
       "id": "radar-20261212-d5c82f4c",
@@ -55,63 +55,85 @@
       "id": "radar-20261211-153e631c",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "英伟达七芯片 Vera Rubin AI 平台进入全面量产",
-      "summary_zh": "英伟达在 GTC 2026 上宣布其七芯片 Vera Rubin 平台（包含 Vera Rubin NVL72 机架及 Groq 3 LPU 推理机架）正式进入全面量产阶段，大幅提升数据中心 AI 推理密度。",
-      "original_en": "At GTC 2026, NVIDIA announced full production across its seven-chip Vera Rubin platform including integrated Groq 3 LPU inference racks.",
-      "source_platform": "Official Blog",
+      "title_zh": "英伟达Vera Rubin架构与Groq3机柜进入量产",
+      "summary_zh": "英伟达在GTC宣布Vera Rubin七芯片AI计算平台正式投入全面量产阶段。量产方案涵盖NVL72整机柜以及深度集成Groq 3 LPU的高密推理机柜，大幅强化万卡超算集群的超低时延推理输出能力。",
+      "original_en": "At GTC 2026, NVIDIA announced full production across its seven-chip Vera Rubin platform—including Vera Rubin NVL72 racks and integrated Groq 3 LPU inference racks.",
+      "source_platform": "Tech Media",
       "author_handle": "@Silicon Flock",
       "image_url": "https://siliconflock.com/og.png",
       "source_url": "https://siliconflock.com/articles",
       "published_at": "2026-12-11 04:00",
       "tags": [
         "NVIDIA",
-        "Vera Rubin",
-        "AI Chip",
-        "Hardware Production"
+        "Rubin架构",
+        "Groq3",
+        "AI算力"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-12 16:17"
+      "collected_at": "2026-12-13 08:12"
     },
     {
       "id": "radar-20261211-ddb81a07",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "vLLM 与 SGLang 等推理引擎的吞吐及缓存评测",
-      "summary_zh": "DEV 社区发布了针对 vLLM 0.11、TensorRT-LLM 1.3 及 SGLang 0.5 在 H100 SXM 上的吞吐与 KV 缓存性能对比矩阵。测试表明 SGLang 凭借 RadixAttention 实现了更高的前缀缓存命中加速比。",
-      "original_en": "Comparing serving throughput, KV-cache overhead, and speculative decoding gains across vLLM, TensorRT-LLM, and SGLang on H100.",
+      "title_zh": "大模型推理引擎横评聚焦KV缓存与投机解码",
+      "summary_zh": "在H100 SXM FP8基准评测中，SGLang通过RadixAttention实现4.1倍前缀命中加速；TensorRT-LLM 1.3以2%的KV-cache理论开销与1.9倍EAGLE-3投机解码吞吐增益在密集场景占据优势。",
+      "original_en": "Metric (H100 SXM, FP8, Llama-3.1-8B): Prefix-cache hit speedup SGLang 4.1x vs TRT-LLM 2.4x; Speculative decoding throughput gain TRT-LLM 1.9x vs vLLM 1.6x.",
       "source_platform": "Tech Media",
       "author_handle": "@DEV Community",
       "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fq8n114lfwjcg2rdl2lys.png",
       "source_url": "https://dev.to/grfdsasdvef/vllm-vs-tensorrt-llm-vs-sglang-serving-throughput-kv-cache-paging-speculative-decoding-35op",
       "published_at": "2026-12-11 00:16",
       "tags": [
+        "推理优化",
         "vLLM",
-        "SGLang",
         "TensorRT-LLM",
-        "Inference Optimization"
+        "SGLang"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-12 16:17"
+      "collected_at": "2026-12-13 08:12"
+    },
+    {
+      "id": "radar-20261210-d901eeb0",
+      "category": "ai_science",
+      "verification": "unverified",
+      "title_zh": "MIT研发物理自重塑AI干细胞群发现新定律",
+      "summary_zh": "MIT研究团队展示AI干细胞群系统，数百个初始相同的模型通过物理实验自重写权重并共享笔记。团队宣称其发现的可读数学规律误差较现有理论降低7倍，目前属于研究人员社媒单方宣称，未见独立复现论文。",
+      "original_en": "At MIT we built an AI stem cell swarm: like a growing embryo, hundreds of initially identical AI minds rewire their own weights through physics experiments. They discover human-readable mathematical laws with 7x lower error than existing theory.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Markus J. Buehler",
+      "image_url": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/950701919_18132882199877741_1595387628980670131_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=gegbbKh3Uo8Q7kNvwGVTL_G&_nc_oc=Adrqjs2MiYgNJN5qlxQWtn9quwHZiVNXDZAjNnzpF9uwKZq_OoOSeAcmkcjWNd-9fdc&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_gid=G8KPB343PIymk6RO8Xdcog&_nc_ss=7b70f&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQUdI_32vhFF9Bw8M5a8a0Eh6MidnLT6LDfaKXEsaUhDqQ&oe=6B23BBB2",
+      "source_url": "https://www.instagram.com/reel/DgxVO5lhLlj",
+      "published_at": "2026-12-10 22:08",
+      "tags": [
+        "AI干细胞",
+        "物理规律",
+        "待复现",
+        "自主学习"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-13 08:12"
     },
     {
       "id": "radar-20261210-0835f3cc",
       "category": "ai_science",
       "verification": "preprint",
-      "title_zh": "探讨人工智能作为认知增强器在科学理解中的角色",
-      "summary_zh": "arXiv 最新论文系统梳理了从早期符号推理到深度学习时代，AI 在科学研究中作为认知增强器（Epistemic enhancers）的历史渊源及寻找定量与定性物理规律的作用机制。",
-      "original_en": "This paper explores the evolution of AI as an epistemic enhancer and its role in scientific understanding across simulation and automated reasoning.",
+      "title_zh": "探讨AI作为认知增强器在科学发现中的角色",
+      "summary_zh": "arXiv预印本系统梳理从早期符号逻辑DENDRAL系统至当代深度学习的演进。研究聚焦AI在发现定量规律、定性定律及构建科学理解中的认知增强机制。",
+      "original_en": "AI as an epistemic enhancer and its role in scientific understanding. The authors of the book built four types of programs to look for quantitative or qualitative laws.",
       "source_platform": "arXiv",
       "author_handle": "@arXiv",
       "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
       "source_url": "https://arxiv.org/html/2612.15328v1",
       "published_at": "2026-12-10 15:00",
       "tags": [
-        "AI Science",
-        "Scientific Discovery",
-        "Epistemology"
+        "AI4Science",
+        "认知增强",
+        "科学哲学",
+        "arXiv"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-12 16:17"
+      "collected_at": "2026-12-13 08:12"
     },
     {
       "id": "radar-20261210-e616124b",
@@ -497,22 +519,23 @@
     {
       "id": "radar-20261205-25ada52f",
       "category": "ai_science",
-      "verification": "preprint",
-      "title_zh": "OpenAI宣称利用AI攻克庞加莱猜想",
-      "summary_zh": "OpenAI宣布利用AI技术证明了数学界的世纪难题庞加莱猜想不成立，相关成果已作为预印本论文发布在alphaXiv上。该宣称如果经同行评议独立证实，将成为继黎曼猜想和纳维-斯托克斯挑战之后AI在数学领域的又一重大突破。",
-      "original_en": "OpenAI, the AI company in San Francisco, California, announced on 4 December that it had proven the conjecture to be false. If confirmed, this proof is the closing chapter in a saga that lasted more than a century",
+      "verification": "unverified",
+      "title_zh": "OpenAI宣称通过AI证伪庞加莱猜想相关命题",
+      "summary_zh": "Nature披露OpenAI宣称其AI模型推翻了拓扑学核心命题并提出两份反例证明。目前学术界刚介入审查，尚未完成同行评审与全面形式化核验，其结论真实性仍待数学界进一步独立复核。",
+      "original_en": "OpenAI announced on 4 December that it had proven the conjecture to be false. If confirmed, this proof is the closing chapter in a saga that lasted more than a century.",
       "source_platform": "Nature",
       "author_handle": "@Nature",
       "image_url": "https://media.nature.com/lw1200/magazine-assets/d41586-026-03994-0/d41586-026-03994-0_54067394.jpg",
       "source_url": "https://www.nature.com/articles/d41586-026-03994-0",
       "published_at": "2026-12-05 08:00",
       "tags": [
-        "AI科学",
-        "数学突破",
-        "形式化验证"
+        "OpenAI",
+        "拓扑学",
+        "待同行评审",
+        "数学突破"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-11 16:17"
+      "collected_at": "2026-12-13 08:12"
     },
     {
       "id": "radar-20261205-7d3798a2",
@@ -663,9 +686,9 @@
       "id": "radar-20261203-acff1817",
       "category": "ai_science",
       "verification": "official",
-      "title_zh": "Lean系统确立为AI数学证明机器核验核心工具",
-      "summary_zh": "Nature深度解析交互式定理证明工具Lean在机器验证AI生成数学证明中的核心地位。数学家Levent Alpöge近期提交了1700万行Lean代码形式化验证相关数论猜想，Lean的逻辑自洽性检查已成为数学界接纳复杂AI证明的关键门槛。",
-      "original_en": "Many mathematicians have come to depend on the technology to check AI-written proofs of centuries-old problems. Lean's stamp of approval was enough for mathematicians to take notice.",
+      "title_zh": "Lean形式化系统赋能黎曼猜想等百年数学难题验证",
+      "summary_zh": "Nature报道Lean交互式定理证明器正成为核验AI生成数学证明的基石。数学家Levent Alpöge已通过1700万行Lean代码成功形式化验证黎曼猜想，机器的强逻辑核验有效消除了传统复杂数学推演的人工审阅盲区。",
+      "original_en": "Many mathematicians have come to depend on the technology to check AI-written proofs of centuries-old problems. Last month, mathematician Levent Alpöge posted 17 million lines of Lean code that proved the Riemann hypothesis.",
       "source_platform": "Nature",
       "author_handle": "@Nature",
       "image_url": "https://media.nature.com/lw1200/magazine-assets/d41586-026-03876-5/d41586-026-03876-5_54049646.jpg",
@@ -673,11 +696,12 @@
       "published_at": "2026-12-03 08:00",
       "tags": [
         "Lean4",
-        "定理证明",
-        "数学形式化"
+        "形式化验证",
+        "黎曼猜想",
+        "AI数学"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-10 07:29"
+      "collected_at": "2026-12-13 08:12"
     },
     {
       "id": "radar-20261203-48074b73",
