@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-13 08:12 (UTC+8)",
+  "updated_at": "2026-12-13 16:17 (UTC+8)",
   "retention_days": 90,
-  "total_count": 38,
+  "total_count": 40,
   "items": [
     {
       "id": "radar-20261212-d5c82f4c",
@@ -52,11 +52,31 @@
       "collected_at": "2026-12-12 16:17"
     },
     {
+      "id": "radar-20261211-33b33737",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "GitHub Copilot免费版提供每月2000次代码补全",
+      "summary_zh": "GitHub为开发者提供无需订阅的Copilot免费层，每月包含2000次代码自动补全调用以及轻量级AI对话辅助。这为个人独立开发者和学生群体提供了零成本接入代码辅助工具的通道。",
+      "original_en": "GitHub Copilot: best value AI coding assistant. Pricing (plans page): free gives 2,000 completions a month with limited chat and agent use.",
+      "source_platform": "Tech Media",
+      "author_handle": "@bootstrap.build",
+      "image_url": "https://bootstrap.build/images/social-media.jpg",
+      "source_url": "https://bootstrap.build/articles/best-ai-tools-for-web-app-development",
+      "published_at": "2026-12-11 08:00",
+      "tags": [
+        "GitHub Copilot",
+        "代码生成",
+        "免费福利"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-13 16:17"
+    },
+    {
       "id": "radar-20261211-153e631c",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "英伟达Vera Rubin架构与Groq3机柜进入量产",
-      "summary_zh": "英伟达在GTC宣布Vera Rubin七芯片AI计算平台正式投入全面量产阶段。量产方案涵盖NVL72整机柜以及深度集成Groq 3 LPU的高密推理机柜，大幅强化万卡超算集群的超低时延推理输出能力。",
+      "title_zh": "英伟达Vera Rubin AI平台进入全面量产",
+      "summary_zh": "英伟达在GTC 2026上宣布七芯片架构的Vera Rubin平台正式投入全面量产。该产品线包括Vera Rubin NVL72机架以及深度整合Groq 3 LPU的高吞吐低延迟推理机架系统。",
       "original_en": "At GTC 2026, NVIDIA announced full production across its seven-chip Vera Rubin platform—including Vera Rubin NVL72 racks and integrated Groq 3 LPU inference racks.",
       "source_platform": "Tech Media",
       "author_handle": "@Silicon Flock",
@@ -65,62 +85,59 @@
       "published_at": "2026-12-11 04:00",
       "tags": [
         "NVIDIA",
-        "Rubin架构",
-        "Groq3",
-        "AI算力"
+        "Vera Rubin",
+        "Groq 3 LPU"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-13 08:12"
+      "collected_at": "2026-12-13 16:17"
     },
     {
       "id": "radar-20261211-ddb81a07",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "大模型推理引擎横评聚焦KV缓存与投机解码",
-      "summary_zh": "在H100 SXM FP8基准评测中，SGLang通过RadixAttention实现4.1倍前缀命中加速；TensorRT-LLM 1.3以2%的KV-cache理论开销与1.9倍EAGLE-3投机解码吞吐增益在密集场景占据优势。",
-      "original_en": "Metric (H100 SXM, FP8, Llama-3.1-8B): Prefix-cache hit speedup SGLang 4.1x vs TRT-LLM 2.4x; Speculative decoding throughput gain TRT-LLM 1.9x vs vLLM 1.6x.",
+      "title_zh": "vLLM、TensorRT-LLM与SGLang多维度基准对比",
+      "summary_zh": "主流LLM推理框架评测显示，在H100 SXM平台运行FP8量化模型时，TensorRT-LLM 1.3的KV-Cache开销仅为理论峰值的2%。SGLang 0.5依托RadixAttention在前缀缓存重用中实现高达4.1倍的加速表现。",
+      "original_en": "KV-cache overhead vs theoretical max: TensorRT-LLM 1.3 pooled pages is ~2%, while SGLang achieved 4.1x prefix-cache hit speedup with RadixAttention.",
       "source_platform": "Tech Media",
       "author_handle": "@DEV Community",
       "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fq8n114lfwjcg2rdl2lys.png",
       "source_url": "https://dev.to/grfdsasdvef/vllm-vs-tensorrt-llm-vs-sglang-serving-throughput-kv-cache-paging-speculative-decoding-35op",
       "published_at": "2026-12-11 00:16",
       "tags": [
-        "推理优化",
-        "vLLM",
+        "推理框架",
         "TensorRT-LLM",
         "SGLang"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-13 08:12"
+      "collected_at": "2026-12-13 16:17"
     },
     {
       "id": "radar-20261210-d901eeb0",
       "category": "ai_science",
       "verification": "unverified",
-      "title_zh": "MIT研发物理自重塑AI干细胞群发现新定律",
-      "summary_zh": "MIT研究团队展示AI干细胞群系统，数百个初始相同的模型通过物理实验自重写权重并共享笔记。团队宣称其发现的可读数学规律误差较现有理论降低7倍，目前属于研究人员社媒单方宣称，未见独立复现论文。",
-      "original_en": "At MIT we built an AI stem cell swarm: like a growing embryo, hundreds of initially identical AI minds rewire their own weights through physics experiments. They discover human-readable mathematical laws with 7x lower error than existing theory.",
-      "source_platform": "Tech Media",
+      "title_zh": "MIT构建自演化AI干细胞群发现物理定律",
+      "summary_zh": "MIT研究团队展示了一种自组织AI干细胞群体机制，模型在共享实验中通过调整自身权重实现功能分化。该团队宣称其发现的可读数学定律误差比现有物理理论低7倍，但独立同行评审结论尚待正式论文公布确认。",
+      "original_en": "At MIT we built an AI stem cell swarm: like a growing embryo, hundreds of initially identical AI minds rewire their own weights through physics experiments... They discover human-readable mathematical laws with 7x lower error than existing theory.",
+      "source_platform": "X (Twitter)",
       "author_handle": "@Markus J. Buehler",
-      "image_url": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/950701919_18132882199877741_1595387628980670131_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=gegbbKh3Uo8Q7kNvwGVTL_G&_nc_oc=Adrqjs2MiYgNJN5qlxQWtn9quwHZiVNXDZAjNnzpF9uwKZq_OoOSeAcmkcjWNd-9fdc&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_gid=G8KPB343PIymk6RO8Xdcog&_nc_ss=7b70f&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQUdI_32vhFF9Bw8M5a8a0Eh6MidnLT6LDfaKXEsaUhDqQ&oe=6B23BBB2",
+      "image_url": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/950701919_18132882199877741_1595387628980670131_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=gegbbKh3Uo8Q7kNvwEYlnYm&_nc_oc=AdpBt6tx01AKgz6RNmtGEaaKPNdoJIFvU_dfbdt1iRDT4RfOlZYhGDXa587MeaDxyYs&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_gid=aHMJonj3gijEVa6s8UWAIw&_nc_ss=7b70f&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQWSpdcCNUhVqSbisA8cnkJeLjXn8FY-z_H6vVLG0f0sFA&oe=6B242C32",
       "source_url": "https://www.instagram.com/reel/DgxVO5lhLlj",
       "published_at": "2026-12-10 22:08",
       "tags": [
-        "AI干细胞",
-        "物理规律",
-        "待复现",
-        "自主学习"
+        "AI物理",
+        "符号回归",
+        "复杂系统"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-13 08:12"
+      "collected_at": "2026-12-13 16:17"
     },
     {
       "id": "radar-20261210-0835f3cc",
       "category": "ai_science",
       "verification": "preprint",
-      "title_zh": "探讨AI作为认知增强器在科学发现中的角色",
-      "summary_zh": "arXiv预印本系统梳理从早期符号逻辑DENDRAL系统至当代深度学习的演进。研究聚焦AI在发现定量规律、定性定律及构建科学理解中的认知增强机制。",
-      "original_en": "AI as an epistemic enhancer and its role in scientific understanding. The authors of the book built four types of programs to look for quantitative or qualitative laws.",
+      "title_zh": "arXiv论AI作为认识论增强器在科学理解中的角色",
+      "summary_zh": "最新arXiv预印本系统性回顾了从Logic Theorist、DENDRAL到现代深度学习的AI驱动科学发展史。论文严谨界定了AI作为认识论增强工具在从自然实验中提取定量定律和定性规律的哲学与科学边界。",
+      "original_en": "AI as an epistemic enhancer and its role in scientific understanding... a first attempt was made to use automated reasoning to prove mathematical theorems through the Logic Theorist system in 1956.",
       "source_platform": "arXiv",
       "author_handle": "@arXiv",
       "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
@@ -128,12 +145,11 @@
       "published_at": "2026-12-10 15:00",
       "tags": [
         "AI4Science",
-        "认知增强",
-        "科学哲学",
-        "arXiv"
+        "科学认识论",
+        "自动定理证明"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-13 08:12"
+      "collected_at": "2026-12-13 16:17"
     },
     {
       "id": "radar-20261210-e616124b",
@@ -220,21 +236,21 @@
       "id": "radar-20261209-e87b3c22",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "GitHub Copilot Free 快速上手与免费体验指南",
-      "summary_zh": "GitHub Copilot Free 为开发者提供了便捷的零门槛集成方案，用户直接通过 GitHub 账号登录即可快速体验基础的 AI 代码补全与辅助开发福利。",
-      "original_en": "GitHub Copilot Free provides the easiest way to try an AI coding assistant by signing in with a GitHub account.",
+      "title_zh": "Emergent推出免费AI全栈应用智能体额度",
+      "summary_zh": "智能体平台Emergent向所有注册开发者提供免绑卡免费层，每月赠送10次应用构建积分。该平台支持无代码生成完整应用并允许自由导出完整源码至本地或自有仓库。",
+      "original_en": "Emergent: Best for Non-Coders Who Want a Finished App. Free is $0 for 10 credits... They also point out that you can export the code.",
       "source_platform": "Tech Media",
-      "author_handle": "@Emergent",
+      "author_handle": "@emergent.sh",
       "image_url": "https://cdn.prod.website-files.com/6a0f028de6df6a6fd88c3f89/6b1956d09a242ab9362207ad_AIpPl2DZfMPHWqBMHi7tNIZpoQJqyWp2fC0gzTnBdcLORAhhVpy_wyYkKRxVa0tZ5yDEp1FkT3iErW4Ot8GC0VW3veZkw_9Mbmhw7QeNYXDtZuq72io9LibxmAaYJaffHxe_1oJRd_T35Stms4z-cPwkRIQoB-0ViuT_yIWqxBOhoZUfyNtdbek%3Ds2048.png",
       "source_url": "https://emergent.sh/learn/best-free-ai-coding-agents",
       "published_at": "2026-12-09 08:00",
       "tags": [
-        "Freebie",
-        "GitHub Copilot",
-        "Developer Tool"
+        "免费工具",
+        "AI编程智能体",
+        "开发者福利"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-12 16:17"
+      "collected_at": "2026-12-13 16:17"
     },
     {
       "id": "radar-20261209-754c6dfe",
@@ -361,6 +377,26 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-09 16:17"
+    },
+    {
+      "id": "radar-20261207-19936ecc",
+      "category": "ai_science",
+      "verification": "preprint",
+      "title_zh": "形式化验证驱动AI数学证明突破与雅可比猜想",
+      "summary_zh": "行业前沿综述指出，大语言模型与Lean定理证明器的结合正极大地加速现代数学形式化进程。模型Fable 5已被报道发现雅可比猜想的反例，显示出神经符号结合在探索基础数学命题上的巨大潜力。",
+      "original_en": "LLMs to formalize and synthesize mathematical proofs (often via Lean) have led to a number of groundbreaking results in mathematics such as Fable 5 finding a counterexample to the Jacobian conjecture.",
+      "source_platform": "Official Blog",
+      "author_handle": "@Innovation Endeavors",
+      "image_url": "https://www.innovationendeavors.com/images/posts/formal-verification-startup-opportunities-ai-math/hero.jpg",
+      "source_url": "https://www.innovationendeavors.com/insights/formal-verification-startup-opportunities-ai-math",
+      "published_at": "2026-12-07 16:00",
+      "tags": [
+        "形式化证明",
+        "雅可比猜想",
+        "Lean 4"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-13 16:17"
     },
     {
       "id": "radar-20261207-653573ac",
@@ -686,22 +722,21 @@
       "id": "radar-20261203-acff1817",
       "category": "ai_science",
       "verification": "official",
-      "title_zh": "Lean形式化系统赋能黎曼猜想等百年数学难题验证",
-      "summary_zh": "Nature报道Lean交互式定理证明器正成为核验AI生成数学证明的基石。数学家Levent Alpöge已通过1700万行Lean代码成功形式化验证黎曼猜想，机器的强逻辑核验有效消除了传统复杂数学推演的人工审阅盲区。",
-      "original_en": "Many mathematicians have come to depend on the technology to check AI-written proofs of centuries-old problems. Last month, mathematician Levent Alpöge posted 17 million lines of Lean code that proved the Riemann hypothesis.",
+      "title_zh": "Nature深度解读Lean对AI数学证明的形式化验证",
+      "summary_zh": "Nature长文分析交互式定理证明器Lean在验证AI辅助数学突破中的关键作用。学者运用1700万行Lean代码形式化验证复杂数学命题，使依赖机器验证取代传统人工同行审阅成为前沿研究新趋势。",
+      "original_en": "Indeed, many mathematicians have come to depend on the technology to check AI-written proofs of centuries-old problems... Lean's stamp of approval was enough.",
       "source_platform": "Nature",
       "author_handle": "@Nature",
       "image_url": "https://media.nature.com/lw1200/magazine-assets/d41586-026-03876-5/d41586-026-03876-5_54049646.jpg",
       "source_url": "https://www.nature.com/articles/d41586-026-03876-5?code=2505e75f-2d73-434b-8faf-e4c7daed07b2&error=cookies_not_supported&linkId=64565023",
       "published_at": "2026-12-03 08:00",
       "tags": [
-        "Lean4",
+        "Lean",
         "形式化验证",
-        "黎曼猜想",
-        "AI数学"
+        "数学命题证明"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-13 08:12"
+      "collected_at": "2026-12-13 16:17"
     },
     {
       "id": "radar-20261203-48074b73",
