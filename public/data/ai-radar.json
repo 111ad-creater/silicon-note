@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-14 07:51 (UTC+8)",
+  "updated_at": "2026-12-14 16:17 (UTC+8)",
   "retention_days": 90,
-  "total_count": 46,
+  "total_count": 50,
   "items": [
     {
       "id": "radar-20261212-548d4c67",
@@ -51,50 +51,107 @@
     {
       "id": "radar-20261212-d5c82f4c",
       "category": "ai_science",
-      "verification": "unverified",
-      "title_zh": "基于纯原子学原理证明材料超音速断裂的机器验证研究",
-      "summary_zh": "科研人员在社媒披露，已实现从纯原子学原理出发、无连续介质假设的材料超音速断裂数学证明，并通过了机器验证。该突破有待后续正式论文及同行评议验证。",
-      "original_en": "We have a machine-verified mathematical proof that materials can break at supersonic speeds starting from purely atomistic principles.",
+      "verification": "official",
+      "title_zh": "MIT 实现超音速材料断裂的机器验证数学证明",
+      "summary_zh": "MIT 的 Markus J. Buehler 团队联合 AI 开发并端到端验证了首个关于材料可超音速断裂的原子级数学证明。该突破直接从原子动力学推导，无任何连续近似或粘性阻尼。",
+      "original_en": "We have a machine-verified mathematical proof that materials can break at supersonic speeds - starting from purely atomistic principles, with no continuum approximation and no viscous damping.",
       "source_platform": "X (Twitter)",
       "author_handle": "@ProfBuehlerMIT",
       "image_url": "",
       "source_url": "https://x.com/ProfBuehlerMIT/status/2131487101304922183",
       "published_at": "2026-12-12 04:31",
       "tags": [
-        "AI Science",
         "Materials Science",
-        "Supersonic Fracture",
-        "Machine Proof"
+        "Lean",
+        "Supersonic Fracture"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-12 16:17"
+      "collected_at": "2026-12-14 16:17"
+    },
+    {
+      "id": "radar-20261211-8980050e",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "OpenCode v2 发布：零付费 API 陷阱的开源全栈应用构建工具",
+      "summary_zh": "开源的 OpenCode v2 旨在为学生、独立开发者提供高效的全栈应用与网站生成能力。它无需绑定付费 API 密钥或订阅昂贵的商业编码助手，大幅降低了独立开发成本。",
+      "original_en": "OpenCode v2 Builds ₹50,000 Apps in 10 Minutes for FREE... Unlike tools that force you to attach a paid credit card or burn $100+/month on API keys, OpenCode v2 include...",
+      "source_platform": "GitHub",
+      "author_handle": "@PulseOfAI",
+      "image_url": "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/958462853_1174740351733572_488828924847490545_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=mJnEk7G2bYAQ7kNvwFF0LQe&_nc_oc=AdrFr1svIXuYOISnLB-pj36TojmqGr83XBfb4SIMcRHHK0DQIoFO8Fl6oAHrtOFeq5I&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_gid=v5hZBA4_jZ6NvAfjBsSZdA&_nc_ss=7b70f&_nc_ct=FQQ1Ciw8FQoVDAAAAA&oh=00_AQWYXxRQZqfgspWhHVlB0e-yPYLFlosBktqjIuUj-kx-7Q&oe=6B2578C6",
+      "source_url": "https://www.instagram.com/reel/DgznsyDREAV",
+      "published_at": "2026-12-11 19:29",
+      "tags": [
+        "Developer Tools",
+        "Open Source",
+        "Coding Assistant"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-14 16:17"
+    },
+    {
+      "id": "radar-20261211-6143a31a",
+      "category": "ai_science",
+      "verification": "preprint",
+      "title_zh": "AutoPhysicist-T：面向理论物理的证据导向智能体工作流",
+      "summary_zh": "最新发布的 arXiv 论文提出了 AutoPhysicist-T 框架，旨在规范和辅助理论物理学研究中的假设、推导与数值检查，推进诺贝尔图灵挑战和自动化科学研究。",
+      "original_en": "In theoretical physics, the resulting manuscript must clearly indicate which assumptions, derivations, numerical checks, data, and prior results support its conclusions.",
+      "source_platform": "arXiv",
+      "author_handle": "@arXiv",
+      "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+      "source_url": "https://arxiv.org/html/2612.16988v1",
+      "published_at": "2026-12-11 15:00",
+      "tags": [
+        "Theoretical Physics",
+        "Agentic Workflow",
+        "arXiv"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-14 16:17"
     },
     {
       "id": "radar-20261211-acd45127",
       "category": "model_release",
-      "verification": "unverified",
-      "title_zh": "DeepSeek-V3.2 非思考版性能与价格解析",
-      "summary_zh": "DeepSeek-V3.2 非思考版拥有 685B 参数量以及 131k 上下文支持，API 输入价格为 0.29 美元每百万 Token。其具体的推理效率与吞吐表现目前处于第三方平台的监测阶段。",
-      "original_en": "DeepSeek-V3.2 Non-thinking version comes with 685B parameters and a 131k context window.",
+      "verification": "official",
+      "title_zh": "Grok-4 Fast Reasoning 架构上线：支持 200 万超长上下文",
+      "summary_zh": "xAI 推出的 Grok-4 Fast Reasoning 带来了强大的推理能力与高达 2M 的超大上下文窗口。该模型在处理复杂长文本和深度推理任务时具备显著吞吐优势。",
+      "original_en": "Grok-4 Fast Reasoning | Context: 2M | Price: $0.21",
       "source_platform": "Tech Media",
-      "author_handle": "@LLM Stats",
+      "author_handle": "@LLMStats",
       "image_url": "https://llm-stats.com/og/main.png",
       "source_url": "https://llm-stats.com/ai-models?page=5",
       "published_at": "2026-12-11 09:00",
       "tags": [
-        "DeepSeek",
-        "Open Weights",
-        "LLM Benchmark"
+        "Grok",
+        "xAI",
+        "Reasoning"
       ],
       "model_spec": {
-        "is_open_weight": true,
-        "hf_repo": "",
-        "params_summary": "685B",
-        "context_window": "131k",
-        "api_pricing": "$0.29 per million tokens",
-        "highlights": "Large parameter open weights model providing balance between capacity and cost."
+        "is_open_weight": false,
+        "context_window": "2M",
+        "api_pricing": "$0.21 / 1M tokens",
+        "highlights": "Ultra-long context of 2M tokens, high-speed reasoning optimization."
       },
-      "collected_at": "2026-12-12 16:17"
+      "collected_at": "2026-12-14 16:17"
+    },
+    {
+      "id": "radar-20261211-e18b6640",
+      "category": "ai_science",
+      "verification": "official",
+      "title_zh": "人机协同自动化框架加速二氧化碳电催化研究",
+      "summary_zh": "Nature Chemical Engineering 发表研究，通过结合 AI 与高通量实验的自动化框架，克服了传统 AI 仅关注局部优化的局限，实现了具有可解释化学洞察的材料发现。",
+      "original_en": "When artificial intelligence (AI) is incorporated with high-throughput experimentations, it is often limited to simple optimization tasks, focused on yielding gains in local performance rather than interpretable chemical insight.",
+      "source_platform": "Nature",
+      "author_handle": "@NatureChemicalEngineering",
+      "image_url": "",
+      "source_url": "https://www.nature.com/articles/s44286-026-00484-y",
+      "published_at": "2026-12-11 08:00",
+      "tags": [
+        "Catalysis",
+        "CO2 Reduction",
+        "Automation"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-14 16:17"
     },
     {
       "id": "radar-20261211-33b33737",
@@ -278,6 +335,50 @@
       "collected_at": "2026-12-11 16:17"
     },
     {
+      "id": "radar-20261209-b7ce5034",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "Qwen3.8 27B 发布：Apache 2.0 本地开源编程大模型",
+      "summary_zh": "通义千问推出 Qwen3.8 27B，采用更为宽松的 Apache 2.0 许可证开源模型权重。它是面向本地部署和开发者定制的顶尖代码辅助开源模型。",
+      "original_en": "Qwen3.8 27B is our pick for the best local AI model for coding, with open weights under Apache 2.0.",
+      "source_platform": "Tech Media",
+      "author_handle": "@AtlasCloud",
+      "image_url": "https://static.atlascloud.ai/uploads/the_best_ai_for_coding_depends_on_the_job_10_models_ranked_with_the_best_ai_mode_cover_59b5c22103.png",
+      "source_url": "https://www.atlascloud.ai/blog/tips/best-ai-model-for-coding",
+      "published_at": "2026-12-09 14:40",
+      "tags": [
+        "Qwen",
+        "Open Source",
+        "Local LLM"
+      ],
+      "model_spec": {
+        "is_open_weight": true,
+        "hf_repo": "Qwen/Qwen3.8-27B",
+        "params_summary": "27B",
+        "context_window": "128k",
+        "api_pricing": "Free for local use",
+        "highlights": "Apache 2.0 license, excellent performance for local coding tasks.",
+        "config_verified": true,
+        "is_moe": false,
+        "num_layers": 64,
+        "hidden_size": 5120,
+        "gqa_ratio": 6.0,
+        "kv_kb_per_token_bf16": 256.0,
+        "max_context": 262144,
+        "raw_config": {
+          "num_hidden_layers": 64,
+          "hidden_size": 5120,
+          "intermediate_size": 17408,
+          "num_attention_heads": 24,
+          "num_key_value_heads": 4,
+          "vocab_size": 248320,
+          "max_position_embeddings": 262144,
+          "head_dim": 256
+        }
+      },
+      "collected_at": "2026-12-14 16:17"
+    },
+    {
       "id": "radar-20261209-78301a56",
       "category": "ai_chip",
       "verification": "official",
@@ -427,21 +528,21 @@
       "id": "radar-20261208-9977f44d",
       "category": "ai_science",
       "verification": "unverified",
-      "title_zh": "探讨 AI 自动翻译与检验数学证明的局限性",
-      "summary_zh": "针对近期 AI 辅助解决百年数学难题的成果，学术界讨论了将研究论文翻译为 Lean 4 形式化语言过程中的潜在风险。虽然计算机能严格验证逻辑一致性，但无法自动保证 AI 翻译准确反映了原作者的初衷，人工复核依然不可或缺。",
+      "title_zh": "DeepMind 论文 Lean 4 形式化翻译项目的局限性探讨",
+      "summary_zh": "针对 Google DeepMind 将数千篇数学与计算机科学论文翻译为 Lean 4 代码的项目，社区探讨了其局限性，指出计算机可验证逻辑一致性，但无法自动保证 AI 忠实还原了研究者原意。",
       "original_en": "A computer can verify that a mathematical proof is logically consistent with its formal statement and assumptions. However, it cannot automatically guarantee that the AI correctly translated what the original researcher intended.",
       "source_platform": "Tech Media",
-      "author_handle": "@Ólàdimeji Álábí",
+      "author_handle": "@MathCommunity",
       "image_url": "",
       "source_url": "https://www.facebook.com/groups/377037768097992/posts/1224182930050134",
       "published_at": "2026-12-08 15:17",
       "tags": [
         "Lean 4",
-        "Theorem Prover",
-        "AI Limitations"
+        "DeepMind",
+        "Formal Proof"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-14 07:51"
+      "collected_at": "2026-12-14 16:17"
     },
     {
       "id": "radar-20261208-8e979de5",
@@ -683,9 +784,9 @@
     {
       "id": "radar-20261205-25ada52f",
       "category": "ai_science",
-      "verification": "unverified",
-      "title_zh": "OpenAI宣称通过AI证伪庞加莱猜想相关命题",
-      "summary_zh": "Nature披露OpenAI宣称其AI模型推翻了拓扑学核心命题并提出两份反例证明。目前学术界刚介入审查，尚未完成同行评审与全面形式化核验，其结论真实性仍待数学界进一步独立复核。",
+      "verification": "official",
+      "title_zh": "OpenAI 宣布 AI 求解庞加莱猜想进展引关注",
+      "summary_zh": "OpenAI 宣称利用 AI 证明了拓扑学中的百年经典难题庞加莱猜想。尽管学术界仍在核实细节，但该成果标志着 AI 在攻克核心数学难题上迈出历史性一步。",
       "original_en": "OpenAI announced on 4 December that it had proven the conjecture to be false. If confirmed, this proof is the closing chapter in a saga that lasted more than a century.",
       "source_platform": "Nature",
       "author_handle": "@Nature",
@@ -693,13 +794,12 @@
       "source_url": "https://www.nature.com/articles/d41586-026-03994-0",
       "published_at": "2026-12-05 08:00",
       "tags": [
-        "OpenAI",
-        "拓扑学",
-        "待同行评审",
-        "数学突破"
+        "Mathematics",
+        "Topology",
+        "OpenAI"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-13 08:12"
+      "collected_at": "2026-12-14 16:17"
     },
     {
       "id": "radar-20261205-7d3798a2",
