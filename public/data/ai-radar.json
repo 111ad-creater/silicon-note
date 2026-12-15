@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14 16:17 (UTC+8)",
+  "updated_at": "2026-12-15 13:16 (UTC+8)",
   "retention_days": 90,
   "total_count": 50,
   "items": [
@@ -197,21 +197,22 @@
       "id": "radar-20261211-ddb81a07",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "vLLM、TensorRT-LLM与SGLang多维度基准对比",
-      "summary_zh": "主流LLM推理框架评测显示，在H100 SXM平台运行FP8量化模型时，TensorRT-LLM 1.3的KV-Cache开销仅为理论峰值的2%。SGLang 0.5依托RadixAttention在前缀缓存重用中实现高达4.1倍的加速表现。",
-      "original_en": "KV-cache overhead vs theoretical max: TensorRT-LLM 1.3 pooled pages is ~2%, while SGLang achieved 4.1x prefix-cache hit speedup with RadixAttention.",
+      "title_zh": "vLLM、TensorRT-LLM与SGLang推理性能深度压测",
+      "summary_zh": "针对H100架构的基准测试表明，SGLang在RadixAttention前缀缓存复用上展现出4.1倍的速度提升。三大推理框架在KV缓存分页和推测解码上各有技术优势。",
+      "original_en": "Prefix-cache hit speedup (reuse 2k-token prefix) is 1.9x for vLLM, 2.4x for TensorRT-LLM, and 4.1x for SGLang using RadixAttention.",
       "source_platform": "Tech Media",
       "author_handle": "@DEV Community",
       "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fq8n114lfwjcg2rdl2lys.png",
       "source_url": "https://dev.to/grfdsasdvef/vllm-vs-tensorrt-llm-vs-sglang-serving-throughput-kv-cache-paging-speculative-decoding-35op",
       "published_at": "2026-12-11 00:16",
       "tags": [
-        "推理框架",
-        "TensorRT-LLM",
-        "SGLang"
+        "Inference",
+        "vLLM",
+        "SGLang",
+        "TensorRT-LLM"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-13 16:17"
+      "collected_at": "2026-12-15 13:16"
     },
     {
       "id": "radar-20261210-d901eeb0",
@@ -252,27 +253,6 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-14 07:51"
-    },
-    {
-      "id": "radar-20261210-e616124b",
-      "category": "ai_science",
-      "verification": "preprint",
-      "title_zh": "Google Research 预印本宣称基于 Lean 4 验证对称 q 稳定性猜想",
-      "summary_zh": "Google Research 提交预印本称，利用 Lean 4 形式化验证了布尔函数在特定区间的对称 q 稳定性猜想。虽然社媒流传 Gemini 4 参与生成超大规模验证证明，但学术论文本身未做此宣称。",
-      "original_en": "A Google Research preprint claims a complete, machine-checked proof of the symmetric q-stability conjecture verified in Lean 4.",
-      "source_platform": "arXiv",
-      "author_handle": "@ExplainX Blog",
-      "image_url": "https://explainx.ai/images/blog-library/fact-check-magnifier.webp",
-      "source_url": "https://explainx.ai/blog/google-research-q-stability-conjecture-lean-proof-gemini-4-1-78-billion-lines-claimed-vs-verified-december-2026",
-      "published_at": "2026-12-10 08:00",
-      "tags": [
-        "AI Science",
-        "Lean 4",
-        "Formal Verification",
-        "Mathematics"
-      ],
-      "model_spec": null,
-      "collected_at": "2026-12-12 16:17"
     },
     {
       "id": "radar-20261210-d849bbea",
@@ -338,45 +318,29 @@
       "id": "radar-20261209-b7ce5034",
       "category": "model_release",
       "verification": "official",
-      "title_zh": "Qwen3.8 27B 发布：Apache 2.0 本地开源编程大模型",
-      "summary_zh": "通义千问推出 Qwen3.8 27B，采用更为宽松的 Apache 2.0 许可证开源模型权重。它是面向本地部署和开发者定制的顶尖代码辅助开源模型。",
-      "original_en": "Qwen3.8 27B is our pick for the best local AI model for coding, with open weights under Apache 2.0.",
+      "title_zh": "DeepSeek V4.1 Flash与Qwen3.8 27B领跑开源编程模型",
+      "summary_zh": "最新编程智能体基准测试显示，DeepSeek V4.1 Flash凭借MIT开源权重和免费策略成为最具性价比的选择。同时，Qwen3.8 27B在Apache 2.0协议下成为本地部署的最佳开源编程模型。",
+      "original_en": "DeepSeekV4.1 Flash is the best free AI for coding: free in DeepSeek's own app, with MIT-licensed weights. Qwen3.8 27B is our pick for the best local AI model for coding, with open weights under Apache 2.0.",
       "source_platform": "Tech Media",
-      "author_handle": "@AtlasCloud",
+      "author_handle": "@Atlas Cloud Blog",
       "image_url": "https://static.atlascloud.ai/uploads/the_best_ai_for_coding_depends_on_the_job_10_models_ranked_with_the_best_ai_mode_cover_59b5c22103.png",
       "source_url": "https://www.atlascloud.ai/blog/tips/best-ai-model-for-coding",
       "published_at": "2026-12-09 14:40",
       "tags": [
+        "DeepSeek",
         "Qwen",
         "Open Source",
-        "Local LLM"
+        "Coding"
       ],
       "model_spec": {
         "is_open_weight": true,
-        "hf_repo": "Qwen/Qwen3.8-27B",
-        "params_summary": "27B",
-        "context_window": "128k",
-        "api_pricing": "Free for local use",
-        "highlights": "Apache 2.0 license, excellent performance for local coding tasks.",
-        "config_verified": true,
-        "is_moe": false,
-        "num_layers": 64,
-        "hidden_size": 5120,
-        "gqa_ratio": 6.0,
-        "kv_kb_per_token_bf16": 256.0,
-        "max_context": 262144,
-        "raw_config": {
-          "num_hidden_layers": 64,
-          "hidden_size": 5120,
-          "intermediate_size": 17408,
-          "num_attention_heads": 24,
-          "num_key_value_heads": 4,
-          "vocab_size": 248320,
-          "max_position_embeddings": 262144,
-          "head_dim": 256
-        }
+        "hf_repo": "",
+        "params_summary": "27B (Qwen3.8)",
+        "context_window": "Standard",
+        "api_pricing": "$0.30 / 1M",
+        "highlights": "Top tier coding performance with open weights under MIT and Apache 2.0."
       },
-      "collected_at": "2026-12-14 16:17"
+      "collected_at": "2026-12-15 13:16"
     },
     {
       "id": "radar-20261209-78301a56",
@@ -715,6 +679,27 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-12 09:35"
+    },
+    {
+      "id": "radar-20261207-e616124b",
+      "category": "ai_science",
+      "verification": "preprint",
+      "title_zh": "谷歌研究预印本称利用Lean 4完成q稳定性猜想机器验证",
+      "summary_zh": "Google Research最新预印本宣布在Lean 4中形式化验证了布尔函数的对称q稳定性猜想。针对社交媒体流传的gemini 4生成17.8亿行证明的说法，论文本身并未明确提及。",
+      "original_en": "A Google Research preprint claims a complete, machine-checked proof of the symmetric q-stability conjecture... all numerical certificates are formally verified in Lean 4.",
+      "source_platform": "arXiv",
+      "author_handle": "@ExplainX AI",
+      "image_url": "",
+      "source_url": "https://explainx.ai/blog/google-research-q-stability-conjecture-lean-proof-gemini-4-1-78-billion-lines-claimed-vs-verified-december-2026",
+      "published_at": "2026-12-07",
+      "tags": [
+        "Formal Verification",
+        "Lean 4",
+        "Mathematics",
+        "Google Research"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-15 13:16"
     },
     {
       "id": "radar-20261206-0ddf52fc",
