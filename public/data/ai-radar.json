@@ -1,8 +1,73 @@
 {
-  "updated_at": "2026-12-16 16:17 (UTC+8)",
+  "updated_at": "2026-12-17 02:58 (UTC+8)",
   "retention_days": 90,
-  "total_count": 59,
+  "total_count": 65,
   "items": [
+    {
+      "id": "radar-20261216-3227b25e",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "谷歌推出极速决策模型Gemini Decision 2",
+      "summary_zh": "谷歌发布毫秒级响应的判定模型Gemini Decision 2，通过输入多模态数据与预设问题直接输出概率评分，免除文本生成冗余。API定价仅需每百万输入Token 0.10美元，输出免费。",
+      "original_en": "Gemini Decision 2 from Google launches a model that answers in milliseconds for $0.10. Decision model receives an input and fixed questions and directly returns probability scores, without writing text.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Google",
+      "image_url": "",
+      "source_url": "https://meteoraweb.com/en/news/gemini-decision-2-google-launches-model-milliseconds-010-dollars",
+      "published_at": "2026-12-16 10:55",
+      "tags": [
+        "Gemini",
+        "多模态",
+        "决策模型"
+      ],
+      "model_spec": {
+        "is_open_weight": false,
+        "context_window": "未知",
+        "api_pricing": "$0.10/M input, $0/M output",
+        "highlights": "毫秒级响应、免生成纯概率打分、多模态输入"
+      },
+      "collected_at": "2026-12-17 02:58"
+    },
+    {
+      "id": "radar-20261216-89770686",
+      "category": "ai_science",
+      "verification": "preprint",
+      "title_zh": "AutoPhysicist-T框架构建理论物理证据链工作流",
+      "summary_zh": "arXiv预印本展示新型AI智能体工作流AutoPhysicist-T，旨在辅助理论物理命题构建。系统实现经验数据驱动的物理猜想生成与适用边界自动化评估，推动科学发现向自主化演进。",
+      "original_en": "AutoPhysicist-T: An Evidence-Guided Agentic Workflow for Theoretical Physics... AI agents could formulate hypotheses, understand their domain of applicability, express them in measurable terms, and design tests for these hypotheses.",
+      "source_platform": "arXiv",
+      "author_handle": "@arXiv",
+      "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+      "source_url": "https://arxiv.org/html/2612.16988v2",
+      "published_at": "2026-12-16 02:00",
+      "tags": [
+        "理论物理",
+        "科学智能",
+        "arXiv预印本"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-17 02:58"
+    },
+    {
+      "id": "radar-20261216-7f46951b",
+      "category": "ai_science",
+      "verification": "official",
+      "title_zh": "谷歌联合顶刊综述AI Co-Scientist科学突破",
+      "summary_zh": "谷歌白皮书回顾其登载于《Nature》的Co-Scientist研究，系统化展示大模型驱动的程序搜索与假设生成机制。该系统正在生物化学与离散数学领域持续验证新科学命题。",
+      "original_en": "Accelerating scientific discovery with Co-Scientist, Nature, May 2026... Mathematical discoveries from program search with large language models, Nature.",
+      "source_platform": "Official Blog",
+      "author_handle": "@GoogleAI",
+      "image_url": "",
+      "source_url": "https://ai.google/static/documents/AIinScience2.0.pdf",
+      "published_at": "2026-12-16 02:00",
+      "tags": [
+        "AI制药",
+        "数学发现",
+        "Co-Scientist"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-17 02:58"
+    },
     {
       "id": "radar-20261216-4a027f04",
       "category": "ai_science",
@@ -24,24 +89,24 @@
       "collected_at": "2026-12-16 16:17"
     },
     {
-      "id": "radar-20261215-7f46951b",
-      "category": "ai_science",
-      "verification": "official",
-      "title_zh": "Nature收录Co-Scientist自主科学发现框架",
-      "summary_zh": "Google AI白皮书披露了发表于Nature的Co-Scientist研究成果。该系统由Demis Hassabis领衔研发，通过集成大模型代码搜索与自主闭环推理机制，在多学科实验设计与未解定理探索中展示出超越传统启发式算法的认知增强能力。",
-      "original_en": "Accelerating scientific discovery with Co-Scientist, Nature, May 2026, 655 (8122), 487–496. Ellenberg, Wang, Fawzi et al., Mathematical discoveries from program search with large language models.",
+      "id": "radar-20261215-2451a939",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "广告代付AI编码智能体Freebuff获1500万美元融资",
+      "summary_zh": "YC孵化的Freebuff通过广告抵消开源模型推理成本，向开发者提供零门槛免费编程助手。平台彻底打破按月订阅壁垒，为学生及个人开发者提供免API费用的长效编码福利。",
+      "original_en": "Freebuff, a Y Combinator-backed startup offering an ad-supported AI assistant and coding agent, has raised $15 million in Series A funding... Freebuff uses text ads to pay for model usage, instead of subscriptions.",
       "source_platform": "Tech Media",
-      "author_handle": "@GoogleAI",
-      "image_url": "",
-      "source_url": "https://ai.google/static/documents/AIinScience2.0.pdf",
+      "author_handle": "@TechCrunch",
+      "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/founders-casual.jpg?resize=1200,900",
+      "source_url": "https://techcrunch.com/2026/12/15/freebuff-raises-15m-as-it-bets-ads-can-pay-for-free-ai-tools/",
       "published_at": "2026-12-15 22:00",
       "tags": [
-        "Nature",
-        "科学智能",
-        "自主科研"
+        "免费工具",
+        "编码智能体",
+        "开发者福利"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-16 11:46"
+      "collected_at": "2026-12-17 02:58"
     },
     {
       "id": "radar-20261215-4fe16903",
@@ -194,6 +259,51 @@
       "collected_at": "2026-12-14 16:17"
     },
     {
+      "id": "radar-20261212-a0beaac7",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "OpenAI发布旗舰模型GPT-6.3 Astra",
+      "summary_zh": "OpenAI正式推出GPT-6.3 Astra旗舰模型，主打原生音视频感知与长达24小时的长程持久模式。API调用速度提升25%，并将订阅用户的用量额度直接提升至前代的3倍。",
+      "original_en": "We're introducing GPT-6.3 Astra, our new flagship model for your hardest work. GPT-6.3 Astra sets a new frontier across coding, visual design, and professional work.",
+      "source_platform": "Official Blog",
+      "author_handle": "@OpenAI",
+      "image_url": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/d04bac52-f7d9-4cdb-8046-d4de651ee1ea.318c52cd.jpg",
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "published_at": "2026-12-12 03:02",
+      "tags": [
+        "GPT-6.3",
+        "OpenAI",
+        "大模型发布"
+      ],
+      "model_spec": {
+        "is_open_weight": false,
+        "context_window": "未知",
+        "api_pricing": "$8/M input, $40/M output",
+        "highlights": "原生音视频感知、24小时Persistent模式、推理速度提升25%"
+      },
+      "collected_at": "2026-12-17 02:58"
+    },
+    {
+      "id": "radar-20261212-38124da2",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "SK海力士验证2Tbps带宽12层HBM4",
+      "summary_zh": "SK海力士完成单堆栈带宽超2 Tbit/s的12层HBM4样品技术验证，正式敲定规模量产方案。该存储突破将直接解决下一代超大规模AI集群的显存带宽瓶颈。",
+      "original_en": "SK hynix validated 12-layer HBM4 samples with bandwidth above 2 Tbit/s per stack and plans mass production.",
+      "source_platform": "Tech Media",
+      "author_handle": "@SKhynix",
+      "image_url": "",
+      "source_url": "https://www.tickrlab.com/ai-news",
+      "published_at": "2026-12-12 02:00",
+      "tags": [
+        "HBM4",
+        "SK海力士",
+        "存储半导体"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-17 02:58"
+    },
+    {
       "id": "radar-20261211-88f9568c",
       "category": "model_release",
       "verification": "official",
@@ -281,27 +391,28 @@
     {
       "id": "radar-20261211-acd45127",
       "category": "model_release",
-      "verification": "official",
-      "title_zh": "LLM统计数据中心收录122款大模型参数与定价",
-      "summary_zh": "汇总当前主流大语言模型（如Grok、DeepSeek、GPT等）的上下文长度、参数规模及API定价信息。为开发者在模型选型和性价比评估时提供结构化数据参考。",
-      "original_en": "The most prominent class today are large language models (LLM models) like GPT, Claude, Gemini, Llama, Qwen, and DeepSeek — they predict the next token of text and power chat, agents, coding assistants",
+      "verification": "unverified",
+      "title_zh": "基准评估显示DeepSeek-V3.2非思考版上架",
+      "summary_zh": "行业LLM追踪索引披露DeepSeek-V3.2非思考版本参数，标注参数量为685B且支持131k上下文。该信息目前仅为第三方平台收录数据，具体架构与官方权重开源情况仍待官方证实。",
+      "original_en": "DeepSeek-V3.2 (Non-thinking) listed with 685B params and 131k context window at $0.29 price level.",
       "source_platform": "Tech Media",
       "author_handle": "@LLM-Stats",
       "image_url": "https://llm-stats.com/og/main.png",
       "source_url": "https://llm-stats.com/ai-models?page=5",
       "published_at": "2026-12-11 09:00",
       "tags": [
-        "LLM",
-        "定价",
-        "API"
+        "DeepSeek",
+        "模型参数",
+        "基准追踪"
       ],
       "model_spec": {
-        "is_open_weight": false,
-        "context_window": "最高2M",
-        "api_pricing": "视具体模型而定，如DeepSeek-V3.2约$0.29",
-        "highlights": "聚合全球大模型最新参数、上下文及吞吐率对比"
+        "is_open_weight": true,
+        "hf_repo": "待官方公布",
+        "params_summary": "685B",
+        "context_window": "131k",
+        "config_verified": false
       },
-      "collected_at": "2026-12-16 16:17"
+      "collected_at": "2026-12-17 02:58"
     },
     {
       "id": "radar-20261211-e18b6640",
@@ -347,31 +458,31 @@
       "id": "radar-20261211-153e631c",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "英伟达七芯片 Vera Rubin AI 平台进入全面量产",
-      "summary_zh": "英伟达在 GTC 2026 上宣布其七芯片 Vera Rubin 平台投入全线生产，包括 Vera Rubin NVL72 机架及集成的 Groq 3 LPU 推理机架。此举标志着下一代AI数据中心硬件基础设施加速落地。",
-      "original_en": "At GTC 2026, NVIDIA announced full production across its seven-chip Vera Rubin platform—including Vera Rubin NVL72 racks and integrated Groq 3 LPU inference racks.",
-      "source_platform": "Official Blog",
-      "author_handle": "@Silicon Flock",
+      "title_zh": "英伟达Vera Rubin AI平台进入全面量产",
+      "summary_zh": "英伟达在GTC宣布其七芯片架构的Vera Rubin计算平台全线投入量产。该量产部署涵盖了Rubin NVL72机架集群以及集成Groq 3 LPU的高效推理解决方案。",
+      "original_en": "NVIDIA announced full production across its seven-chip Vera Rubin platform—including Vera Rubin NVL72 racks and integrated Groq 3 LPU inference racks.",
+      "source_platform": "Tech Media",
+      "author_handle": "@NVIDIA",
       "image_url": "https://siliconflock.com/og.png",
       "source_url": "https://siliconflock.com/articles",
       "published_at": "2026-12-11 04:00",
       "tags": [
-        "硬件",
         "NVIDIA",
-        "AI芯片"
+        "Rubin架构",
+        "AI硬件"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-16 16:17"
+      "collected_at": "2026-12-17 02:58"
     },
     {
       "id": "radar-20261211-ddb81a07",
       "category": "ai_chip",
-      "verification": "official",
-      "title_zh": "开源推理引擎 vLLM 与 SGLang 性能吞吐对比",
-      "summary_zh": "针对 H100 等硬件环境下的 FP8 量化模型，对比分析了 vLLM、TensorRT-LLM 与 SGLang 在 KV 缓存页管理和前缀缓存命中率上的表现。SGLang 的 RadixAttention 展现出较高的新前缀重用加速比。",
-      "original_en": "Prefix-cache hit speedup (reuse 2k-token prefix): vLLM 1.9x, TensorRT-LLM 2.4x, SGLang 4.1x (RadixAttention, longest-match).",
+      "verification": "unverified",
+      "title_zh": "三大推理引擎KV缓存与推测解码深度横评",
+      "summary_zh": "工程社区对比vLLM、TensorRT-LLM与SGLang在H100上的推理开销。SGLang的RadixAttention以前缀命中实现4.1倍加速，而TensorRT-LLM 1.3在EAGLE-3推测解码中实现1.9倍吞吐增益。",
+      "original_en": "Real-world benchmark on H100 SXM, FP8, evaluating KV-cache overhead, prefix-cache hit speedup, and speculative decoding throughput across vLLM 0.11, TensorRT-LLM 1.3, and SGLang 0.5.",
       "source_platform": "Tech Media",
-      "author_handle": "@DEV Community",
+      "author_handle": "@DEVCommunity",
       "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fq8n114lfwjcg2rdl2lys.png",
       "source_url": "https://dev.to/grfdsasdvef/vllm-vs-tensorrt-llm-vs-sglang-serving-throughput-kv-cache-paging-speculative-decoding-35op",
       "published_at": "2026-12-11 00:16",
@@ -381,7 +492,7 @@
         "SGLang"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-16 16:17"
+      "collected_at": "2026-12-17 02:58"
     },
     {
       "id": "radar-20261210-d901eeb0",
@@ -1131,6 +1242,26 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-09 16:17"
+    },
+    {
+      "id": "radar-20261203-8d1eafbd",
+      "category": "ai_science",
+      "verification": "official",
+      "title_zh": "Lean形式化系统成为AI攻坚数学命题核心工具",
+      "summary_zh": "《Nature》发文评述交互式定理证明器Lean在验证前沿AI数学成果中的关键地位。面对复杂模型求解猜想时的幻觉挑战，Lean为机器证明提供了不可动摇的形式化真值底线。",
+      "original_en": "Now, because artificial-intelligence models have been toppling some of the toughest problems in mathematics, their little-known project — called Lean — has been thrown into the public sphere as a trusted verifier of mathematical proofs.",
+      "source_platform": "Nature",
+      "author_handle": "@Nature",
+      "image_url": "https://media.nature.com/lw1200/magazine-assets/d41586-026-03876-5/d41586-026-03876-5_54049646.jpg",
+      "source_url": "https://www.nature.com/articles/d41586-026-03876-5?linkId=64565023",
+      "published_at": "2026-12-03 08:00",
+      "tags": [
+        "Lean",
+        "形式化验证",
+        "数学命题证明"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-17 02:58"
     },
     {
       "id": "radar-20261203-acff1817",
