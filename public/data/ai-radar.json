@@ -1,8 +1,68 @@
 {
-  "updated_at": "2026-12-15 16:17 (UTC+8)",
+  "updated_at": "2026-12-16 11:46 (UTC+8)",
   "retention_days": 90,
-  "total_count": 51,
+  "total_count": 55,
   "items": [
+    {
+      "id": "radar-20261216-4a027f04",
+      "category": "ai_science",
+      "verification": "official",
+      "title_zh": "Google开源科学智能体平台加速酶工程突破",
+      "summary_zh": "Google DeepMind公布Gemini 4在Google Antigravity科研环境中的落地案例，涵盖量子物理推演、酶工程改造及数学形式化验证。平台通过智能体流水线协同运行，大幅提升蛋白质结构解析精度并开放了科研测试候补通道。",
+      "original_en": "We're sharing new case studies showing how scientists use Gemini models in Google Antigravity across quantum physics, enzyme engineering, and simulation software. These agentic workflows help researchers verify mathematical proofs, increase the accuracy of protein structures.",
+      "source_platform": "Official Blog",
+      "author_handle": "@GoogleDeepMind",
+      "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/accelerating-science__header__16x9.width-1300.png",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science",
+      "published_at": "2026-12-16 01:30",
+      "tags": [
+        "AI制药",
+        "量子物理",
+        "科学智能体"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-16 11:46"
+    },
+    {
+      "id": "radar-20261215-7f46951b",
+      "category": "ai_science",
+      "verification": "official",
+      "title_zh": "Nature收录Co-Scientist自主科学发现框架",
+      "summary_zh": "Google AI白皮书披露了发表于Nature的Co-Scientist研究成果。该系统由Demis Hassabis领衔研发，通过集成大模型代码搜索与自主闭环推理机制，在多学科实验设计与未解定理探索中展示出超越传统启发式算法的认知增强能力。",
+      "original_en": "Accelerating scientific discovery with Co-Scientist, Nature, May 2026, 655 (8122), 487–496. Ellenberg, Wang, Fawzi et al., Mathematical discoveries from program search with large language models.",
+      "source_platform": "Tech Media",
+      "author_handle": "@GoogleAI",
+      "image_url": "",
+      "source_url": "https://ai.google/static/documents/AIinScience2.0.pdf",
+      "published_at": "2026-12-15 22:00",
+      "tags": [
+        "Nature",
+        "科学智能",
+        "自主科研"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-16 11:46"
+    },
+    {
+      "id": "radar-20261215-4fe16903",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "开发者汇总34个免绑定信用卡的免费AI接口",
+      "summary_zh": "开源项目awesome-free-ai-coding整理了34个经过半周自动化探针实测的合法免费大模型与代码智能体API。包含开源智能体Cline免绑卡轮换的Nemotron-3.5系列模型额度，以及腾讯CodeBuddy每月提供的100次免费额度等开发者即用资源。",
+      "original_en": "34 live · not one of them asks for a card · sorted by how much work you can get done for free. Cline unlocks a rotating set of free models, each with a daily allowance.",
+      "source_platform": "GitHub",
+      "author_handle": "@mvalentsev",
+      "image_url": "https://repository-images.githubusercontent.com/1306036434/71ce26ed-f550-48ea-bd77-e954996cb38a",
+      "source_url": "https://github.com/mvalentsev/awesome-free-ai-coding",
+      "published_at": "2026-12-15 11:00",
+      "tags": [
+        "免费API",
+        "开发者福利",
+        "开源智能体"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-16 11:46"
+    },
     {
       "id": "radar-20261212-548d4c67",
       "category": "freebie",
@@ -136,27 +196,27 @@
     {
       "id": "radar-20261211-acd45127",
       "category": "model_release",
-      "verification": "official",
-      "title_zh": "Grok-4 Fast Reasoning 架构上线：支持 200 万超长上下文",
-      "summary_zh": "xAI 推出的 Grok-4 Fast Reasoning 带来了强大的推理能力与高达 2M 的超大上下文窗口。该模型在处理复杂长文本和深度推理任务时具备显著吞吐优势。",
-      "original_en": "Grok-4 Fast Reasoning | Context: 2M | Price: $0.21",
+      "verification": "unverified",
+      "title_zh": "Grok-4 Fast上线支持2M超长上下文",
+      "summary_zh": "根据LLM-Stats追踪数据，xAI推出Grok-4 Fast Reasoning模型，支持高达2M Token的超长上下文窗口，每百万Token定价约0.21美元。该架构及基准跑分数据目前主要来源于聚合追踪站，官方技术报告仍待进一步公布。",
+      "original_en": "Grok-4 Fast Reasoning: Context 2M, Price $0.21.",
       "source_platform": "Tech Media",
       "author_handle": "@LLMStats",
       "image_url": "https://llm-stats.com/og/main.png",
       "source_url": "https://llm-stats.com/ai-models?page=5",
       "published_at": "2026-12-11 09:00",
       "tags": [
-        "Grok",
-        "xAI",
-        "Reasoning"
+        "Grok-4",
+        "超长上下文",
+        "推理模型"
       ],
       "model_spec": {
         "is_open_weight": false,
         "context_window": "2M",
         "api_pricing": "$0.21 / 1M tokens",
-        "highlights": "Ultra-long context of 2M tokens, high-speed reasoning optimization."
+        "highlights": "长上下文快速推理架构"
       },
-      "collected_at": "2026-12-14 16:17"
+      "collected_at": "2026-12-16 11:46"
     },
     {
       "id": "radar-20261211-e18b6640",
@@ -202,42 +262,41 @@
       "id": "radar-20261211-153e631c",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "英伟达七芯片 Vera Rubin AI 平台进入全面量产阶段",
-      "summary_zh": "英伟达在 GTC 2026 上宣布其七芯片 Vera Rubin 平台已全面投入生产。该平台包含 Vera Rubin NVL72 机架以及集成的 Groq 3 LPU 推理机架。此举标志着下一代高性能 AI 计算与推理硬件架构的正式落地。",
+      "title_zh": "英伟达Vera Rubin AI七芯平台投入全面量产",
+      "summary_zh": "英伟达在GTC宣布其七芯片架构的Vera Rubin AI计算平台正式进入全面量产阶段。该架构覆盖Vera Rubin NVL72机架，并深度集成了Groq 3 LPU低延迟推理机架，旨在突破新一代超大规模大模型的推理性能瓶颈。",
       "original_en": "At GTC 2026, NVIDIA announced full production across its seven-chip Vera Rubin platform—including Vera Rubin NVL72 racks and integrated Groq 3 LPU inference racks.",
-      "source_platform": "Official Blog",
-      "author_handle": "@NVIDIA Newsroom",
+      "source_platform": "Tech Media",
+      "author_handle": "@SiliconFlock",
       "image_url": "https://siliconflock.com/og.png",
       "source_url": "https://siliconflock.com/articles",
       "published_at": "2026-12-11 04:00",
       "tags": [
-        "NVIDIA",
+        "英伟达",
         "Vera Rubin",
-        "AI Chip"
+        "LPU"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-14 07:51"
+      "collected_at": "2026-12-16 11:46"
     },
     {
       "id": "radar-20261211-ddb81a07",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "vLLM、TensorRT-LLM与SGLang推理性能深度压测",
-      "summary_zh": "针对H100架构的基准测试表明，SGLang在RadixAttention前缀缓存复用上展现出4.1倍的速度提升。三大推理框架在KV缓存分页和推测解码上各有技术优势。",
-      "original_en": "Prefix-cache hit speedup (reuse 2k-token prefix) is 1.9x for vLLM, 2.4x for TensorRT-LLM, and 4.1x for SGLang using RadixAttention.",
+      "title_zh": "主流推理引擎基准评测披露内存管理差距",
+      "summary_zh": "最新发布的实测基准对比了vLLM 0.11、TensorRT-LLM 1.3与SGLang 0.5在H100 SXM平台上的吞吐表现。测试显示SGLang的RadixAttention在前缀缓存复用场景下实现4.1倍加速，而TensorRT-LLM通过池化分页将KV缓存开销压低至理论极限的2%。",
+      "original_en": "Prefix-cache hit speedup: vLLM 1.9x, TensorRT-LLM 2.4x, SGLang 4.1x (RadixAttention, longest-match). Speculative decoding throughput gain ranges from 1.6x to 1.9x.",
       "source_platform": "Tech Media",
-      "author_handle": "@DEV Community",
+      "author_handle": "@DEVCommunity",
       "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fq8n114lfwjcg2rdl2lys.png",
       "source_url": "https://dev.to/grfdsasdvef/vllm-vs-tensorrt-llm-vs-sglang-serving-throughput-kv-cache-paging-speculative-decoding-35op",
       "published_at": "2026-12-11 00:16",
       "tags": [
-        "Inference",
+        "推理引擎",
         "vLLM",
-        "SGLang",
         "TensorRT-LLM"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-15 13:16"
+      "collected_at": "2026-12-16 11:46"
     },
     {
       "id": "radar-20261210-d901eeb0",
@@ -280,6 +339,26 @@
       "collected_at": "2026-12-15 16:17"
     },
     {
+      "id": "radar-20261210-066d165a",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "GMKtec展示EVO-X5 Pro端侧AI Mini PC",
+      "summary_zh": "极摩客在GITEX GLOBAL 2026展示全新EVO-X5 Pro迷你电脑，主打高算力端侧AI边缘推理硬件。该设备针对桌面级智能体与本地开源大模型部署进行硬件加速，反映出端侧NPU与高集成微型系统向消费级普及的趋势。",
+      "original_en": "GMKtec Draws Strong Crowds at GITEX GLOBAL 2026, Showcasing the Future of AI Mini PCs with EVO-X5 Pro.",
+      "source_platform": "Tech Media",
+      "author_handle": "@PRNewswire",
+      "image_url": "https://www.prnewswire.com/content/dam/prnewswire/common/prn_facebook_sharing_logo.jpg",
+      "source_url": "https://www.prnewswire.com/news-releases/consumer-technology-latest-news/computer-hardware-list",
+      "published_at": "2026-12-10 16:00",
+      "tags": [
+        "端侧AI",
+        "Mini PC",
+        "AI硬件"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-16 11:46"
+    },
+    {
       "id": "radar-20261210-8fa7f258",
       "category": "freebie",
       "verification": "freebie",
@@ -303,21 +382,21 @@
       "id": "radar-20261210-e616124b",
       "category": "ai_science",
       "verification": "preprint",
-      "title_zh": "谷歌研究员提出对称q稳定性猜想形式化证明",
-      "summary_zh": "谷歌研究团队在arXiv发布预印本，宣称在区间[1/2, 9]内完成了布尔函数对称q稳定性猜想的机器检查证明。论文主要定理与数值凭证均基于Lean 4进行形式化验证，但网传'Gemini生成17.8亿行证明'的宣称为不实传言。",
-      "original_en": "A Google Research preprint claims a complete, machine-checked proof of the symmetric q-stability conjecture for Boolean functions on the range from 1/2 to 9... its main theorems and all numerical certificates are formally verified in Lean 4.",
-      "source_platform": "arXiv",
-      "author_handle": "@GoogleResearch",
+      "title_zh": "Google研究团队通过Lean 4证明q稳定性猜想",
+      "summary_zh": "Adel Javanmard、Vahab Mirrokni与David Woodruff在arXiv发表预印本，针对布尔函数的对称q稳定性猜想在q属于[1/2, 1)与(1, 9]范围内给出了机器严格检查的证明，全部数值证书由Lean 4形式化验证。社媒所传Gemini 4生成17.8亿行证明的说法缺乏论文依据，存在夸大成分。",
+      "original_en": "A Google Research preprint claims a complete, machine-checked proof of the symmetric q-stability conjecture for Boolean functions on the range from 1/2 to 9, formally verified in Lean 4.",
+      "source_platform": "Tech Media",
+      "author_handle": "@explainx.ai",
       "image_url": "https://explainx.ai/images/blog-library/fact-check-magnifier.webp",
       "source_url": "https://explainx.ai/blog/google-research-q-stability-conjecture-lean-proof-gemini-4-1-78-billion-lines-claimed-vs-verified-december-2026",
       "published_at": "2026-12-10 08:00",
       "tags": [
         "Lean4",
         "形式化验证",
-        "数学猜想"
+        "数学证明"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-15 16:17"
+      "collected_at": "2026-12-16 11:46"
     },
     {
       "id": "radar-20261210-d849bbea",
@@ -363,43 +442,43 @@
       "id": "radar-20261209-b7ce5034",
       "category": "model_release",
       "verification": "official",
-      "title_zh": "开源编程模型测评发布：DeepSeek与Qwen表现亮眼",
-      "summary_zh": "基准评测报告显示，开源权重模型在自动化编程场景展现出高性价比优势。DeepSeek V4.1 Flash与Qwen3.8 27B分别在免费调用及本地离线部署方面获得重点推荐。",
-      "original_en": "DeepSeekV4.1 Flash is the best free AI for coding: free in DeepSeek's own app, with MIT-licensed weights. Qwen3.8 27B is our pick for the best local AI model for coding, with open weights under Apache 2.0.",
+      "title_zh": "阿里开源Qwen3.8-27B本地编程推理模型",
+      "summary_zh": "通义千问开源Qwen3.8-27B，采用Apache 2.0宽松商用协议，被评为目前本地部署代码编程的最佳模型。该模型针对端侧开发者优化，在解决耗时与准确率之间取得了优异平衡。",
+      "original_en": "Qwen3.8 27B is our pick for the best local AI model for coding, with open weights under Apache 2.0.",
       "source_platform": "Tech Media",
       "author_handle": "@AtlasCloud",
       "image_url": "https://static.atlascloud.ai/uploads/the_best_ai_for_coding_depends_on_the_job_10_models_ranked_with_the_best_ai_mode_cover_59b5c22103.png",
       "source_url": "https://www.atlascloud.ai/blog/tips/best-ai-model-for-coding",
       "published_at": "2026-12-09 14:40",
       "tags": [
-        "DeepSeek",
         "Qwen",
-        "开源模型"
+        "开源模型",
+        "本地部署"
       ],
       "model_spec": {
         "is_open_weight": true,
-        "hf_repo": "deepseek-ai/DeepSeek-V4.1-Flash",
-        "params_summary": "开源权重(含Qwen3.8 27B等)",
-        "context_window": "128k+",
+        "hf_repo": "Qwen/Qwen3.8-27B",
+        "params_summary": "27B",
+        "context_window": "32k",
         "config_verified": true,
-        "is_moe": true,
-        "num_layers": 40,
+        "is_moe": false,
+        "num_layers": 64,
         "hidden_size": 5120,
-        "gqa_ratio": 64.0,
-        "kv_kb_per_token_bf16": 80.0,
-        "max_context": 1048576,
+        "gqa_ratio": 6.0,
+        "kv_kb_per_token_bf16": 256.0,
+        "max_context": 262144,
         "raw_config": {
-          "num_hidden_layers": 40,
+          "num_hidden_layers": 64,
           "hidden_size": 5120,
-          "num_attention_heads": 64,
-          "num_key_value_heads": 1,
-          "vocab_size": 129280,
-          "num_experts_per_tok": 6,
-          "max_position_embeddings": 1048576,
-          "head_dim": 512
+          "intermediate_size": 17408,
+          "num_attention_heads": 24,
+          "num_key_value_heads": 4,
+          "vocab_size": 248320,
+          "max_position_embeddings": 262144,
+          "head_dim": 256
         }
       },
-      "collected_at": "2026-12-15 16:17"
+      "collected_at": "2026-12-16 11:46"
     },
     {
       "id": "radar-20261209-78301a56",
