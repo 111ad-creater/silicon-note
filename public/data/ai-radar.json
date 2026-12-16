@@ -1,27 +1,27 @@
 {
-  "updated_at": "2026-12-16 11:46 (UTC+8)",
+  "updated_at": "2026-12-16 16:17 (UTC+8)",
   "retention_days": 90,
-  "total_count": 55,
+  "total_count": 59,
   "items": [
     {
       "id": "radar-20261216-4a027f04",
       "category": "ai_science",
       "verification": "official",
-      "title_zh": "Google开源科学智能体平台加速酶工程突破",
-      "summary_zh": "Google DeepMind公布Gemini 4在Google Antigravity科研环境中的落地案例，涵盖量子物理推演、酶工程改造及数学形式化验证。平台通过智能体流水线协同运行，大幅提升蛋白质结构解析精度并开放了科研测试候补通道。",
-      "original_en": "We're sharing new case studies showing how scientists use Gemini models in Google Antigravity across quantum physics, enzyme engineering, and simulation software. These agentic workflows help researchers verify mathematical proofs, increase the accuracy of protein structures.",
+      "title_zh": "Gemini 4 智能工作流在量子物理与生物工程中的科研加速应用",
+      "summary_zh": "谷歌深度学习团队展示了 Gemini 模型在 Google Antigravity 平台中协助科学家进行量子物理模拟、蛋白质结构预测及数学证明验证的最新案例，推动开源科研工具的智能化升级。",
+      "original_en": "We're sharing new case studies showing how scientists use Gemini models in Google Antigravity across quantum physics, enzyme engineering, and simulation software.",
       "source_platform": "Official Blog",
-      "author_handle": "@GoogleDeepMind",
+      "author_handle": "@Google DeepMind",
       "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/accelerating-science__header__16x9.width-1300.png",
       "source_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science",
       "published_at": "2026-12-16 01:30",
       "tags": [
-        "AI制药",
+        "AI4Science",
         "量子物理",
-        "科学智能体"
+        "生物工程"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-16 11:46"
+      "collected_at": "2026-12-16 16:17"
     },
     {
       "id": "radar-20261215-7f46951b",
@@ -47,21 +47,66 @@
       "id": "radar-20261215-4fe16903",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "开发者汇总34个免绑定信用卡的免费AI接口",
-      "summary_zh": "开源项目awesome-free-ai-coding整理了34个经过半周自动化探针实测的合法免费大模型与代码智能体API。包含开源智能体Cline免绑卡轮换的Nemotron-3.5系列模型额度，以及腾讯CodeBuddy每月提供的100次免费额度等开发者即用资源。",
-      "original_en": "34 live · not one of them asks for a card · sorted by how much work you can get done for free. Cline unlocks a rotating set of free models, each with a daily allowance.",
+      "title_zh": "开源项目整理含免绑卡试用及免费额度的 AI 编码助手列表",
+      "summary_zh": "GitHub 热门开源仓库收录了多款提供免费额度或免绑卡试用的编程助手与 API（如 Cline、CodeBuddy 等）。列表经过定期探针验证，方便开发者低成本接入各种前沿编程模型。",
+      "original_en": "34 live · not one of them asks for a card · sorted by how much work you can get done for free",
       "source_platform": "GitHub",
       "author_handle": "@mvalentsev",
       "image_url": "https://repository-images.githubusercontent.com/1306036434/71ce26ed-f550-48ea-bd77-e954996cb38a",
       "source_url": "https://github.com/mvalentsev/awesome-free-ai-coding",
       "published_at": "2026-12-15 11:00",
       "tags": [
-        "免费API",
         "开发者福利",
-        "开源智能体"
+        "开源",
+        "AI编程"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-16 11:46"
+      "collected_at": "2026-12-16 16:17"
+    },
+    {
+      "id": "radar-20261214-78c175fe",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "英伟达 Kyber NVL576 架构与 600kW Rubin 超级机架拆解",
+      "summary_zh": "深入剖析了包含144个Rubin Ultra封装、576个计算裸片的600kW超级机架设计。面对超大规模数据中心面临的电力与散热墙，该架构展示了前沿的高压直流供电和液冷工程方案。",
+      "original_en": "Engineering the 800V DC Substation-on-a-Skid: 144 Rubin Ultra Packages, 576 Compute Dies, and the Collapse of Conventional Hyperscale Facility Infrastructure",
+      "source_platform": "Tech Media",
+      "author_handle": "@The Silicon Report",
+      "image_url": "",
+      "source_url": "https://www.thesiliconreport.com/articles",
+      "published_at": "2026-12-14 16:00",
+      "tags": [
+        "硬件架构",
+        "数据中心",
+        "NVIDIA"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-16 16:17"
+    },
+    {
+      "id": "radar-20261214-e4b1e0f7",
+      "category": "model_release",
+      "verification": "unverified",
+      "title_zh": "2026主流大模型性能与阶梯评测速览",
+      "summary_zh": "综合多项测试与开发者反馈，评估了当前各大前沿模型的推理速度、多智能体协同及硬件适配表现。部分自媒体宣称的顶级模型性能与实际部署体验仍需更多客观基准复核。",
+      "original_en": "Our #1 pick is Google Gemini 4 Neon in Antigravity. It’s fast, starts at $20 a month and reliably runs several agents at once.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Superbash",
+      "image_url": "",
+      "source_url": "https://www.youtube.com/watch?v=GrbpkGJUBKk",
+      "published_at": "2026-12-14 08:00",
+      "tags": [
+        "LLM",
+        "评测",
+        "基准"
+      ],
+      "model_spec": {
+        "is_open_weight": false,
+        "context_window": "未知",
+        "api_pricing": "月付20美元起",
+        "highlights": "支持多智能体并发，响应速度快"
+      },
+      "collected_at": "2026-12-16 16:17"
     },
     {
       "id": "radar-20261212-548d4c67",
@@ -109,6 +154,26 @@
       "collected_at": "2026-12-14 07:51"
     },
     {
+      "id": "radar-20261212-85fa7bc1",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "CodeRabbit 提供全功能套餐 14 天免费试用期",
+      "summary_zh": "自动化代码评审工具 CodeRabbit 开放 Pro Plus 档位两周免费试用，支持 GitHub 和 GitLab 账号认证，且无需绑定信用卡，可对公开及私有仓库进行逐行代码审查。",
+      "original_en": "Get full access to the Pro Plus tier for two weeks with no credit card required to start. Do unlimited code reviews on public/private repositories during trial period.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Resourify",
+      "image_url": "",
+      "source_url": "https://resourify.com/resources/coderabbit",
+      "published_at": "2026-12-12 09:00",
+      "tags": [
+        "代码审查",
+        "开发者福利",
+        "限时免费"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-16 16:17"
+    },
+    {
       "id": "radar-20261212-d5c82f4c",
       "category": "ai_science",
       "verification": "official",
@@ -154,6 +219,26 @@
       "collected_at": "2026-12-15 16:17"
     },
     {
+      "id": "radar-20261211-0372b90c",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "AI 编码代理与代码审查工具定价及免费限额清单",
+      "summary_zh": "汇总了当前主流 AI 编程助手及代理工具（包括 GitHub Copilot、Claude Code 等）的最新定价方案、基础额度与免费试用政策，帮助开发者和团队优化软件研发成本。",
+      "original_en": "Claude Code is Anthropic's agentic coding tool for developers, running in the terminal and alongside your IDE, with access also through desktop, web, mobile, and Slack.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Best AI Products",
+      "image_url": "",
+      "source_url": "https://bestaiproducts.com/categories/coding-assistants",
+      "published_at": "2026-12-11 20:00",
+      "tags": [
+        "AI编程",
+        "定价基准",
+        "开发工具"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-16 16:17"
+    },
+    {
       "id": "radar-20261211-8980050e",
       "category": "freebie",
       "verification": "freebie",
@@ -196,27 +281,27 @@
     {
       "id": "radar-20261211-acd45127",
       "category": "model_release",
-      "verification": "unverified",
-      "title_zh": "Grok-4 Fast上线支持2M超长上下文",
-      "summary_zh": "根据LLM-Stats追踪数据，xAI推出Grok-4 Fast Reasoning模型，支持高达2M Token的超长上下文窗口，每百万Token定价约0.21美元。该架构及基准跑分数据目前主要来源于聚合追踪站，官方技术报告仍待进一步公布。",
-      "original_en": "Grok-4 Fast Reasoning: Context 2M, Price $0.21.",
+      "verification": "official",
+      "title_zh": "LLM统计数据中心收录122款大模型参数与定价",
+      "summary_zh": "汇总当前主流大语言模型（如Grok、DeepSeek、GPT等）的上下文长度、参数规模及API定价信息。为开发者在模型选型和性价比评估时提供结构化数据参考。",
+      "original_en": "The most prominent class today are large language models (LLM models) like GPT, Claude, Gemini, Llama, Qwen, and DeepSeek — they predict the next token of text and power chat, agents, coding assistants",
       "source_platform": "Tech Media",
-      "author_handle": "@LLMStats",
+      "author_handle": "@LLM-Stats",
       "image_url": "https://llm-stats.com/og/main.png",
       "source_url": "https://llm-stats.com/ai-models?page=5",
       "published_at": "2026-12-11 09:00",
       "tags": [
-        "Grok-4",
-        "超长上下文",
-        "推理模型"
+        "LLM",
+        "定价",
+        "API"
       ],
       "model_spec": {
         "is_open_weight": false,
-        "context_window": "2M",
-        "api_pricing": "$0.21 / 1M tokens",
-        "highlights": "长上下文快速推理架构"
+        "context_window": "最高2M",
+        "api_pricing": "视具体模型而定，如DeepSeek-V3.2约$0.29",
+        "highlights": "聚合全球大模型最新参数、上下文及吞吐率对比"
       },
-      "collected_at": "2026-12-16 11:46"
+      "collected_at": "2026-12-16 16:17"
     },
     {
       "id": "radar-20261211-e18b6640",
@@ -262,41 +347,41 @@
       "id": "radar-20261211-153e631c",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "英伟达Vera Rubin AI七芯平台投入全面量产",
-      "summary_zh": "英伟达在GTC宣布其七芯片架构的Vera Rubin AI计算平台正式进入全面量产阶段。该架构覆盖Vera Rubin NVL72机架，并深度集成了Groq 3 LPU低延迟推理机架，旨在突破新一代超大规模大模型的推理性能瓶颈。",
+      "title_zh": "英伟达七芯片 Vera Rubin AI 平台进入全面量产",
+      "summary_zh": "英伟达在 GTC 2026 上宣布其七芯片 Vera Rubin 平台投入全线生产，包括 Vera Rubin NVL72 机架及集成的 Groq 3 LPU 推理机架。此举标志着下一代AI数据中心硬件基础设施加速落地。",
       "original_en": "At GTC 2026, NVIDIA announced full production across its seven-chip Vera Rubin platform—including Vera Rubin NVL72 racks and integrated Groq 3 LPU inference racks.",
-      "source_platform": "Tech Media",
-      "author_handle": "@SiliconFlock",
+      "source_platform": "Official Blog",
+      "author_handle": "@Silicon Flock",
       "image_url": "https://siliconflock.com/og.png",
       "source_url": "https://siliconflock.com/articles",
       "published_at": "2026-12-11 04:00",
       "tags": [
-        "英伟达",
-        "Vera Rubin",
-        "LPU"
+        "硬件",
+        "NVIDIA",
+        "AI芯片"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-16 11:46"
+      "collected_at": "2026-12-16 16:17"
     },
     {
       "id": "radar-20261211-ddb81a07",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "主流推理引擎基准评测披露内存管理差距",
-      "summary_zh": "最新发布的实测基准对比了vLLM 0.11、TensorRT-LLM 1.3与SGLang 0.5在H100 SXM平台上的吞吐表现。测试显示SGLang的RadixAttention在前缀缓存复用场景下实现4.1倍加速，而TensorRT-LLM通过池化分页将KV缓存开销压低至理论极限的2%。",
-      "original_en": "Prefix-cache hit speedup: vLLM 1.9x, TensorRT-LLM 2.4x, SGLang 4.1x (RadixAttention, longest-match). Speculative decoding throughput gain ranges from 1.6x to 1.9x.",
+      "title_zh": "开源推理引擎 vLLM 与 SGLang 性能吞吐对比",
+      "summary_zh": "针对 H100 等硬件环境下的 FP8 量化模型，对比分析了 vLLM、TensorRT-LLM 与 SGLang 在 KV 缓存页管理和前缀缓存命中率上的表现。SGLang 的 RadixAttention 展现出较高的新前缀重用加速比。",
+      "original_en": "Prefix-cache hit speedup (reuse 2k-token prefix): vLLM 1.9x, TensorRT-LLM 2.4x, SGLang 4.1x (RadixAttention, longest-match).",
       "source_platform": "Tech Media",
-      "author_handle": "@DEVCommunity",
+      "author_handle": "@DEV Community",
       "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fq8n114lfwjcg2rdl2lys.png",
       "source_url": "https://dev.to/grfdsasdvef/vllm-vs-tensorrt-llm-vs-sglang-serving-throughput-kv-cache-paging-speculative-decoding-35op",
       "published_at": "2026-12-11 00:16",
       "tags": [
-        "推理引擎",
+        "推理优化",
         "vLLM",
-        "TensorRT-LLM"
+        "SGLang"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-16 11:46"
+      "collected_at": "2026-12-16 16:17"
     },
     {
       "id": "radar-20261210-d901eeb0",
@@ -321,22 +406,22 @@
     {
       "id": "radar-20261210-0835f3cc",
       "category": "ai_science",
-      "verification": "preprint",
-      "title_zh": "最新论文系统探讨AI在科学认知与发现中的作用",
-      "summary_zh": "预印本论文从认识论角度系统梳理了AI作为认知增强器在科学发现中的角色演进。文章追溯了从Logic Theorist、DENDRAL到现代深度学习辅助分子合成与符号证明的完整范式跃迁。",
-      "original_en": "AI as an epistemic enhancer and its role in scientific understanding... a first attempt was made to use automated reasoning to prove mathematical theorems through the Logic Theorist system in 1956.",
+      "verification": "official",
+      "title_zh": "AI作为认知增强器在科学理解中的演进历程与挑战",
+      "summary_zh": "论文回顾了从早期自动定理证明（如Logic Theorist）到现代深度学习驱动的科学发现的历史脉络，系统探讨了人工智能在扩充科学认知边界及引入新验证瓶颈方面的双重角色。",
+      "original_en": "Three years after the first numerical experiment the term artificial intelligence was coined and a first attempt was made to use automated reasoning to prove mathematical theorems.",
       "source_platform": "arXiv",
-      "author_handle": "@arXiv_CS",
+      "author_handle": "@arXiv",
       "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
       "source_url": "https://arxiv.org/html/2612.15328v1",
       "published_at": "2026-12-10 22:00",
       "tags": [
         "AI4Science",
-        "科学认识论",
-        "自动推理"
+        "科学哲学",
+        "自动化推理"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-15 16:17"
+      "collected_at": "2026-12-16 16:17"
     },
     {
       "id": "radar-20261210-066d165a",
@@ -382,21 +467,21 @@
       "id": "radar-20261210-e616124b",
       "category": "ai_science",
       "verification": "preprint",
-      "title_zh": "Google研究团队通过Lean 4证明q稳定性猜想",
-      "summary_zh": "Adel Javanmard、Vahab Mirrokni与David Woodruff在arXiv发表预印本，针对布尔函数的对称q稳定性猜想在q属于[1/2, 1)与(1, 9]范围内给出了机器严格检查的证明，全部数值证书由Lean 4形式化验证。社媒所传Gemini 4生成17.8亿行证明的说法缺乏论文依据，存在夸大成分。",
-      "original_en": "A Google Research preprint claims a complete, machine-checked proof of the symmetric q-stability conjecture for Boolean functions on the range from 1/2 to 9, formally verified in Lean 4.",
-      "source_platform": "Tech Media",
-      "author_handle": "@explainx.ai",
+      "title_zh": "Google Research 预印本探讨 Lean 4 机器形式化验证进展",
+      "summary_zh": "Google Research 最新预印本探讨了利用 Lean 4 进行数学猜想证明的形式化验证。学术界正评估大型模型在协助科研人员生成、检查复杂数学定理及数值证书中的实际边界。",
+      "original_en": "A Google Research preprint claims a complete, machine-checked proof of the symmetric q-stability conjecture for Boolean functions on the range from 1/2 to 9.",
+      "source_platform": "arXiv",
+      "author_handle": "@Google Research",
       "image_url": "https://explainx.ai/images/blog-library/fact-check-magnifier.webp",
       "source_url": "https://explainx.ai/blog/google-research-q-stability-conjecture-lean-proof-gemini-4-1-78-billion-lines-claimed-vs-verified-december-2026",
       "published_at": "2026-12-10 08:00",
       "tags": [
-        "Lean4",
+        "AI科学",
         "形式化验证",
-        "数学证明"
+        "数学定理"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-16 11:46"
+      "collected_at": "2026-12-16 16:17"
     },
     {
       "id": "radar-20261210-d849bbea",
