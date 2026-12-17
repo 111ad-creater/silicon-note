@@ -1,8 +1,48 @@
 {
-  "updated_at": "2026-12-17 02:58 (UTC+8)",
+  "updated_at": "2026-12-17 16:17 (UTC+8)",
   "retention_days": 90,
-  "total_count": 65,
+  "total_count": 70,
   "items": [
+    {
+      "id": "radar-20261216-78c175fe",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "英伟达Rubin Ultra架构与供电墙解析",
+      "summary_zh": "硅谷技术报告深度拆解了英伟达Kyber NVL576架构与600kW Rubin Ultra超级机架。面对超大规模设施的能耗挑战，该系统工程设计引入了800V直流变电站架构。",
+      "original_en": "NVIDIA Kyber NVL576 Architecture Teardown: Inside the 600kW Rubin Ultra Megarack and the Looming AI Power Wall.",
+      "source_platform": "Tech Media",
+      "author_handle": "@The Silicon Report",
+      "image_url": "",
+      "source_url": "https://www.thesiliconreport.com/articles",
+      "published_at": "2026-12-16 19:00",
+      "tags": [
+        "AI芯片",
+        "硬件架构",
+        "数据中心"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-17 16:17"
+    },
+    {
+      "id": "radar-20261216-41d06728",
+      "category": "ai_science",
+      "verification": "official",
+      "title_zh": "面向6G无线通信的自动化AI科学家研究",
+      "summary_zh": "最新研究探讨了利用大语言模型构建的自动化科学研究智能体，旨在保持科学严谨性的同时加速6G及未来无线通信领域的创新进程。",
+      "original_en": "An AI scientist for verifiable wireless communications research automating the research process while preserving scientific rigour.",
+      "source_platform": "arXiv",
+      "author_handle": "@arXiv",
+      "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+      "source_url": "https://arxiv.org/html/2612.23943v1",
+      "published_at": "2026-12-16 17:00",
+      "tags": [
+        "AI科学家",
+        "无线通信",
+        "6G"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-17 16:17"
+    },
     {
       "id": "radar-20261216-3227b25e",
       "category": "model_release",
@@ -27,6 +67,46 @@
         "highlights": "毫秒级响应、免生成纯概率打分、多模态输入"
       },
       "collected_at": "2026-12-17 02:58"
+    },
+    {
+      "id": "radar-20261216-4fe16903",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "精选免费AI编码助手与API资源列表",
+      "summary_zh": "GitHub开源项目整理了当前合法的免费大模型API及编码代理工具。所有推荐均经过双周探针验证，无需绑定信用卡即可获取日常调用额度。",
+      "original_en": "Legal free LLM APIs and coding agents self-updating and probe-verified with free tiers and no-card trials.",
+      "source_platform": "GitHub",
+      "author_handle": "@mvalentsev",
+      "image_url": "https://repository-images.githubusercontent.com/1306036434/71ce26ed-f550-48ea-bd77-e954996cb38a",
+      "source_url": "https://github.com/mvalentsev/awesome-free-ai-coding",
+      "published_at": "2026-12-16 10:00",
+      "tags": [
+        "开发者福利",
+        "免费API",
+        "编码助手"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-17 16:17"
+    },
+    {
+      "id": "radar-20261216-0f722ffb",
+      "category": "ai_science",
+      "verification": "official",
+      "title_zh": "化学感知基础模型赋能电池技术创新",
+      "summary_zh": "Nature子刊探讨了结合下一代token预测与对比学习的化学感知基础模型。配合数字孪生与自动化实验室，该技术可全面支持电池发现与优化中的化学推理。",
+      "original_en": "Unlocking battery futures with chemistry-aware foundation models supporting chemical reasoning and experiment planning.",
+      "source_platform": "Nature",
+      "author_handle": "@Nature",
+      "image_url": "",
+      "source_url": "https://www.nature.com/articles/s43588-026-01101-x",
+      "published_at": "2026-12-16 08:00",
+      "tags": [
+        "AI化学",
+        "材料科学",
+        "电池研发"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-17 16:17"
     },
     {
       "id": "radar-20261216-89770686",
@@ -109,44 +189,24 @@
       "collected_at": "2026-12-17 02:58"
     },
     {
-      "id": "radar-20261215-4fe16903",
-      "category": "freebie",
-      "verification": "freebie",
-      "title_zh": "开源项目整理含免绑卡试用及免费额度的 AI 编码助手列表",
-      "summary_zh": "GitHub 热门开源仓库收录了多款提供免费额度或免绑卡试用的编程助手与 API（如 Cline、CodeBuddy 等）。列表经过定期探针验证，方便开发者低成本接入各种前沿编程模型。",
-      "original_en": "34 live · not one of them asks for a card · sorted by how much work you can get done for free",
-      "source_platform": "GitHub",
-      "author_handle": "@mvalentsev",
-      "image_url": "https://repository-images.githubusercontent.com/1306036434/71ce26ed-f550-48ea-bd77-e954996cb38a",
-      "source_url": "https://github.com/mvalentsev/awesome-free-ai-coding",
-      "published_at": "2026-12-15 11:00",
-      "tags": [
-        "开发者福利",
-        "开源",
-        "AI编程"
-      ],
-      "model_spec": null,
-      "collected_at": "2026-12-16 16:17"
-    },
-    {
-      "id": "radar-20261214-78c175fe",
-      "category": "ai_chip",
+      "id": "radar-20261215-ca787d50",
+      "category": "ai_science",
       "verification": "official",
-      "title_zh": "英伟达 Kyber NVL576 架构与 600kW Rubin 超级机架拆解",
-      "summary_zh": "深入剖析了包含144个Rubin Ultra封装、576个计算裸片的600kW超级机架设计。面对超大规模数据中心面临的电力与散热墙，该架构展示了前沿的高压直流供电和液冷工程方案。",
-      "original_en": "Engineering the 800V DC Substation-on-a-Skid: 144 Rubin Ultra Packages, 576 Compute Dies, and the Collapse of Conventional Hyperscale Facility Infrastructure",
-      "source_platform": "Tech Media",
-      "author_handle": "@The Silicon Report",
+      "title_zh": "多智能体系统加速天体物理弱引力透镜推断",
+      "summary_zh": "发表于Nature Communications AI & Computing的研究展示了智能体系统在天体物理学中的应用。AI辅助研究人员导航复杂数据分析，显著提升了弱引力透镜推断流水线的效率。",
+      "original_en": "Agent-driven discovery of a competitive weak lensing inference pipeline demonstrating paradigm shift in astrophysics research.",
+      "source_platform": "Nature",
+      "author_handle": "@Nature Communications AI",
       "image_url": "",
-      "source_url": "https://www.thesiliconreport.com/articles",
-      "published_at": "2026-12-14 16:00",
+      "source_url": "https://www.nature.com/articles/s44488-026-00040-w",
+      "published_at": "2026-12-15 08:00",
       "tags": [
-        "硬件架构",
-        "数据中心",
-        "NVIDIA"
+        "科学智能",
+        "多智能体",
+        "天体物理"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-16 16:17"
+      "collected_at": "2026-12-17 16:17"
     },
     {
       "id": "radar-20261214-e4b1e0f7",
@@ -222,21 +282,21 @@
       "id": "radar-20261212-85fa7bc1",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "CodeRabbit 提供全功能套餐 14 天免费试用期",
-      "summary_zh": "自动化代码评审工具 CodeRabbit 开放 Pro Plus 档位两周免费试用，支持 GitHub 和 GitLab 账号认证，且无需绑定信用卡，可对公开及私有仓库进行逐行代码审查。",
-      "original_en": "Get full access to the Pro Plus tier for two weeks with no credit card required to start. Do unlimited code reviews on public/private repositories during trial period.",
+      "title_zh": "CodeRabbit推出全功能14天免费试用",
+      "summary_zh": "AI代码评审工具CodeRabbit宣布为其所有高级Pro Plus计划提供为期两 weeks 的免费试用，用户无需绑定信用卡即可在公开及私有代码库上进行自动化代码评审。",
+      "original_en": "CodeRabbit Free Trial for 14 Days on All Plans with full access to Pro Plus tier and no credit card required.",
       "source_platform": "Tech Media",
       "author_handle": "@Resourify",
       "image_url": "",
       "source_url": "https://resourify.com/resources/coderabbit",
       "published_at": "2026-12-12 09:00",
       "tags": [
-        "代码审查",
-        "开发者福利",
-        "限时免费"
+        "开发工具",
+        "代码评审",
+        "免费福利"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-16 16:17"
+      "collected_at": "2026-12-17 16:17"
     },
     {
       "id": "radar-20261212-d5c82f4c",
@@ -302,6 +362,46 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-17 02:58"
+    },
+    {
+      "id": "radar-20261212-66fb800d",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "主流大模型性能与成本综合排名更新",
+      "summary_zh": "Tech Times公布了最新软件任务与真实Bug修复的AI大模型基准排名。Anthropic与OpenAI的旗舰模型在代码生成能力上继续占据领先地位。",
+      "original_en": "Software tasks: real-world bug fixes and code generation rankings highlighting top-tier model performance.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Tech Times",
+      "image_url": "",
+      "source_url": "https://www.techtimes.com/ai-benchmarks",
+      "published_at": "2026-12-12 00:00",
+      "tags": [
+        "AI基准",
+        "大模型",
+        "代码生成"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-17 16:17"
+    },
+    {
+      "id": "radar-20261212-4b83be0c",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "Vals AI发布多款大模型基准测试",
+      "summary_zh": "Vals AI最新基准测试揭示了主流大模型在智能、编码、速度及价格方面的最新表现。各大闭源与开源模型在榜单上的排名频繁更迭，反映出当前AI模型迭代的速度极其迅猛。",
+      "original_en": "Vals AI evaluation of leading AI models across intelligence, coding, speed, and price metrics on their index suite.",
+      "source_platform": "Official Blog",
+      "author_handle": "@Vals AI",
+      "image_url": "https://www.vals.ai/og.jpg",
+      "source_url": "https://www.vals.ai/news/updates",
+      "published_at": "2026-12-12 00:00",
+      "tags": [
+        "模型评测",
+        "LLM",
+        "基准测试"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-17 16:17"
     },
     {
       "id": "radar-20261211-88f9568c",
@@ -391,28 +491,22 @@
     {
       "id": "radar-20261211-acd45127",
       "category": "model_release",
-      "verification": "unverified",
-      "title_zh": "基准评估显示DeepSeek-V3.2非思考版上架",
-      "summary_zh": "行业LLM追踪索引披露DeepSeek-V3.2非思考版本参数，标注参数量为685B且支持131k上下文。该信息目前仅为第三方平台收录数据，具体架构与官方权重开源情况仍待官方证实。",
-      "original_en": "DeepSeek-V3.2 (Non-thinking) listed with 685B params and 131k context window at $0.29 price level.",
+      "verification": "official",
+      "title_zh": "LLM统计数据库追踪122款主流大模型",
+      "summary_zh": "LLM Stats平台汇总了当前全球范围内122款主流大模型的详细技术参数。数据涵盖上下文窗口、输入输出价格、吞吐量及推理延迟等核心指标。",
+      "original_en": "Comparison of leading LLMs by intelligence, price, speed, context and benchmarks across 122 recorded models.",
       "source_platform": "Tech Media",
-      "author_handle": "@LLM-Stats",
+      "author_handle": "@llm-stats",
       "image_url": "https://llm-stats.com/og/main.png",
       "source_url": "https://llm-stats.com/ai-models?page=5",
       "published_at": "2026-12-11 09:00",
       "tags": [
-        "DeepSeek",
         "模型参数",
-        "基准追踪"
+        "上下文窗口",
+        "LLM"
       ],
-      "model_spec": {
-        "is_open_weight": true,
-        "hf_repo": "待官方公布",
-        "params_summary": "685B",
-        "context_window": "131k",
-        "config_verified": false
-      },
-      "collected_at": "2026-12-17 02:58"
+      "model_spec": null,
+      "collected_at": "2026-12-17 16:17"
     },
     {
       "id": "radar-20261211-e18b6640",
@@ -477,22 +571,22 @@
     {
       "id": "radar-20261211-ddb81a07",
       "category": "ai_chip",
-      "verification": "unverified",
-      "title_zh": "三大推理引擎KV缓存与推测解码深度横评",
-      "summary_zh": "工程社区对比vLLM、TensorRT-LLM与SGLang在H100上的推理开销。SGLang的RadixAttention以前缀命中实现4.1倍加速，而TensorRT-LLM 1.3在EAGLE-3推测解码中实现1.9倍吞吐增益。",
-      "original_en": "Real-world benchmark on H100 SXM, FP8, evaluating KV-cache overhead, prefix-cache hit speedup, and speculative decoding throughput across vLLM 0.11, TensorRT-LLM 1.3, and SGLang 0.5.",
+      "verification": "official",
+      "title_zh": "大模型推理框架性能全面对比",
+      "summary_zh": "开发者社区针对vLLM、TensorRT-LLM与SGLang在H100集群上的服务吞吐量进行了深度压测。测试表明SGLang在RadixAttention前缀缓存复用上展现出显著的速度优势。",
+      "original_en": "vLLM vs TensorRT-LLM vs SGLang: Serving Throughput, KV-Cache Paging & Speculative Decoding benchmarked on H100.",
       "source_platform": "Tech Media",
-      "author_handle": "@DEVCommunity",
+      "author_handle": "@DEV Community",
       "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fq8n114lfwjcg2rdl2lys.png",
       "source_url": "https://dev.to/grfdsasdvef/vllm-vs-tensorrt-llm-vs-sglang-serving-throughput-kv-cache-paging-speculative-decoding-35op",
       "published_at": "2026-12-11 00:16",
       "tags": [
         "推理优化",
         "vLLM",
-        "SGLang"
+        "GPU加速"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-17 02:58"
+      "collected_at": "2026-12-17 16:17"
     },
     {
       "id": "radar-20261210-d901eeb0",
@@ -578,21 +672,21 @@
       "id": "radar-20261210-e616124b",
       "category": "ai_science",
       "verification": "preprint",
-      "title_zh": "Google Research 预印本探讨 Lean 4 机器形式化验证进展",
-      "summary_zh": "Google Research 最新预印本探讨了利用 Lean 4 进行数学猜想证明的形式化验证。学术界正评估大型模型在协助科研人员生成、检查复杂数学定理及数值证书中的实际边界。",
-      "original_en": "A Google Research preprint claims a complete, machine-checked proof of the symmetric q-stability conjecture for Boolean functions on the range from 1/2 to 9.",
+      "title_zh": "Google Research预印本回应Lean形式化数学证明传闻",
+      "summary_zh": "针对社交媒体流传的“Gemini 4生成1.78亿行Lean证明”的说法，Google Research澄清指出，该对称q稳定性猜想的论文确实通过Lean 4完成了机器验证，但网传的行数夸大了实际规模。",
+      "original_en": "A Google Research preprint claims a complete, machine-checked proof of the symmetric q-stability conjecture verified in Lean 4.",
       "source_platform": "arXiv",
       "author_handle": "@Google Research",
       "image_url": "https://explainx.ai/images/blog-library/fact-check-magnifier.webp",
       "source_url": "https://explainx.ai/blog/google-research-q-stability-conjecture-lean-proof-gemini-4-1-78-billion-lines-claimed-vs-verified-december-2026",
       "published_at": "2026-12-10 08:00",
       "tags": [
-        "AI科学",
+        "AI数学",
         "形式化验证",
-        "数学定理"
+        "Lean 4"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-16 16:17"
+      "collected_at": "2026-12-17 16:17"
     },
     {
       "id": "radar-20261210-d849bbea",
