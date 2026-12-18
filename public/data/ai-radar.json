@@ -1,8 +1,118 @@
 {
-  "updated_at": "2026-12-17 16:17 (UTC+8)",
+  "updated_at": "2026-12-18 16:17 (UTC+8)",
   "retention_days": 90,
-  "total_count": 70,
+  "total_count": 80,
   "items": [
+    {
+      "id": "radar-20261218-f6a5c7e0",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "Lovable无代码平台新增原生移动应用构建功能",
+      "summary_zh": "Lovable无代码平台支持将现有网页项目转换为iOS或Android原生应用，年底前首个移动应用构建（最高20个学分）可免费使用。",
+      "original_en": "Building a native app consumes the same credits as web builds, but the first mobile app (up to 20 credits) is free through the end of the year.",
+      "source_platform": "Tech Media",
+      "author_handle": "@TechTimes Vietnam",
+      "image_url": "https://www.techtimes.vn/wp-content/uploads/2026/12/tc-backlight-e1689786273147.png",
+      "source_url": "https://www.techtimes.vn/en/lovable-adds-native-ios-and-android-app-building-to-its-no-code-platform/",
+      "published_at": "2026-12-18 09:50",
+      "tags": [
+        "无代码",
+        "移动开发",
+        "限时免费"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-18 16:17"
+    },
+    {
+      "id": "radar-20261218-0994f3b1",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "Perplexity推出面向工程领域的编程代理工具",
+      "summary_zh": "Perplexity推出面向Mac和命令行界面的Engineering版编程代理，支持在不同消息间自由切换模型而不丢失任务上下文，并实现跨设备协同。",
+      "original_en": "Perplexity launched Perplexity for Engineering on December 17, 2026, with Pro and Max access through its Mac app and command-line tool for macOS and Linux.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Digg",
+      "image_url": "",
+      "source_url": "https://digg.com/tech/8a8hd5tx",
+      "published_at": "2026-12-18 05:58",
+      "tags": [
+        "Perplexity",
+        "编程代理",
+        "开发者福利"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-18 16:17"
+    },
+    {
+      "id": "radar-20261217-d444ab9d",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "MiniMax M4登顶SII开源模型榜",
+      "summary_zh": "MiniMax M4在12月16日的SII索引刷新中位列开源模型首位，在14项基准测试中平均胜率为65.5%，其任务相对成本仅为典型模型的0.47倍。",
+      "original_en": "In the index's 16 December 2026 refresh, MiniMax M4 ranks ninth of 29 models overall and first among the entries the index marks open-weight, with a 65.5% average win rate.",
+      "source_platform": "Tech Media",
+      "author_handle": "@OrcaRouter",
+      "image_url": "https://cms.orcarouter.ai/api/media/file/minimax-m4-sii-top-open-weight-model-1.png",
+      "source_url": "https://www.orcarouter.ai/blog/minimax-m4-sii-top-open-weight-model",
+      "published_at": "2026-12-17 12:45",
+      "tags": [
+        "MiniMax M4",
+        "开源模型",
+        "SII指数"
+      ],
+      "model_spec": {
+        "is_open_weight": true,
+        "hf_repo": "",
+        "params_summary": "",
+        "context_window": "未知"
+      },
+      "collected_at": "2026-12-18 16:17"
+    },
+    {
+      "id": "radar-20261217-d82a4f61",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "谷歌允许用户通过Antigravity免费发布10个应用",
+      "summary_zh": "谷歌AI Studio与Antigravity最新更新允许符合条件的账户在Cloud Run上免费托管多达10个线上实时应用程序。",
+      "original_en": "Google's December 15 update lets eligible AI Studio accounts publish up to 10 live apps on Cloud Run at no cost, the existing AI Studio publishing the article compares with the upcoming Antigravity Apps tab.",
+      "source_platform": "Tech Media",
+      "author_handle": "@TestingCatalog",
+      "image_url": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/size/w1200/2026/12/Screenshot-2026-12-16-at-21.35.09.png",
+      "source_url": "https://www.testingcatalog.com/google-will-let-users-publish-10-apps-for-free-via-antigravity/",
+      "published_at": "2026-12-17 06:57",
+      "tags": [
+        "谷歌",
+        "Cloud Run",
+        "免费托管"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-18 16:17"
+    },
+    {
+      "id": "radar-20261217-6c481aea",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "Hydra 1 Flash与DeepSeek V4.1 Flash开源对比",
+      "summary_zh": "两款开源MIT模型相隔两天发布，在法律基准测试中Hydra 1 Flash取得55.77%对44.23%的战绩，参数规模分别为321B与552B。",
+      "original_en": "Two open-weight MIT models released two days apart, above four chips: '55.77% vs 44.23%' on Vals AI Legal Research Bench v2; '$0.09 vs $0.37' per test; '321B vs 552B' total parameters.",
+      "source_platform": "Tech Media",
+      "author_handle": "@OrcaRouter",
+      "image_url": "https://cms.orcarouter.ai/api/media/file/hydra-1-flash-vs-deepseek-v4-1-flash-1.png",
+      "source_url": "https://www.orcarouter.ai/blog/hydra-1-flash-vs-deepseek-v4-1-flash",
+      "published_at": "2026-12-17 05:12",
+      "tags": [
+        "Hydra 1 Flash",
+        "DeepSeek",
+        "开源模型"
+      ],
+      "model_spec": {
+        "is_open_weight": true,
+        "hf_repo": "",
+        "params_summary": "321B/552B",
+        "context_window": "未知"
+      },
+      "collected_at": "2026-12-18 16:17"
+    },
     {
       "id": "radar-20261216-78c175fe",
       "category": "ai_chip",
@@ -42,6 +152,26 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-17 16:17"
+    },
+    {
+      "id": "radar-20261216-b3754643",
+      "category": "ai_science",
+      "verification": "preprint",
+      "title_zh": "人工智能在科学发现与数学证明中的前沿进展",
+      "summary_zh": "探讨人工智能如何作为研究助手辅助科学发现，涵盖潜在矮行星探测及新型数学定理形式化证明的最新进展与交叉验证方法。",
+      "original_en": "How AI helps with scientific discovery, from a possible new dwarf planet to claimed maths proofs, and how scientists check the results.",
+      "source_platform": "arXiv",
+      "author_handle": "@aiooze",
+      "image_url": "https://aiooze.com/wp-content/uploads/2026/10/aiooze-social-share-1200x630-v2.png",
+      "source_url": "https://aiooze.com/ai-scientific-discovery-explained",
+      "published_at": "2026-12-16 16:00",
+      "tags": [
+        "科学AI",
+        "数学证明",
+        "前沿研究"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-18 16:17"
     },
     {
       "id": "radar-20261216-3227b25e",
@@ -172,21 +302,66 @@
       "id": "radar-20261215-2451a939",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "广告代付AI编码智能体Freebuff获1500万美元融资",
-      "summary_zh": "YC孵化的Freebuff通过广告抵消开源模型推理成本，向开发者提供零门槛免费编程助手。平台彻底打破按月订阅壁垒，为学生及个人开发者提供免API费用的长效编码福利。",
-      "original_en": "Freebuff, a Y Combinator-backed startup offering an ad-supported AI assistant and coding agent, has raised $15 million in Series A funding... Freebuff uses text ads to pay for model usage, instead of subscriptions.",
+      "title_zh": "Freebuff获得1500万美元A轮融资支持广告变现AI工具",
+      "summary_zh": "Y Combinator支持的初创公司Freebuff完成1500万美元A轮融资，通过文字广告补贴开源模型调用成本，为开发者提供免费的AI助手与编程代理服务。",
+      "original_en": "Freebuff, a Y Combinator-backed startup offering an ad-supported AI assistant and coding agent, has raised $15 million in Series A funding as it takes on paid coding tools.",
       "source_platform": "Tech Media",
       "author_handle": "@TechCrunch",
       "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/founders-casual.jpg?resize=1200,900",
       "source_url": "https://techcrunch.com/2026/12/15/freebuff-raises-15m-as-it-bets-ads-can-pay-for-free-ai-tools/",
       "published_at": "2026-12-15 22:00",
       "tags": [
+        "开发者福利",
         "免费工具",
-        "编码智能体",
-        "开发者福利"
+        "融资"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-17 02:58"
+      "collected_at": "2026-12-18 16:17"
+    },
+    {
+      "id": "radar-20261215-6590b3b4",
+      "category": "freebie",
+      "verification": "unverified",
+      "title_zh": "三星据传从One UI系统测试中移除AI付费计划",
+      "summary_zh": "三星在最新One UI 9.5测试版及服务器中移除了有关Galaxy AI高级付费计划的模块与使用追踪迹象，该传闻目前尚待三星官方最终证实。",
+      "original_en": "Samsung appears to have removed signs of the Galaxy AI Premium plan from the latest One UI 9.5 beta and its servers.",
+      "source_platform": "Tech Media",
+      "author_handle": "@SamMobile",
+      "image_url": "https://www.sammobile.com/wp-content/uploads/2026/09/Galaxy-S26-FE-review-14.jpg",
+      "source_url": "https://www.sammobile.com/news/is-samsung-shelving-galaxy-ai-premium-plan/",
+      "published_at": "2026-12-15 16:13",
+      "tags": [
+        "三星",
+        "Galaxy AI",
+        "待证实"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-18 16:17"
+    },
+    {
+      "id": "radar-20261215-8db9fe80",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "DeepSeek V4.1 Flash发布网络安全强化版本",
+      "summary_zh": "DeepSeek V4.1 Flash推出网络安全定制构建版本，具备1048576长度上下文，支持图文输入及可调节努力程度的推理能力，移除了拒绝响应路径。",
+      "original_en": "Both entries carry the same release date, 14 December 2026, and the same provenance: a 1,048,576-token context, text and image input, reasoning with a selectable effort level.",
+      "source_platform": "Tech Media",
+      "author_handle": "@OrcaRouter",
+      "image_url": "https://cms.orcarouter.ai/api/media/file/deepseek-v4-1-flash-1214-vs-orcacyber-flash-1214-1.jpg",
+      "source_url": "https://www.orcarouter.ai/blog/deepseek-v4-1-flash-1214-vs-orcacyber-flash-1214",
+      "published_at": "2026-12-15 12:22",
+      "tags": [
+        "DeepSeek",
+        "长上下文",
+        "大模型发布"
+      ],
+      "model_spec": {
+        "is_open_weight": true,
+        "hf_repo": "",
+        "params_summary": "",
+        "context_window": "1048576"
+      },
+      "collected_at": "2026-12-18 16:17"
     },
     {
       "id": "radar-20261215-ca787d50",
@@ -207,6 +382,51 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-17 16:17"
+    },
+    {
+      "id": "radar-20261214-f964620a",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "OpenAI发布GPT-6.3 Astra旗舰推理模型",
+      "summary_zh": "OpenAI推出GPT-6.3 Astra旗舰推理模型，具备常驻思维能力、五档努力水平以及1050000token上下文窗口，输入价格为每百万token 8美元。",
+      "original_en": "GPT-6.3 Astra is OpenAI's flagship of the GPT-6.3 series, a reasoning model with thinking always on, five selectable effort levels, a 1,050,000-token context window.",
+      "source_platform": "Tech Media",
+      "author_handle": "@OrcaRouter",
+      "image_url": "https://cms.orcarouter.ai/api/media/file/gpt-6-3-astra-review-1.jpg",
+      "source_url": "https://www.orcarouter.ai/blog/gpt-6-3-astra-review",
+      "published_at": "2026-12-14 14:34",
+      "tags": [
+        "OpenAI",
+        "GPT-6.3",
+        "推理模型"
+      ],
+      "model_spec": {
+        "is_open_weight": false,
+        "hf_repo": "",
+        "params_summary": "",
+        "context_window": "1050000"
+      },
+      "collected_at": "2026-12-18 16:17"
+    },
+    {
+      "id": "radar-20261214-1b05bfb1",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "英伟达发布Rubin平台实现10倍推理性能提升",
+      "summary_zh": "英伟达正式推出Rubin平台，包含Vera CPU、Rubin GPU、NVLink 6交换机、ConnectX-9 SuperNIC、BlueField-4 DPU及Spectrum-6以太网交换机共六款核心芯片。",
+      "original_en": "NVIDIA launched the Rubin platform comprising six chips: Vera CPU, Rubin GPU, NVLink 6 Switch, ConnectX-9 SuperNIC, BlueField-4 DPU, and Spectrum-6 Ethernet Switch.",
+      "source_platform": "Tech Media",
+      "author_handle": "@NxtwardLabs",
+      "image_url": "https://www.nxtwardlabs.com/opengraph-image",
+      "source_url": "https://nxtwardlabs.com/topics/hardware",
+      "published_at": "2026-12-14 08:00",
+      "tags": [
+        "英伟达",
+        "Rubin平台",
+        "AI芯片"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-18 16:17"
     },
     {
       "id": "radar-20261214-e4b1e0f7",
