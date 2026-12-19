@@ -1,14 +1,39 @@
 {
-  "updated_at": "2026-12-18 16:17 (UTC+8)",
+  "updated_at": "2026-12-19 16:17 (UTC+8)",
   "retention_days": 90,
-  "total_count": 80,
+  "total_count": 84,
   "items": [
+    {
+      "id": "radar-20261219-87650b79",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "谷歌发布 Gemini Helium 旨在降低高吞吐编码与代理成本",
+      "summary_zh": "谷歌发布了低成本高效能模型 Gemini Helium 以替代 Hydrogen，专为大批量工作流和子代理并行设计。该模型在保持相同智商评分的同时，大幅减少了输出 Token 消耗并降低了编码任务成本。",
+      "original_en": "Google has released Gemini Helium, a fast, low-cost model that replaces Gemini 4 Hydrogen barely five weeks after Hydrogen launched. Google built it for high-volume work, coding and teams of AI subagents running in parallel.",
+      "source_platform": "Tech Media",
+      "author_handle": "@The Next Web",
+      "image_url": "https://media.thenextweb.com/2026/12/google-gemini-logo-glowing-ring-deepmind.jpg",
+      "source_url": "https://thenextweb.com/news/gemini-helium-replaces-hydrogen-google",
+      "published_at": "2026-12-19 00:40",
+      "tags": [
+        "Model Release",
+        "Gemini",
+        "Google"
+      ],
+      "model_spec": {
+        "is_open_weight": false,
+        "context_window": "Standard Gemini 4 window",
+        "api_pricing": "$1.50 per million input tokens, $7.50 per million output tokens",
+        "highlights": "Reduces output tokens by 40%, cuts coding costs by 20% to 30%, supports multi-step office tasks and high-speed multi-agent runs."
+      },
+      "collected_at": "2026-12-19 16:17"
+    },
     {
       "id": "radar-20261218-f6a5c7e0",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "Lovable无代码平台新增原生移动应用构建功能",
-      "summary_zh": "Lovable无代码平台支持将现有网页项目转换为iOS或Android原生应用，年底前首个移动应用构建（最高20个学分）可免费使用。",
+      "title_zh": "Lovable 无代码平台推出原生 iOS 与 Android 应用构建福利",
+      "summary_zh": "Lovable 平台宣布支持将网页项目一键转化为原生移动端应用。在年底前，用户首个移动端应用（最高 20 个积分）可享受完全免费构建。",
       "original_en": "Building a native app consumes the same credits as web builds, but the first mobile app (up to 20 credits) is free through the end of the year.",
       "source_platform": "Tech Media",
       "author_handle": "@TechTimes Vietnam",
@@ -16,19 +41,19 @@
       "source_url": "https://www.techtimes.vn/en/lovable-adds-native-ios-and-android-app-building-to-its-no-code-platform/",
       "published_at": "2026-12-18 09:50",
       "tags": [
-        "无代码",
-        "移动开发",
-        "限时免费"
+        "Freebie",
+        "No-Code",
+        "Mobile Development"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-18 16:17"
+      "collected_at": "2026-12-19 16:17"
     },
     {
       "id": "radar-20261218-0994f3b1",
-      "category": "freebie",
-      "verification": "freebie",
-      "title_zh": "Perplexity推出面向工程领域的编程代理工具",
-      "summary_zh": "Perplexity推出面向Mac和命令行界面的Engineering版编程代理，支持在不同消息间自由切换模型而不丢失任务上下文，并实现跨设备协同。",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "Perplexity 推出面向工程领域的 macOS 与命令行多模型切换智能体",
+      "summary_zh": "Perplexity 面向 Mac 和 Linux 终端推出了 Engineering 编码代理，支持在保持共享任务历史的同时无缝切换不同底层大模型，并实现代码编写与审查的多智能体协同。",
       "original_en": "Perplexity launched Perplexity for Engineering on December 17, 2026, with Pro and Max access through its Mac app and command-line tool for macOS and Linux.",
       "source_platform": "Tech Media",
       "author_handle": "@Digg",
@@ -36,12 +61,38 @@
       "source_url": "https://digg.com/tech/8a8hd5tx",
       "published_at": "2026-12-18 05:58",
       "tags": [
+        "Model Release",
         "Perplexity",
-        "编程代理",
-        "开发者福利"
+        "Coding Agent",
+        "Developer Tool"
+      ],
+      "model_spec": {
+        "is_open_weight": false,
+        "context_window": "Cross-session shared context",
+        "api_pricing": "Pro and Max tier access",
+        "highlights": "Enables instant model switching without losing task history, multi-machine agent coordination, and specialized reviewer-writer pairings."
+      },
+      "collected_at": "2026-12-19 16:17"
+    },
+    {
+      "id": "radar-20261218-57b3dc6b",
+      "category": "ai_science",
+      "verification": "official",
+      "title_zh": "AI 变革数学荣获《科学》杂志 2026 年度科学突破",
+      "summary_zh": "凭借在理论数学和计算机科学基础命题上的密集突破，《科学》杂志正式将 AI 革命评为 2026 年度突破。这一浪潮正深刻重塑全球顶尖学术研究的范式与边界。",
+      "original_en": "The AI revolution in math is Science’s 2026 Breakthrough of the Year. It’s undeniable that AI has now arrived at the frontier of research math.",
+      "source_platform": "Nature",
+      "author_handle": "@AAAS Science",
+      "image_url": "",
+      "source_url": "https://www.science.org/content/article/breakthrough-2026",
+      "published_at": "2026-12-18 03:00",
+      "tags": [
+        "AI Science",
+        "Breakthrough of the Year",
+        "Science Magazine"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-18 16:17"
+      "collected_at": "2026-12-19 16:17"
     },
     {
       "id": "radar-20261217-d444ab9d",
@@ -72,21 +123,22 @@
       "id": "radar-20261217-d82a4f61",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "谷歌允许用户通过Antigravity免费发布10个应用",
-      "summary_zh": "谷歌AI Studio与Antigravity最新更新允许符合条件的账户在Cloud Run上免费托管多达10个线上实时应用程序。",
-      "original_en": "Google's December 15 update lets eligible AI Studio accounts publish up to 10 live apps on Cloud Run at no cost, the existing AI Studio publishing the article compares with the upcoming Antigravity Apps tab.",
+      "title_zh": "谷歌 Antigravity 平台限时开放 10 个免费云端应用托管名额",
+      "summary_zh": "谷歌在其 Antigravity 及 AI Studio 最新版本中引入了 Apps 标签页，允许符合条件的专业账号在 Cloud Run 上免费托管多达 10 个在线独立应用。",
+      "original_en": "In practice, that means Pro accounts and other users can host up to 10 apps for free on Google Cloud through Antigravity, which is kind of cool.",
       "source_platform": "Tech Media",
       "author_handle": "@TestingCatalog",
       "image_url": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/size/w1200/2026/12/Screenshot-2026-12-16-at-21.35.09.png",
       "source_url": "https://www.testingcatalog.com/google-will-let-users-publish-10-apps-for-free-via-antigravity/",
       "published_at": "2026-12-17 06:57",
       "tags": [
-        "谷歌",
-        "Cloud Run",
-        "免费托管"
+        "Freebie",
+        "Cloud Hosting",
+        "Google Cloud",
+        "Developer Perks"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-18 16:17"
+      "collected_at": "2026-12-19 16:17"
     },
     {
       "id": "radar-20261217-6c481aea",
@@ -114,24 +166,29 @@
       "collected_at": "2026-12-18 16:17"
     },
     {
-      "id": "radar-20261216-78c175fe",
-      "category": "ai_chip",
-      "verification": "official",
-      "title_zh": "英伟达Rubin Ultra架构与供电墙解析",
-      "summary_zh": "硅谷技术报告深度拆解了英伟达Kyber NVL576架构与600kW Rubin Ultra超级机架。面对超大规模设施的能耗挑战，该系统工程设计引入了800V直流变电站架构。",
-      "original_en": "NVIDIA Kyber NVL576 Architecture Teardown: Inside the 600kW Rubin Ultra Megarack and the Looming AI Power Wall.",
-      "source_platform": "Tech Media",
-      "author_handle": "@The Silicon Report",
-      "image_url": "",
-      "source_url": "https://www.thesiliconreport.com/articles",
-      "published_at": "2026-12-16 19:00",
+      "id": "radar-20261217-1b9edda1",
+      "category": "model_release",
+      "verification": "unverified",
+      "title_zh": "传闻中的 Inkling 2 Big 与 DeepSeek V4.1 性能对标",
+      "summary_zh": "社媒流传的代码基准测试显示，开源权重检查点 DeepSeek V4.1 Flash 1214 在多项任务中以极低成本匹敌前沿模型。社区正密切关注其对 Inkling 2 后续升级版本带来的市场竞争压力。",
+      "original_en": "What exists is a community nickname for a larger second-generation Inkling model, a short paper trail of hints inside official Inkling 2 posts, and a 16 December post on X from @teortaxesTex that put the name back in circulation.",
+      "source_platform": "X (Twitter)",
+      "author_handle": "@teortaxesTex",
+      "image_url": "https://cms.orcarouter.ai/api/media/file/inkling-2-big-leak-1.png",
+      "source_url": "https://www.orcarouter.ai/blog/inkling-2-big-leak",
+      "published_at": "2026-12-17 00:56",
       "tags": [
-        "AI芯片",
-        "硬件架构",
-        "数据中心"
+        "Model Release",
+        "DeepSeek",
+        "Open Weights"
       ],
-      "model_spec": null,
-      "collected_at": "2026-12-17 16:17"
+      "model_spec": {
+        "is_open_weight": true,
+        "hf_repo": "",
+        "params_summary": "Unspecified",
+        "context_window": "Unspecified"
+      },
+      "collected_at": "2026-12-19 16:17"
     },
     {
       "id": "radar-20261216-41d06728",
@@ -152,6 +209,26 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-17 16:17"
+    },
+    {
+      "id": "radar-20261216-78c175fe",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "英伟达 Kyber NVL576 架构拆解：迎战 600kW 巨型机架",
+      "summary_zh": "硬件分析报告深度剖析了英伟达 Rubin Ultra 架构与 800V 直流变电站方案。面对 576 个计算 Die 带来的宏大供电需求，传统数据中心基础设施正面临严峻挑战。",
+      "original_en": "Engineering the 800V DC Substation-on-a-Skid: 144 Rubin Ultra Packages, 576 Compute Dies, and the Collapse of Conventional Hyperscale Facility Infrastructure.",
+      "source_platform": "Tech Media",
+      "author_handle": "@The Silicon Report",
+      "image_url": "",
+      "source_url": "https://www.thesiliconreport.com/articles",
+      "published_at": "2026-12-16 16:00",
+      "tags": [
+        "AI Chip",
+        "NVIDIA",
+        "Hardware Architecture"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-19 16:17"
     },
     {
       "id": "radar-20261216-b3754643",
@@ -302,8 +379,8 @@
       "id": "radar-20261215-2451a939",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "Freebuff获得1500万美元A轮融资支持广告变现AI工具",
-      "summary_zh": "Y Combinator支持的初创公司Freebuff完成1500万美元A轮融资，通过文字广告补贴开源模型调用成本，为开发者提供免费的AI助手与编程代理服务。",
+      "title_zh": "Freebuff 获得 1500 万美元 A 轮融资：以广告驱动免费 AI 编码助手",
+      "summary_zh": "获得 Y Combinator 支持的初创公司 Freebuff 完成 1,500 万美元融资，采用文字广告替代高昂的订阅费或 API 费用来支撑开源模型的运行，成为学生与开发者的平价替代方案。",
       "original_en": "Freebuff, a Y Combinator-backed startup offering an ad-supported AI assistant and coding agent, has raised $15 million in Series A funding as it takes on paid coding tools.",
       "source_platform": "Tech Media",
       "author_handle": "@TechCrunch",
@@ -311,12 +388,12 @@
       "source_url": "https://techcrunch.com/2026/12/15/freebuff-raises-15m-as-it-bets-ads-can-pay-for-free-ai-tools/",
       "published_at": "2026-12-15 22:00",
       "tags": [
-        "开发者福利",
-        "免费工具",
-        "融资"
+        "Freebie",
+        "Developer Tools",
+        "Coding Agent"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-18 16:17"
+      "collected_at": "2026-12-19 16:17"
     },
     {
       "id": "radar-20261215-6590b3b4",
@@ -407,6 +484,27 @@
         "context_window": "1050000"
       },
       "collected_at": "2026-12-18 16:17"
+    },
+    {
+      "id": "radar-20261214-cadda574",
+      "category": "ai_science",
+      "verification": "unverified",
+      "title_zh": "OpenAI 数论预印本引发学界震动：黎曼猜想扩展版与 abc 猜想待同行评议",
+      "summary_zh": "OpenAI 近期发布了一系列数论预印本，宣称攻克了 abc 猜想和扩展黎曼猜想等百年难题，并附带 Lean 机器可检验证明。目前这些突破尚未经过独立学术机构的同行评审与充分实锤。",
+      "original_en": "OpenAI has released a remarkable series of preprints — none of which have been independently verified — that seem to crack a series of outstanding problems in number theory.",
+      "source_platform": "Nature",
+      "author_handle": "@Nature",
+      "image_url": "https://media.nature.com/lw1200/magazine-assets/d41586-026-04079-8/d41586-026-04079-8_54094012.jpg",
+      "source_url": "https://www.nature.com/articles/d41586-026-04079-8",
+      "published_at": "2026-12-14 08:00",
+      "tags": [
+        "AI Science",
+        "Number Theory",
+        "OpenAI",
+        "Preprint"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-19 16:17"
     },
     {
       "id": "radar-20261214-1b05bfb1",
@@ -792,21 +890,22 @@
       "id": "radar-20261211-ddb81a07",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "大模型推理框架性能全面对比",
-      "summary_zh": "开发者社区针对vLLM、TensorRT-LLM与SGLang在H100集群上的服务吞吐量进行了深度压测。测试表明SGLang在RadixAttention前缀缓存复用上展现出显著的速度优势。",
-      "original_en": "vLLM vs TensorRT-LLM vs SGLang: Serving Throughput, KV-Cache Paging & Speculative Decoding benchmarked on H100.",
+      "title_zh": "vLLM、TensorRT-LLM 与 SGLang 吞吐量与缓存评测",
+      "summary_zh": "最新的技术基准测试对比了 vLLM 0.11、TensorRT-LLM 1.3 和 SGLang 0.5 在 H100 上的推理表现。SGLang 凭借 RadixAttention 在前缀缓存命中速度上表现突出。",
+      "original_en": "Prefix-cache hit speedup for SGLang reaches 4.1x utilizing RadixAttention with longest-match, compared to 1.9x for vLLM and 2.4x for TensorRT-LLM 1.3.",
       "source_platform": "Tech Media",
       "author_handle": "@DEV Community",
       "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fq8n114lfwjcg2rdl2lys.png",
       "source_url": "https://dev.to/grfdsasdvef/vllm-vs-tensorrt-llm-vs-sglang-serving-throughput-kv-cache-paging-speculative-decoding-35op",
       "published_at": "2026-12-11 00:16",
       "tags": [
-        "推理优化",
+        "AI Chip",
+        "Inference Optimization",
         "vLLM",
-        "GPU加速"
+        "SGLang"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-17 16:17"
+      "collected_at": "2026-12-19 16:17"
     },
     {
       "id": "radar-20261210-d901eeb0",
@@ -887,26 +986,6 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-14 07:51"
-    },
-    {
-      "id": "radar-20261210-e616124b",
-      "category": "ai_science",
-      "verification": "preprint",
-      "title_zh": "Google Research预印本回应Lean形式化数学证明传闻",
-      "summary_zh": "针对社交媒体流传的“Gemini 4生成1.78亿行Lean证明”的说法，Google Research澄清指出，该对称q稳定性猜想的论文确实通过Lean 4完成了机器验证，但网传的行数夸大了实际规模。",
-      "original_en": "A Google Research preprint claims a complete, machine-checked proof of the symmetric q-stability conjecture verified in Lean 4.",
-      "source_platform": "arXiv",
-      "author_handle": "@Google Research",
-      "image_url": "https://explainx.ai/images/blog-library/fact-check-magnifier.webp",
-      "source_url": "https://explainx.ai/blog/google-research-q-stability-conjecture-lean-proof-gemini-4-1-78-billion-lines-claimed-vs-verified-december-2026",
-      "published_at": "2026-12-10 08:00",
-      "tags": [
-        "AI数学",
-        "形式化验证",
-        "Lean 4"
-      ],
-      "model_spec": null,
-      "collected_at": "2026-12-17 16:17"
     },
     {
       "id": "radar-20261210-d849bbea",
@@ -1326,6 +1405,27 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-12 09:35"
+    },
+    {
+      "id": "radar-20261207-e616124b",
+      "category": "ai_science",
+      "verification": "preprint",
+      "title_zh": "谷歌研究团队发布 Lean 4 形式化验证的布尔函数对称 q 稳定性猜想证明",
+      "summary_zh": "Adel Javanmard、Vahab Mirrokni 与 David Woodruff 在 arXiv 提交预印本，宣布在 Lean 4 中形式化验证了布尔函数对称 q 稳定性猜想。社交媒体关于 1.78 亿行由 Gemini 4 生成的传闻未获论文官方背书。",
+      "original_en": "The arXiv paper, submitted December 7, 2026 by Adel Javanmard, Vahab Mirrokni and David Woodruff, says its main theorems and all numerical certificates are formally verified in Lean 4.",
+      "source_platform": "arXiv",
+      "author_handle": "@Google Research",
+      "image_url": "",
+      "source_url": "https://explainx.ai/blog/google-research-q-stability-conjecture-lean-proof-gemini-4-1-78-billion-lines-claimed-vs-verified-december-2026",
+      "published_at": "2026-12-07",
+      "tags": [
+        "AI Science",
+        "Lean 4",
+        "Formal Verification",
+        "Mathematics"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-19 16:17"
     },
     {
       "id": "radar-20261206-0ddf52fc",
