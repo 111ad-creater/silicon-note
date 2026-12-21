@@ -9,6 +9,7 @@ import {
   BarChart3,
   RotateCcw,
 } from 'lucide-react';
+import Lab8BoardSvg from './boards/Lab8BoardSvg';
 
 const COMPETITOR_GPU = {
   name: '竞品 GPU (旗舰推理卡参考)',
@@ -165,6 +166,16 @@ export default function Lab8NpuAdapter({ preset, presetNonce }) {
           </button>
         </div>
       </div>
+
+      {/* Live NPU Datapath & GPU Race PCB Theater */}
+      <Lab8BoardSvg
+        fixFallback={fixFallback}
+        graphCapture={graphCapture}
+        doubleBuffer={doubleBuffer}
+        quantW4={quantW4}
+        sim={sim}
+        competitor={COMPETITOR_GPU}
+      />
 
       <div className="grid lg:grid-cols-12 gap-6 items-start">
         {/* Left 4 Optimization Toggles */}

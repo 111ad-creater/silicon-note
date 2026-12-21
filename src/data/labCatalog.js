@@ -1,4 +1,4 @@
-// Catalog of all 12 Interactive Labs and lesson-to-lab mapping configurations
+// Catalog of all 13 Interactive Labs and lesson-to-lab mapping configurations
 
 export const LAB_TABS = [
   {
@@ -8,6 +8,8 @@ export const LAB_TABS = [
     shortTitle: 'KV 显存带宽',
     moduleTag: '模块 5 · 8',
     desc: '上下文、并发与 MHA/GQA/MLA 及 2026 Agentic KV I/O 墙对 80GB HBM 容量与带宽的冲击',
+    intuitionTip: '把显存当书柜，KV Cache 是越写越厚的备忘录；书柜满了爆显存，搬书慢了吐字就卡。',
+    tryThis: '先试：把上下文拉到 64K，再一键切 DeepSeek MLA 看显存瘦身！',
     linkedLessons: ['5.1', '5.3', '5.7', '5.8', '5.10', '8.1'],
   },
   {
@@ -17,6 +19,8 @@ export const LAB_TABS = [
     shortTitle: 'GPU/TPU 沙盒',
     moduleTag: '模块 1',
     desc: 'SIMT 分支发散罚站动画、2:4 稀疏加速与 TPU 脉动阵列泵血气泡',
+    intuitionTip: 'GPU 像军训方阵齐步走，有人乱走全员罚站；TPU 像火锅传送带，数据接力不折返。',
+    tryThis: '先试：切到分支发散模式，看一半线程干等拖慢整个 Warp！',
     linkedLessons: ['1.2', '1.3', '1.4'],
   },
   {
@@ -26,6 +30,8 @@ export const LAB_TABS = [
     shortTitle: '低精度/量化',
     moduleTag: '模块 3',
     desc: 'FP32/FP16/BF16/FP8 比特拆解、面积平方级缩放与 SmoothQuant 削平巨人',
+    intuitionTip: '量化就是把高精度磅秤换成轻便小秤；小数点砍一半，电路面积和电费能省出好几倍。',
+    tryThis: '先试：点开 SmoothQuant 开关，看离群巨人怎么被温柔削平！',
     linkedLessons: ['3.1', '3.2', '3.3', '3.7', '9.7'],
   },
   {
@@ -35,6 +41,8 @@ export const LAB_TABS = [
     shortTitle: 'Roofline 图',
     moduleTag: '模块 2 · 3 · 5',
     desc: '双对数坐标心电图：看 Batch、精度、算子拆解与 Prefill/Decode 如何决定瓶颈归属',
+    intuitionTip: '左边斜坡是货车运料慢，右边平顶是厨师炒太慢；没搞清撞哪边，花钱加卡也白搭。',
+    tryThis: '先试：把 Batch 从 1 拖到 64，看红点如何从斜坡爬上平顶！',
     linkedLessons: ['2.1', '2.2', '3.4', '3.5', '3.6', '5.1'],
   },
   {
@@ -44,6 +52,8 @@ export const LAB_TABS = [
     shortTitle: 'vLLM 分页',
     moduleTag: '模块 5',
     desc: '左右分屏对比连续分配外部碎片 OOM 与 PagedAttention 离散便利贴',
+    intuitionTip: '传统方式给每人包整张长桌浪费七成座位；vLLM 改用便利贴，有空位就贴不挑连续。',
+    tryThis: '先试：连续点新增请求，对比左屏提前 OOM 与右屏塞满不浪费！',
     linkedLessons: ['5.2'],
   },
   {
@@ -53,6 +63,8 @@ export const LAB_TABS = [
     shortTitle: '训练显存/ZeRO',
     moduleTag: '模块 6',
     desc: '解剖 16P 静态账单，亲手用 ZeRO-1/2/3 与重计算把显存压进 80GB H100',
+    intuitionTip: '训练像搬家公司，权重和梯度只是小箱子，优化器状态才是占满整辆卡车的巨型沙发。',
+    tryThis: '先试：依次点开 ZeRO-1/2/3，看红色账单怎样缩回 80GB 绿线内！',
     linkedLessons: ['6.1', '6.3', '6.4'],
   },
   {
@@ -62,6 +74,8 @@ export const LAB_TABS = [
     shortTitle: 'Nsight 抓气泡',
     moduleTag: '模块 7 · 8',
     desc: '四大真实大厂性能故障病例：一键修复同步锁、CUDA Graph、Overlap 与跨机 TP',
+    intuitionTip: '显卡利用率显示 99% 也可能是假忙；拉开时间轴，一眼抓住车间里发呆的“空白气泡”。',
+    tryThis: '先试：选一个故障病例点一键修复，看空白气泡瞬间被填满！',
     linkedLessons: ['1.8', '7.3', '7.4', '8.2', '8.3'],
   },
   {
@@ -71,6 +85,8 @@ export const LAB_TABS = [
     shortTitle: 'NPU 软件栈对标',
     moduleTag: '模块 4 · 5',
     desc: '消除算子回退、图下沉、SRAM 双缓冲与 W4A16 量化，一步步追平并反超竞品 GPU',
+    intuitionTip: '硬件再猛，编译器不会翻译就得天天跑回 CPU 找翻译官，来回折腾速度直接腰斩。',
+    tryThis: '先试：逐项勾选 4 个软件栈开关，看自研 NPU 一路反超竞品！',
     linkedLessons: ['4.6', '5.7'],
   },
   {
@@ -79,7 +95,9 @@ export const LAB_TABS = [
     title: 'GPU 架构建模 PPA 与 OS/DVFS 双模台',
     shortTitle: '架构建模/DVFS',
     moduleTag: '模块 1·2·4·8',
-    desc: 'Mode A 探索 Golden Model PPA 与 3D 存储；Mode B 排障 Pinned/NUMA 搬运与 DVFS 热节流',
+    desc: 'Mode A 探索 Golden Model PPA 与 3D 存储；Mode B 排障 Pinned/NUMA 搬运、供电上限与热节流',
+    intuitionTip: '供电是饭量、散热是汗腺、电压平方决定产热；猛拉频率不看这两样，芯片要么挨饿要么发烧。',
+    tryThis: '先试：切到 Mode B 把供电降到 300W 或选弱风冷，看三层频率瀑布！',
     linkedLessons: ['1.7', '2.5', '4.7', '8.6'],
   },
   {
@@ -89,6 +107,8 @@ export const LAB_TABS = [
     shortTitle: '芯片天梯/成本',
     moduleTag: '模块 3·5·8',
     desc: '全球 10 款主流 AI 芯片算力/带宽/价格排行，支持任意模型 config.json X 光解剖',
+    intuitionTip: '买卡别只比纸面算力；像买货车一样，得算跑一百万 Token 要花多少电费和折旧。',
+    tryThis: '先试：切换不同芯片与模型，比较“单百万 Token 成本”谁最划算！',
     linkedLessons: ['3.5', '5.8', '8.5'],
   },
   {
@@ -98,6 +118,8 @@ export const LAB_TABS = [
     shortTitle: '调度/6步算账',
     moduleTag: '模块 5 · 8',
     desc: '对比静态/连续/Chunked Prefill/P-D 分离 ITL 毛刺、投机采样加速与 6 步集群容量/单 Token 成本',
+    intuitionTip: '把长文档切成小段插空处理，像大厨切菜时顺手端菜，不让老顾客等得碗都凉了。',
+    tryThis: '先试：从静态批切到 Chunked Prefill，看吐字卡顿毛刺瞬间抹平！',
     linkedLessons: ['5.4', '5.5', '5.9', '5.11', '8.7', '9.8'],
   },
   {
@@ -107,7 +129,21 @@ export const LAB_TABS = [
     shortTitle: '显存地图/TP悬崖',
     moduleTag: '模块 2 · 7',
     desc: '双对数容量-带宽显存地图、全盘扫描等高线、2:4 稀疏陷阱与 NVLink vs 跨机 18× 悬崖诊断',
+    intuitionTip: '加卡就像多雇搬砖工，要是大家挤在一条窄走廊里传砖（慢网卡），人越多反而越堵。',
+    tryThis: '先试：把跨机互联切到普通以太网，亲眼看“加卡变慢”的悬崖！',
     linkedLessons: ['2.2', '7.3', '7.6'],
+  },
+  {
+    id: 'lab13',
+    number: 'Lab 13',
+    title: '芯片组装厂：供电/散热/算力实时沙盒',
+    shortTitle: '芯片组装厂',
+    moduleTag: '全景直觉 · 模块 1·2·8',
+    desc: '视频同款动态晶圆舞台：别只盯着频率按钮！实时看穿供电上限压频、过热降频停机、分流器队列与 7nm→3nm 制程红利',
+    intuitionTip: '把芯片当成迷你工厂：电源是总电量，散热是排风扇，频率按钮只是油门，瞎踩会断电或烧炉。',
+    tryThis: '先试：狂点“过热停机 / 供电撞墙”预设，判断该先补电源还是加强散热！',
+    linkedLessons: ['1.7', '2.5', '8.6'],
+    isNew: true,
   },
 ];
 
@@ -154,6 +190,11 @@ const LAB_ALIAS_MAP = {
   memmap: 'lab12',
   memorymap: 'lab12',
   cliff: 'lab12',
+  '13': 'lab13',
+  lab13: 'lab13',
+  factory: 'lab13',
+  chip_factory: 'lab13',
+  silicon_factory: 'lab13',
 };
 
 export function normalizeLabId(raw) {

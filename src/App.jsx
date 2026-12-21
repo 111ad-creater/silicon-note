@@ -399,6 +399,7 @@ function AppContent() {
           preset={labPreset}
           presetNonce={labPresetNonce}
           onOpenLesson={handleOpenLesson}
+          onOpenLab={handleOpenLab}
         />
       )}
 

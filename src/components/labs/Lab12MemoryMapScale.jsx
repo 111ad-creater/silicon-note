@@ -11,6 +11,7 @@ import {
   Scale,
   Zap,
 } from 'lucide-react';
+import Lab12BoardSvg from './boards/Lab12BoardSvg';
 
 const MEMORY_MAP_CHIPS = [
   { id: 'groq-lpu', name: 'Groq LPU', cls: 'sram', vramGB: 0.23, bwTBs: 80, denseTf: 188, sparseTf: 188, tdpW: 285, note: '纯片上 SRAM · 单人延迟无敌但容量极小' },
@@ -368,6 +369,24 @@ export default function Lab12MemoryMapScale({ preset, presetNonce }) {
             : '扩展铁律：跨节点 AllReduce 一旦越过 8 卡 NVLink 悬崖，加卡可能反而变慢'}
         </div>
       </div>
+
+      {/* Live PCB Hardware Stage (Syncs with both Mode A and Mode B) */}
+      <Lab12BoardSvg
+        mode={mode}
+        clsFilter={clsFilter}
+        selectedChip={mapSim.selectedChip}
+        modelFitB={modelFitB}
+        precision={precision}
+        requiredVramGB={mapSim.requiredVramGB}
+        selectedReadAllMs={mapSim.selectedReadAllMs}
+        showSparseTrap={showSparseTrap}
+        selectedSparseRatio={mapSim.selectedSparseRatio}
+        tpModel={tpModel}
+        tpSize={tpSize}
+        batchSize={batchSize}
+        interconnect={interconnect}
+        tpSim={tpSim}
+      />
 
       {/* ================= MODE A: LOG-LOG MEMORY MAP ================= */}
       {mode === 'memory_map' && (

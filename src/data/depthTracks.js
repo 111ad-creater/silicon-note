@@ -154,7 +154,7 @@ export const DEPTH_DIMENSIONS = [
     id: 'handsOn',
     label: '实验与工具深度',
     enLabel: 'Hands-on Depth',
-    intro: '12 合 1 交互沙盒调参 + 纸面算账脚本 + 单卡拉起 vLLM 并亲手复现/修复一次 OOM。',
+    intro: '13 合 1 交互沙盒调参 + 纸面算账脚本 + 单卡拉起 vLLM 并亲手复现/修复一次 OOM。',
     advanced: 'nsys/ncu/py-spy 抓时间轴气泡 + 开环泊松压测画 Goodput 曲线 + 改写推理引擎或 Triton 融合算子。',
     principal: 'CUTLASS/CuTe 异步双缓冲调优、DCGM/nccl-tests/RDMA 集群听诊、Golden Model PPA 建模与架构 RFC。',
   },
@@ -967,7 +967,7 @@ export const LESSON_PILLAR_MAP = DEPTH_PILLARS.reduce((acc, pillar) => {
   return acc;
 }, {});
 
-// 全量 12 个交互实验室的 3 阶映射（Intro: 4 | Advanced: 5 | Principal: 3）
+// 全量 13 个交互实验室的 3 阶映射（Intro: 5 | Advanced: 5 | Principal: 3）
 export const LAB_DEPTH_MAP = {
   lab1: 'intro',
   lab2: 'intro',
@@ -981,6 +981,7 @@ export const LAB_DEPTH_MAP = {
   lab10: 'advanced',
   lab11: 'advanced',
   lab12: 'principal',
+  lab13: 'intro',
 };
 
 export function getLessonDepth(lessonId) {

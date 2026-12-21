@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Clock, Wrench, Sparkles, CheckCircle2, AlertTriangle } from 'lucide-react';
+import Lab7BoardSvg from './boards/Lab7BoardSvg';
 
 const CASES = [
   {
@@ -273,6 +274,15 @@ export default function Lab7NsightTimeline({ preset, presetNonce }) {
             <span>{isFixed ? '✅ 已应用修复方案（点击还原对比）' : `🔧 ${activeCase.fixLabel}`}</span>
           </button>
         </div>
+
+        {/* Live Hardware Trace PCB Theater */}
+        <Lab7BoardSvg
+          activeCase={activeCase}
+          isFixed={isFixed}
+          view={view}
+          maxAxisMs={maxAxisMs}
+          speedup={speedup}
+        />
 
         {/* Big KPI Telemetry Row */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

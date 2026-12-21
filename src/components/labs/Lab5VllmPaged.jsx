@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Layers, Plus, Play, X, Zap, RotateCcw, AlertOctagon, Sparkles } from 'lucide-react';
+import Lab5BoardSvg from './boards/Lab5BoardSvg';
 
 const TOTAL_BLOCKS = 64; // 8x8 memory pool
 const CONTIGUOUS_RESERVE = 16; // Each contiguous request reserves 16 slots
@@ -232,6 +233,9 @@ export default function Lab5VllmPaged({ preset, presetNonce }) {
 
   return (
     <div className="space-y-6">
+      {/* Live PCB Hardware Stage Theater */}
+      <Lab5BoardSvg sim={sim} metrics={metrics} />
+
       {/* Action Toolbar */}
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
         <div className="flex flex-wrap gap-2">

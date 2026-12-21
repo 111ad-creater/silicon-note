@@ -9,6 +9,7 @@ import {
   Sparkles,
   Grid,
 } from 'lucide-react';
+import Lab2BoardSvg from './boards/Lab2BoardSvg';
 
 const WARP_TOTAL = 32;
 const TPU_N = 4;
@@ -166,6 +167,19 @@ export default function Lab2GpuTpu({ preset, presetNonce }) {
             : '观察重点：小 Batch 时脉动波前填不满格子，大 Batch 摊薄起跑气泡'}
         </div>
       </div>
+
+      {/* Live Interactive PCB Hardware Stage (adapts to GPU SIMT / TPU Systolic mode) */}
+      <Lab2BoardSvg
+        mode={mode}
+        branchAPct={branchAPct}
+        sparsityEnabled={sparsityEnabled}
+        warpStep={warpStep}
+        warpStats={warpStats}
+        tpuBatch={tpuBatch}
+        tpuTick={tpuTick}
+        tpuStats={tpuStats}
+        activePeCount={activePeCount}
+      />
 
       {/* MODE A: GPU SIMT WARP */}
       {mode === 'gpu_warp' && (

@@ -35,7 +35,7 @@ const MODULE_SHORT_LABELS = {
 };
 
 const BUILD_SHIP_ITEMS = [
-  { code: '08', label: '12 合 1 交互实验室', page: 'lab' },
+  { code: '08', label: '13 合 1 交互实验室', page: 'lab' },
   { code: '09', label: '实战训练营与压测', page: 'benchmarks' },
   { code: '10', label: '统一上机验证台', action: 'verifyQueue' },
   { code: '11', label: '4 份工程交付模板', anchor: 'fg-templates' },

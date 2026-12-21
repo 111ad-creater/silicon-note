@@ -14,6 +14,12 @@ import {
   Gauge,
   Network,
   LayoutGrid,
+  Factory,
+  Lightbulb,
+  Sparkles,
+  ChevronDown,
+  ChevronUp,
+  Play,
 } from 'lucide-react';
 import { LAB_TABS } from '../data/labCatalog';
 import { getLabDepth } from '../utils/depth';
@@ -31,6 +37,8 @@ import Lab9ArchDvfs from '../components/labs/Lab9ArchDvfs';
 import Lab10ChipLadder from '../components/labs/Lab10ChipLadder';
 import Lab11ServingCapacity from '../components/labs/Lab11ServingCapacity';
 import Lab12MemoryMapScale from '../components/labs/Lab12MemoryMapScale';
+import Lab13ChipFactory from '../components/labs/Lab13ChipFactory';
+import LabIntuitionDiagram from '../components/labs/LabIntuitionDiagram';
 
 const LAB_ICONS = {
   lab1: HardDrive,
@@ -45,6 +53,7 @@ const LAB_ICONS = {
   lab10: Trophy,
   lab11: Gauge,
   lab12: Network,
+  lab13: Factory,
 };
 
 export default function LabPage({
@@ -53,11 +62,14 @@ export default function LabPage({
   preset = null,
   presetNonce = 0,
   onOpenLesson,
+  onOpenLab,
 }) {
   const [depthFilter, setDepthFilter] = useState('all');
   const [overviewOpen, setOverviewOpen] = useState(false);
+  const [tipOpen, setTipOpen] = useState(true);
   const [railStuck, setRailStuck] = useState(false);
 
+  const navigateLab = onOpenLab || onSelectLab;
   const currentTab = LAB_TABS.find((t) => t.id === activeLab) || LAB_TABS[0];
 
   const activeChipRef = useRef(null);
@@ -111,7 +123,7 @@ export default function LabPage({
     <div className="py-5 sm:py-6 space-y-5">
       {/* Compact Lab Center Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div className="space-y-1">
+        <div className="space-y-1 min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <DepthBadge depth={getLabDepth(currentTab.id)} size="sm" />
             <span className="text-xs font-mono text-fg-subtle">
@@ -126,8 +138,19 @@ export default function LabPage({
           </p>
         </div>
 
-        {/* Linked Curriculum Lessons + Overview Toggle */}
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        {/* Linked Curriculum Lessons + Lab13 Pill + Overview Toggle */}
+        <div className="flex flex-wrap items-center gap-2 lg:max-w-[52%] lg:justify-end">
+          {currentTab.id !== 'lab13' && (
+            <button
+              type="button"
+              onClick={() => navigateLab && navigateLab('lab13')}
+              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-semibold border border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 hover:bg-emerald-500/20 transition-all active:scale-[0.97]"
+              title="直达全新动态芯片组装厂沙盒"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>新：芯片组装厂动态沙盒 (L13)</span>
+            </button>
+          )}
           {currentTab.linkedLessons &&
             currentTab.linkedLessons.map((lid) => (
               <button
@@ -226,6 +249,12 @@ export default function LabPage({
                 >
                   <span className={`font-mono text-[11px] ${isActive ? 'opacity-75' : 'text-fg-subtle'}`}>{numShort}</span>
                   <span>{tab.shortTitle}</span>
+                  {tab.isNew && (
+                    <span
+                      aria-label="全新实验室"
+                      className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0"
+                    />
+                  )}
                   {depthFilter === 'all' && <DepthMeter depth={getLabDepth(tab.id)} />}
                 </button>
               );
@@ -272,8 +301,13 @@ export default function LabPage({
                         <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-accent-fg' : 'text-fg-subtle'}`} />
                         <span className="font-mono text-[11px] text-fg-subtle w-7 shrink-0 tabular-nums">{numShort}</span>
                         <div className="min-w-0 flex-1">
-                          <div className={`text-[13.5px] font-semibold truncate ${isActive ? 'text-accent-fg' : 'text-fg'}`}>
-                            {tab.title}
+                          <div className={`text-[13.5px] font-semibold truncate flex items-center gap-1.5 ${isActive ? 'text-accent-fg' : 'text-fg'}`}>
+                            <span className="truncate">{tab.title}</span>
+                            {tab.isNew && (
+                              <span className="px-1.5 py-0.5 rounded-full text-[9px] font-mono font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-500 border border-emerald-500/30 shrink-0">
+                                NEW
+                              </span>
+                            )}
                           </div>
                           <p className="text-xs text-fg-muted truncate mt-0.5">{tab.desc}</p>
                         </div>
@@ -284,6 +318,82 @@ export default function LabPage({
               </div>
             );
           })}
+        </div>
+      )}
+
+      {/* Collapsible "10-Second Intuition Cheat Sheet" Bar */}
+      {(currentTab.intuitionTip || currentTab.tryThis) && (
+        <div className="rounded-2xl border border-line bg-surface/90 overflow-hidden transition-all">
+          <div className="flex items-center justify-between gap-3 px-4 py-2.5">
+            <button
+              type="button"
+              onClick={() => setTipOpen((v) => !v)}
+              aria-expanded={tipOpen}
+              className="flex items-center gap-2 min-w-0 flex-1 text-left group"
+            >
+              <span className="w-6 h-6 rounded-lg bg-sky-500/12 border border-sky-500/25 grid place-items-center shrink-0">
+                <Lightbulb className="w-3.5 h-3.5 text-sky-500 dark:text-sky-400" />
+              </span>
+              <span className="text-xs font-semibold text-fg shrink-0">
+                直觉小抄 · 10 秒看懂本实验
+              </span>
+              {!tipOpen && currentTab.intuitionTip && (
+                <span className="text-xs text-fg-muted truncate hidden sm:inline">
+                  — {currentTab.intuitionTip}
+                </span>
+              )}
+              <span className="ml-auto inline-flex items-center gap-1 text-[11px] font-mono text-fg-subtle group-hover:text-fg shrink-0">
+                <span className="hidden sm:inline">{tipOpen ? '收起' : '展开'}</span>
+                {tipOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+              </span>
+            </button>
+          </div>
+          {tipOpen && (
+            <div className="px-4 py-3 border-t border-line-soft/70 bg-well/40 grid md:grid-cols-12 gap-3.5 items-center">
+              {/* Left: Dedicated Vector Intuition Illustration */}
+              <div className="md:col-span-4 lg:col-span-3 w-full max-w-[272px] mx-auto md:mx-0">
+                <LabIntuitionDiagram labId={currentTab.id} />
+              </div>
+
+              {/* Right: Analogy + First Hands-On Step */}
+              <div className="md:col-span-8 lg:col-span-9 flex flex-col justify-center gap-2.5 min-w-0">
+                <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] font-mono text-fg-subtle">
+                  <span className="px-1.5 py-0.5 rounded bg-surface-2 border border-line/70 text-fg-muted font-semibold">
+                    {currentTab.number}
+                  </span>
+                  {currentTab.moduleTag && (
+                    <span className="px-1.5 py-0.5 rounded bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-300">
+                      {currentTab.moduleTag}
+                    </span>
+                  )}
+                  <span className="text-fg-subtle">· 图文速览 · 3 秒抓住核心瓶颈</span>
+                </div>
+
+                {currentTab.intuitionTip && (
+                  <div className="flex items-start gap-2">
+                    <span className="px-1.5 py-0.5 rounded bg-sky-500/12 text-sky-600 dark:text-sky-300 font-mono text-[10px] font-bold shrink-0 mt-0.5">
+                      大白话
+                    </span>
+                    <p className="text-xs sm:text-[13px] leading-relaxed text-fg">
+                      {currentTab.intuitionTip}
+                    </p>
+                  </div>
+                )}
+
+                {currentTab.tryThis && (
+                  <div className="flex items-start gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.06] px-2.5 py-2">
+                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 font-mono text-[10px] font-bold shrink-0 mt-0.5">
+                      <Play className="w-2.5 h-2.5 fill-current" />
+                      动手
+                    </span>
+                    <p className="text-xs leading-relaxed text-fg-muted">
+                      {currentTab.tryThis}
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
@@ -314,7 +424,7 @@ export default function LabPage({
           <Lab8NpuAdapter preset={preset} presetNonce={presetNonce} />
         )}
         {currentTab.id === 'lab9' && (
-          <Lab9ArchDvfs preset={preset} presetNonce={presetNonce} />
+          <Lab9ArchDvfs preset={preset} presetNonce={presetNonce} onOpenLab={navigateLab} />
         )}
         {currentTab.id === 'lab10' && (
           <Lab10ChipLadder preset={preset} presetNonce={presetNonce} />
@@ -324,6 +434,9 @@ export default function LabPage({
         )}
         {currentTab.id === 'lab12' && (
           <Lab12MemoryMapScale preset={preset} presetNonce={presetNonce} />
+        )}
+        {currentTab.id === 'lab13' && (
+          <Lab13ChipFactory preset={preset} presetNonce={presetNonce} onOpenLab={navigateLab} />
         )}
       </div>
     </div>

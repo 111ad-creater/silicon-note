@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Flame, Sliders, AlertOctagon, CheckCircle2, Sparkles } from 'lucide-react';
+import Lab6BoardSvg from './boards/Lab6BoardSvg';
 
 const MODEL_SIZES = [
   { id: '7B', paramsB: 7, label: '7B' },
@@ -172,7 +173,18 @@ export default function Lab6TrainMemory({ preset, presetNonce }) {
   const redLineBottomPct = (H100_LIMIT_GB / sim.chartCeiling) * 100;
 
   return (
-    <div className="grid lg:grid-cols-12 gap-6 items-start">
+    <div className="space-y-6">
+      {/* Live PCB Hardware Stage Theater */}
+      <Lab6BoardSvg
+        sim={sim}
+        modelId={modelId}
+        gpuCount={gpuCount}
+        zeroId={zeroId}
+        ckptMode={ckptMode}
+        limitGb={H100_LIMIT_GB}
+      />
+
+      <div className="grid lg:grid-cols-12 gap-6 items-start">
       {/* Left Control Panel */}
       <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-5 shadow-sm">
         <div className="flex items-center gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
@@ -463,6 +475,7 @@ export default function Lab6TrainMemory({ preset, presetNonce }) {
             </p>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

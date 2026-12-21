@@ -13,6 +13,7 @@ import {
   Server,
   Activity,
 } from 'lucide-react';
+import Lab11BoardSvg from './boards/Lab11BoardSvg';
 
 const SCHED_POLICIES = [
   {
@@ -538,6 +539,24 @@ export default function Lab11ServingCapacity({ preset, presetNonce }) {
             : '6 层漏斗：拒绝拍脑袋，从卡数/KV 预算一路算到真实 $/1M Token'}
         </div>
       </div>
+
+      {/* Live PCB Hardware Stage (Syncs with both Mode A and Mode B) */}
+      <Lab11BoardSvg
+        mode={mode}
+        schedPolicy={schedPolicy}
+        promptLen={promptLen}
+        activeDecodes={activeDecodes}
+        tokenBudget={tokenBudget}
+        pdLinkBwGBs={pdLinkBwGBs}
+        specDecode={specDecode}
+        specAlpha={specAlpha}
+        specGamma={specGamma}
+        schedSim={schedSim}
+        capSim={capSim}
+        prefixHitPct={prefixHitPct}
+        targetQps={targetQps}
+        sloTpotMs={sloTpotMs}
+      />
 
       {/* ================= MODE A: SCHEDULER TIMELINE ================= */}
       {mode === 'scheduler' && (

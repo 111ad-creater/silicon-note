@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Activity, Sliders, Cpu, Sparkles } from 'lucide-react';
+import Lab4BoardSvg from './boards/Lab4BoardSvg';
 
 export const ROOFLINE_CHIPS = [
   {
@@ -179,6 +180,17 @@ export default function Lab4Roofline({ preset, presetNonce }) {
 
   return (
     <div className="space-y-6">
+      {/* Live PCB Hardware Stage Theater */}
+      <Lab4BoardSvg
+        sim={sim}
+        batch={batch}
+        stage={stage}
+        precisionId={precisionId}
+        modelId={modelId}
+        showCompareGddr={showCompareGddr}
+        showOpBreakdown={showOpBreakdown}
+      />
+
       <div className="grid lg:grid-cols-12 gap-6 items-start">
         {/* Left Control Panel */}
         <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-5 shadow-sm">

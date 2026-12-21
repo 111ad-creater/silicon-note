@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Sliders,
 } from 'lucide-react';
+import Lab1BoardSvg from './boards/Lab1BoardSvg';
 
 const ATTENTION_MODES = [
   {
@@ -185,6 +186,17 @@ export default function Lab1KvCache({ preset, presetNonce }) {
           ))}
         </div>
       </div>
+
+      {/* Live Interactive PCB Hardware Stage */}
+      <Lab1BoardSvg
+        contextK={contextK}
+        concurrency={concurrency}
+        bandwidthGBs={bandwidthGBs}
+        attentionId={attentionId}
+        agenticMode={agenticMode}
+        agenticFp8Prefetch={agenticFp8Prefetch}
+        sim={sim}
+      />
 
       {/* 2026 Agentic KV I/O Wall Interactive Comparison Strip */}
       {agenticMode && (

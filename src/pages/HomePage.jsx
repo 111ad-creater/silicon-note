@@ -17,6 +17,7 @@ import {
   BookMarked,
   Bookmark,
   Star,
+  Factory,
 } from 'lucide-react';
 import { CURRICULUM_STAGES } from '../data/curriculum';
 import LearningHeatmap from '../components/LearningHeatmap';
@@ -101,7 +102,7 @@ export default function HomePage({
     {
       id: 'glossary',
       label: '核心黑话词典',
-      meta: '110 术语',
+      meta: '116 术语',
       icon: BookMarked,
     },
     {
@@ -137,7 +138,7 @@ export default function HomePage({
             <div className="flex flex-wrap items-center gap-2 pt-0.5">
               {[
                 '69 节核心课程',
-                '12 个交互实验室',
+                '13 个交互实验室',
                 '98 段精读代码',
                 '4 份工程交付模板',
               ].map((metric) => (
@@ -183,7 +184,7 @@ export default function HomePage({
                 className="sn-btn-secondary"
               >
                 <FlaskConical className="w-4 h-4 text-fg-subtle" />
-                <span>进入 12 合 1 交互实验室</span>
+                <span>进入 13 合 1 交互实验室</span>
               </button>
             </div>
 
@@ -543,17 +544,25 @@ export default function HomePage({
               别只靠想象，亲手拖滑块算清每一 GB 显存与带宽
             </h2>
             <p className="text-sm text-white/80 leading-relaxed">
-              12 套交互式硬件沙盒（KV Cache、Roofline、MLA、5D 并行、容量规划）与 9 关实战训练营，全部免费离线即用。
+              13 套交互式硬件沙盒（含全新动态芯片组装厂沙盒：供电/散热/热节流/Token 流，以及 KV Cache、Roofline、MLA、5D 并行、容量规划）与 9 关实战训练营，全部免费离线即用。
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => onOpenLab?.('lab13')}
+              className="inline-flex items-center gap-2 h-11 px-5 rounded-full text-[13.5px] font-semibold bg-white text-slate-950 hover:bg-white/90 shadow-sm transition-all active:scale-[0.97]"
+            >
+              <Factory className="w-4 h-4 text-emerald-600" />
+              <span>试玩芯片组装厂</span>
+            </button>
             <button
               type="button"
               onClick={() => onNavigate?.('lab')}
               className="sn-glass-chip inline-flex items-center gap-2 h-11 px-5 rounded-full text-[13.5px] font-semibold text-white hover:bg-white/25 transition-all active:scale-[0.97]"
             >
               <FlaskConical className="w-4 h-4" />
-              <span>打开 12 合 1 实验室</span>
+              <span>打开 13 合 1 实验室</span>
               <ArrowRight className="w-4 h-4" />
             </button>
             <button

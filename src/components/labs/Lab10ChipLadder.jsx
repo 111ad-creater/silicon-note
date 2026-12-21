@@ -13,6 +13,7 @@ import {
   PRESET_MODELS_LADDER,
   parseModelConfigJson,
 } from '../../data/chipLadder';
+import Lab10BoardSvg from './boards/Lab10BoardSvg';
 
 const PRECISION_OPTS = [
   { id: 'BF16', label: 'BF16 (2B)', bytes: 2 },
@@ -37,6 +38,7 @@ export default function Lab10ChipLadder({ preset, presetNonce }) {
   const [contextK, setContextK] = useState(8);
   const [concurrency, setConcurrency] = useState(16);
   const [sortBy, setSortBy] = useState('cost'); // 'cost' | 'speed' | 'efficiency'
+  const [focusedChipId, setFocusedChipId] = useState(null);
 
   const [configModalOpen, setConfigModalOpen] = useState(false);
   const [configInput, setConfigInput] = useState(SAMPLE_CONFIG_JSON);
@@ -144,8 +146,33 @@ export default function Lab10ChipLadder({ preset, presetNonce }) {
     };
   }, [selectedModel, precisionId, contextK, concurrency, sortBy]);
 
+  const focusedMeta = useMemo(() => {
+    const idx = rows.list.findIndex((r) => r.chip.id === focusedChipId);
+    if (idx >= 0) return { row: rows.list[idx], index: idx };
+    const bestIdx = rows.list.findIndex((r) => r.chip.id === rows.bestCostId);
+    const fallbackIdx = bestIdx >= 0 ? bestIdx : 0;
+    return { row: rows.list[fallbackIdx], index: fallbackIdx };
+  }, [rows, focusedChipId]);
+
   return (
     <div className="space-y-6">
+      {/* Live PCB Hardware Stage */}
+      <Lab10BoardSvg
+        focusedRow={focusedMeta.row}
+        rankIndex={focusedMeta.index}
+        totalChips={rows.list.length}
+        bestCostId={rows.bestCostId}
+        selectedModel={selectedModel}
+        precisionId={precisionId}
+        totalWeightsGB={rows.totalWeightsGB}
+        kvCacheTotalGB={rows.kvCacheTotalGB}
+        totalVramNeededGB={rows.totalVramNeededGB}
+        contextK={contextK}
+        concurrency={concurrency}
+        allChips={rows.list}
+        onSelectChip={setFocusedChipId}
+      />
+
       {/* Top Controls */}
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface p-5 sm:p-6 space-y-5 shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -317,13 +344,17 @@ export default function Lab10ChipLadder({ preset, presetNonce }) {
             <tbody className="divide-y divide-slate-200/80 dark:divide-slate-800/80">
               {rows.list.map((r) => {
                 const isBest = r.chip.id === rows.bestCostId;
+                const isFocused = focusedMeta.row?.chip.id === r.chip.id;
                 return (
                   <tr
                     key={r.chip.id}
-                    className={`transition-colors ${
-                      isBest
-                        ? 'bg-emerald-500/[0.08] dark:bg-emerald-500/10'
-                        : 'hover:bg-slate-50 dark:hover:bg-slate-900/50'
+                    onClick={() => setFocusedChipId(r.chip.id)}
+                    className={`cursor-pointer transition-colors ${
+                      isFocused
+                        ? 'bg-sky-500/[0.12] dark:bg-sky-500/15 ring-1 ring-inset ring-sky-400/50'
+                        : isBest
+                          ? 'bg-emerald-500/[0.08] dark:bg-emerald-500/10'
+                          : 'hover:bg-slate-50 dark:hover:bg-slate-900/50'
                     }`}
                   >
                     <td className="py-3 px-3">
@@ -331,6 +362,11 @@ export default function Lab10ChipLadder({ preset, presetNonce }) {
                         <span className="font-bold text-slate-900 dark:text-white">
                           {r.chip.name}
                         </span>
+                        {isFocused && (
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-500/20 border border-sky-400/50 text-sky-600 dark:text-sky-300">
+                            X光聚焦中
+                          </span>
+                        )}
                         {isBest && (
                           <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500 text-slate-950">
                             性价比最优

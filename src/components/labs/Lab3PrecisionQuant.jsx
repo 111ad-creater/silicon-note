@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Microscope, Sparkles, Sliders, ShieldAlert, CheckCircle2 } from 'lucide-react';
+import Lab3BoardSvg from './boards/Lab3BoardSvg';
 
 export const PRECISION_FORMATS = [
   {
@@ -264,6 +265,15 @@ export default function Lab3PrecisionQuant({ preset, presetNonce }) {
           </span>
         </div>
       </div>
+
+      {/* Live Interactive PCB Hardware Stage */}
+      <Lab3BoardSvg
+        fmtAObj={fmtAObj}
+        fmtBObj={fmtBObj}
+        outlierK={outlierK}
+        smoothQuant={smoothQuant}
+        quantSim={quantSim}
+      />
 
       {/* UPPER SECTION: BIT MICROSCOPE */}
       {showBits && (
