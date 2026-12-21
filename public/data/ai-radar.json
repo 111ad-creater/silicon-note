@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21 16:17 (UTC+8)",
+  "updated_at": "2026-12-22 01:57 (UTC+8)",
   "retention_days": 90,
-  "total_count": 91,
+  "total_count": 92,
   "items": [
     {
       "id": "radar-20261219-094f84e7",
@@ -50,11 +50,31 @@
       "collected_at": "2026-12-19 16:17"
     },
     {
+      "id": "radar-20261218-1fdb584c",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "主流LLM推理框架横向评测 涵盖量化支持与硬件兼容性",
+      "summary_zh": "深度对比了vLLM、SGLang、TensorRT-LLM与llama.cpp四大推理引擎。在KV缓存量化方面，vLLM与TensorRT-LLM已适配NVFP4等低精度格式；硬件生态上，SGLang与vLLM正加速扩展至AMD与国产算力平台。",
+      "original_en": "vLLM vs SGLang vs TensorRT-LLM vs llama.cpp: Inference Engines Compared. Dimension breakdown across KV cache quantization (FP8, NVFP4, INT8, INT4) and multi-backend hardware support.",
+      "source_platform": "Tech Media",
+      "author_handle": "@DEV Community",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Ffp8.co%2Fassets%2Fimages%2Farticles%2Fvllm-vs-sglang-vs-tensorrt-llm-vs-llama-cpp.webp",
+      "source_url": "https://dev.to/devtoaaron/vllm-vs-sglang-vs-tensorrt-llm-vs-llamacpp-compared-4jb7",
+      "published_at": "2026-12-18 22:08",
+      "tags": [
+        "推理引擎",
+        "vLLM",
+        "SGLang"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-22 01:57"
+    },
+    {
       "id": "radar-20261218-9c9163ee",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "谷歌Antigravity提供免费个人层级与完整Agent环境",
-      "summary_zh": "对比测评显示，谷歌Antigravity提供零美元每月的个人免费层级，包含完整的智能体开发环境，非常适合学生和预算有限的开发者进行日常AI辅助编程。",
+      "title_zh": "Google Antigravity推出个人免费层 提供完整Agent开发环境",
+      "summary_zh": "Google Antigravity个人版提供每月0美元的免费层级，直接面向开发者开放完整智能体执行环境与CLI支持。相比竞品完全收费模式，该免费计划极大降低了个人开发者搭建自主Agent的工作门槛。",
       "original_en": "Students and hobbyists on a $0 budget: Pick Antigravity. Its individual tier costs nothing and gives a full agent environment.",
       "source_platform": "Tech Media",
       "author_handle": "@Shattered",
@@ -62,13 +82,12 @@
       "source_url": "https://shattered.io/antigravity-vs-claude-code-65-5-vs-16-0-usage-dec-17",
       "published_at": "2026-12-18 19:38",
       "tags": [
-        "Antigravity",
-        "Free Tier",
-        "Developer Tools",
-        "AI Agent"
+        "开发者福利",
+        "Google",
+        "Agent工具"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-21 16:17"
+      "collected_at": "2026-12-22 01:57"
     },
     {
       "id": "radar-20261218-f6a5c7e0",
@@ -142,49 +161,66 @@
       "collected_at": "2026-12-21 16:17"
     },
     {
-      "id": "radar-20261218-57b3dc6b",
+      "id": "radar-20261217-57b3dc6b",
       "category": "ai_science",
       "verification": "official",
-      "title_zh": "AI 变革数学荣获《科学》杂志 2026 年度科学突破",
-      "summary_zh": "凭借在理论数学和计算机科学基础命题上的密集突破，《科学》杂志正式将 AI 革命评为 2026 年度突破。这一浪潮正深刻重塑全球顶尖学术研究的范式与边界。",
-      "original_en": "The AI revolution in math is Science’s 2026 Breakthrough of the Year. It’s undeniable that AI has now arrived at the frontier of research math.",
+      "title_zh": "Science发布2026年度突破 AI重塑数学与前沿科学发现",
+      "summary_zh": "Science将AI对数学研究的变革评选为2026年度重大科学突破。前沿模型正被深度应用于偏微分方程求解与高难度命题形式化推导，但海量AI产出论文的同行评审与学术冲击仍在数学界引发热烈探讨。",
+      "original_en": "Science’s 2026 Breakthrough of the Year: AI transforms math. It’s undeniable that AI has now arrived at the frontier of research math, marked by landmark proofs and structural transformation of research workflows.",
       "source_platform": "Nature",
-      "author_handle": "@AAAS Science",
+      "author_handle": "@Science Magazine",
       "image_url": "",
       "source_url": "https://www.science.org/content/article/breakthrough-2026",
-      "published_at": "2026-12-18 03:00",
+      "published_at": "2026-12-17 20:00",
       "tags": [
-        "AI Science",
-        "Breakthrough of the Year",
-        "Science Magazine"
+        "科学AI",
+        "数学命题",
+        "突破之年"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-19 16:17"
+      "collected_at": "2026-12-22 01:57"
     },
     {
       "id": "radar-20261217-d444ab9d",
       "category": "model_release",
       "verification": "official",
-      "title_zh": "MiniMax M4登顶开源模型榜单，成本低至0.47倍",
-      "summary_zh": "MiniMax M4在12月中旬发布的综合基准测试中表现优异，在开源条目中胜率排名第一，且每任务相对成本仅为典型模型的0.47倍。虽然未在单一领域斩获绝对第一，但其综合性价比确立了开源模型的新标杆。",
-      "original_en": "MiniMax M4 ranks ninth of 29 models overall and first among the entries the index marks open-weight, with a 65.5% average win rate across its 14 benchmarks and a relative cost per task of 0.47x the typical model.",
+      "title_zh": "MiniMax M4登顶SII开源权重榜 成本仅为基准0.47倍",
+      "summary_zh": "MiniMax M4在SII评测指数中位列开源权重模型榜首，综合胜率达65.5%。尽管在14个基准测试中未取得单项第一，但其在性价比维度表现抢眼，单任务成本仅为典型基准的0.47倍。",
+      "original_en": "In the index's 16 December 2026 refresh, MiniMax M4 ranks ninth of 29 models overall and first among the entries the index marks open-weight, with a 65.5% average win rate across its 14 benchmarks and a relative cost per task of 0.47× the typical model.",
       "source_platform": "Tech Media",
       "author_handle": "@OrcaRouter",
       "image_url": "https://cms.orcarouter.ai/api/media/file/minimax-m4-sii-top-open-weight-model-1.png",
       "source_url": "https://www.orcarouter.ai/blog/minimax-m4-sii-top-open-weight-model",
       "published_at": "2026-12-17 12:45",
       "tags": [
-        "MiniMax M4",
-        "Open Weight",
-        "LLM Benchmark"
+        "MiniMax",
+        "开源模型",
+        "推理成本"
       ],
       "model_spec": {
         "is_open_weight": true,
-        "hf_repo": "",
-        "params_summary": "Not specified",
-        "context_window": "Not specified"
+        "hf_repo": "RoosterGroup/MiniMax-M4-Distill-MiniCPM-V-4.7-1B-test",
+        "params_summary": "未公开完整参数规模",
+        "context_window": "未明确标明",
+        "config_verified": true,
+        "is_moe": false,
+        "num_layers": 24,
+        "hidden_size": 1024,
+        "gqa_ratio": 4.0,
+        "kv_kb_per_token_bf16": 48.0,
+        "max_context": 262144,
+        "raw_config": {
+          "num_hidden_layers": 24,
+          "hidden_size": 1024,
+          "intermediate_size": 3584,
+          "num_attention_heads": 8,
+          "num_key_value_heads": 2,
+          "vocab_size": 248094,
+          "max_position_embeddings": 262144,
+          "head_dim": 256
+        }
       },
-      "collected_at": "2026-12-21 16:17"
+      "collected_at": "2026-12-22 01:57"
     },
     {
       "id": "radar-20261217-d82a4f61",
@@ -233,6 +269,26 @@
       "collected_at": "2026-12-18 16:17"
     },
     {
+      "id": "radar-20261217-78c175fe",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "英伟达Rubin架构机柜拆解 576计算核心面临功耗墙挑战",
+      "summary_zh": "深度拆解NVIDIA Kyber NVL576超大规模机柜架构。该系统集成144个Rubin Ultra封装与576个计算Die，功耗激增至600kW，倒逼超大规模数据中心向800V高压直流供电标准演进。",
+      "original_en": "NVIDIA Kyber NVL576 Architecture Teardown: Inside the 600kW Rubin Ultra Megarack and the Looming AI Power Wall, featuring 144 Rubin Ultra Packages and 576 Compute Dies.",
+      "source_platform": "Tech Media",
+      "author_handle": "@The Silicon Report",
+      "image_url": "",
+      "source_url": "https://www.thesiliconreport.com/articles",
+      "published_at": "2026-12-17 01:00",
+      "tags": [
+        "英伟达",
+        "RubinUltra",
+        "机柜架构"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-22 01:57"
+    },
+    {
       "id": "radar-20261217-1b9edda1",
       "category": "model_release",
       "verification": "unverified",
@@ -276,27 +332,6 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-17 16:17"
-    },
-    {
-      "id": "radar-20261216-78c175fe",
-      "category": "ai_chip",
-      "verification": "official",
-      "title_zh": "英伟达Rubin Ultra与Kyber NVL576架构细节披露",
-      "summary_zh": "硬件评测报告深入剖析了600kW级别的Rubin Ultra超级机架架构，涵盖144个Rubin Ultra封装包与576个计算裸片，凸显出AI算力密度飙升对传统超大规模数据中心基础设施带来的严峻挑战。",
-      "original_en": "NVIDIA Kyber NVL576 Architecture Teardown: Inside the 600kW Rubin Ultra Megarack and the Looming AI Power Wall.",
-      "source_platform": "Tech Media",
-      "author_handle": "@TheSiliconReport",
-      "image_url": "",
-      "source_url": "https://www.thesiliconreport.com/articles",
-      "published_at": "2026-12-16 16:00",
-      "tags": [
-        "NVIDIA",
-        "Rubin Ultra",
-        "AI Chip",
-        "Hardware"
-      ],
-      "model_spec": null,
-      "collected_at": "2026-12-21 16:17"
     },
     {
       "id": "radar-20261216-b3754643",
