@@ -1,8 +1,29 @@
 {
-  "updated_at": "2026-12-20 16:17 (UTC+8)",
+  "updated_at": "2026-12-21 16:17 (UTC+8)",
   "retention_days": 90,
-  "total_count": 87,
+  "total_count": 91,
   "items": [
+    {
+      "id": "radar-20261219-094f84e7",
+      "category": "ai_science",
+      "verification": "official",
+      "title_zh": "2026年AI在科学界实现里程碑突破：助力攻克流体力学难题",
+      "summary_zh": "科技评论指出，人工智能在2026年正式跨越科学发现的第四大范式门槛，在顶尖研究人员的协作下，AI系统成功协助破解了数学与物理学中的长期世界级难题（如纳维-斯托克斯方程相关进展）。",
+      "original_en": "In 2026, artificial intelligence crossed a threshold in scientific discovery. Building on earlier milestones, AI systems working alongside leading researchers helped crack two of the hardest open problems in mathematics and physics.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Azeem Azhar",
+      "image_url": "https://substackcdn.com/image/youtube/w_728,c_limit/wBEnCmxOqOw",
+      "source_url": "https://www.exponentialview.co/p/fourth-era-science-ai",
+      "published_at": "2026-12-19 19:21",
+      "tags": [
+        "AI for Science",
+        "Navier-Stokes",
+        "Physics",
+        "Mathematics"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-21 16:17"
+    },
     {
       "id": "radar-20261219-87650b79",
       "category": "model_release",
@@ -27,6 +48,27 @@
         "highlights": "Reduces output tokens by 40%, cuts coding costs by 20% to 30%, supports multi-step office tasks and high-speed multi-agent runs."
       },
       "collected_at": "2026-12-19 16:17"
+    },
+    {
+      "id": "radar-20261218-9c9163ee",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "谷歌Antigravity提供免费个人层级与完整Agent环境",
+      "summary_zh": "对比测评显示，谷歌Antigravity提供零美元每月的个人免费层级，包含完整的智能体开发环境，非常适合学生和预算有限的开发者进行日常AI辅助编程。",
+      "original_en": "Students and hobbyists on a $0 budget: Pick Antigravity. Its individual tier costs nothing and gives a full agent environment.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Shattered",
+      "image_url": "https://shattered.io/wp-content/uploads/2026/12/antigravity-vs-claude-code-65-5-vs-16-0-usage-dec-17-img13.webp",
+      "source_url": "https://shattered.io/antigravity-vs-claude-code-65-5-vs-16-0-usage-dec-17",
+      "published_at": "2026-12-18 19:38",
+      "tags": [
+        "Antigravity",
+        "Free Tier",
+        "Developer Tools",
+        "AI Agent"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-21 16:17"
     },
     {
       "id": "radar-20261218-f6a5c7e0",
@@ -75,6 +117,31 @@
       "collected_at": "2026-12-19 16:17"
     },
     {
+      "id": "radar-20261218-e3a3303f",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "谷歌Gemini 4 Neon正式接入Devin编程框架",
+      "summary_zh": "Cognition发布的实测报告显示，其AI程序员Devin已正式引入谷歌Gemini 4 Neon来处理此前交由Claude Opus 5.5负责的任务。A/B测试表明其在保持任务范围、减少状态提示和处理阻塞方面表现更佳。",
+      "original_en": "We are now incorporating Google's Gemini 4 Neon into Devin's harness to handle many tasks previously routed to Opus 5.5, followed by a working-style radar chart comparing Claude Opus 5.5 and Gemini 4 Neon.",
+      "source_platform": "Official Blog",
+      "author_handle": "@Cognition",
+      "image_url": "https://cms.orcarouter.ai/api/media/file/gemini-4-neon-devin-harness-report-1.png",
+      "source_url": "https://www.orcarouter.ai/blog/gemini-4-neon-devin-harness-report",
+      "published_at": "2026-12-18 05:28",
+      "tags": [
+        "Gemini 4 Neon",
+        "Devin",
+        "AI Agent"
+      ],
+      "model_spec": {
+        "is_open_weight": false,
+        "context_window": "Not specified",
+        "api_pricing": "Standard Google AI pricing",
+        "highlights": "Integrated into Devin harness, 22.1% fewer scope complaints"
+      },
+      "collected_at": "2026-12-21 16:17"
+    },
+    {
       "id": "radar-20261218-57b3dc6b",
       "category": "ai_science",
       "verification": "official",
@@ -98,9 +165,9 @@
       "id": "radar-20261217-d444ab9d",
       "category": "model_release",
       "verification": "official",
-      "title_zh": "MiniMax M4登顶SII开源模型榜",
-      "summary_zh": "MiniMax M4在12月16日的SII索引刷新中位列开源模型首位，在14项基准测试中平均胜率为65.5%，其任务相对成本仅为典型模型的0.47倍。",
-      "original_en": "In the index's 16 December 2026 refresh, MiniMax M4 ranks ninth of 29 models overall and first among the entries the index marks open-weight, with a 65.5% average win rate.",
+      "title_zh": "MiniMax M4登顶开源模型榜单，成本低至0.47倍",
+      "summary_zh": "MiniMax M4在12月中旬发布的综合基准测试中表现优异，在开源条目中胜率排名第一，且每任务相对成本仅为典型模型的0.47倍。虽然未在单一领域斩获绝对第一，但其综合性价比确立了开源模型的新标杆。",
+      "original_en": "MiniMax M4 ranks ninth of 29 models overall and first among the entries the index marks open-weight, with a 65.5% average win rate across its 14 benchmarks and a relative cost per task of 0.47x the typical model.",
       "source_platform": "Tech Media",
       "author_handle": "@OrcaRouter",
       "image_url": "https://cms.orcarouter.ai/api/media/file/minimax-m4-sii-top-open-weight-model-1.png",
@@ -108,16 +175,16 @@
       "published_at": "2026-12-17 12:45",
       "tags": [
         "MiniMax M4",
-        "开源模型",
-        "SII指数"
+        "Open Weight",
+        "LLM Benchmark"
       ],
       "model_spec": {
         "is_open_weight": true,
         "hf_repo": "",
-        "params_summary": "",
-        "context_window": "未知"
+        "params_summary": "Not specified",
+        "context_window": "Not specified"
       },
-      "collected_at": "2026-12-18 16:17"
+      "collected_at": "2026-12-21 16:17"
     },
     {
       "id": "radar-20261217-d82a4f61",
@@ -169,45 +236,26 @@
       "id": "radar-20261217-1b9edda1",
       "category": "model_release",
       "verification": "unverified",
-      "title_zh": "Inkling 2 Big 旗舰模型传闻与 DeepSeek V4.1 性能对比",
-      "summary_zh": "社区传闻正在酝酿第二代 Inkling 旗舰模型，同时流出的代码基准测试显示，DeepSeek V4.1 Flash 1214 开源检查点在部分高难度任务中以极低成本匹配前沿模型。该 API 于 12 月 14 日上线，目前相关性能宣称主要依托社区基准评测。由于缺乏完整的官方白皮书与独立复核，暂列为未证实状态。",
-      "original_en": "Inkling 2 Big is a community nickname for a larger second-generation Inkling model. A 16 December post on X quoted a coding benchmark showing DeepSeek V4.1 Flash 1214 matching frontier models at a fraction of their cost.",
-      "source_platform": "Tech Media",
-      "author_handle": "@orcarouter",
-      "image_url": "https://www.orcarouter.ai/orca-og-v3.png",
+      "title_zh": "社区传闻Inkling 2大杯旗舰版细节曝光",
+      "summary_zh": "社媒流传的代码基准测试及官方提示暗示第二代Inkling大模型将推出旗舰版本。相关讨论主要聚焦于其能否在最具挑战性的编码任务上以极低成本对标前沿闭源模型。",
+      "original_en": "What exists is a community nickname for a larger second-generation Inkling model, a short paper trail of hints inside official Inkling 2 posts, and a 16 December post on X from @teortaxesTex.",
+      "source_platform": "X (Twitter)",
+      "author_handle": "@teortaxesTex",
+      "image_url": "https://cms.orcarouter.ai/api/media/file/inkling-2-big-leak-1.png",
       "source_url": "https://www.orcarouter.ai/blog/inkling-2-big-leak",
       "published_at": "2026-12-17 00:56",
       "tags": [
-        "Model Release",
-        "DeepSeek",
-        "LLM Benchmark"
+        "Inkling 2 Big",
+        "Model Leak",
+        "LLM"
       ],
       "model_spec": {
-        "is_open_weight": true,
-        "hf_repo": "deepseek-ai/DeepSeek-V4.1-Flash",
-        "params_summary": "Unknown",
-        "context_window": "128k",
-        "api_pricing": null,
-        "highlights": null,
-        "config_verified": true,
-        "is_moe": true,
-        "num_layers": 40,
-        "hidden_size": 5120,
-        "gqa_ratio": 64.0,
-        "kv_kb_per_token_bf16": 80.0,
-        "max_context": 1048576,
-        "raw_config": {
-          "num_hidden_layers": 40,
-          "hidden_size": 5120,
-          "num_attention_heads": 64,
-          "num_key_value_heads": 1,
-          "vocab_size": 129280,
-          "num_experts_per_tok": 6,
-          "max_position_embeddings": 1048576,
-          "head_dim": 512
-        }
+        "is_open_weight": false,
+        "context_window": "Not specified",
+        "api_pricing": "Not specified",
+        "highlights": "Rumored flagship model tracking coding benchmarks"
       },
-      "collected_at": "2026-12-20 16:17"
+      "collected_at": "2026-12-21 16:17"
     },
     {
       "id": "radar-20261216-41d06728",
@@ -233,21 +281,22 @@
       "id": "radar-20261216-78c175fe",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "英伟达 Kyber NVL576 架构拆解：迎战 600kW 巨型机架",
-      "summary_zh": "硬件分析报告深度剖析了英伟达 Rubin Ultra 架构与 800V 直流变电站方案。面对 576 个计算 Die 带来的宏大供电需求，传统数据中心基础设施正面临严峻挑战。",
-      "original_en": "Engineering the 800V DC Substation-on-a-Skid: 144 Rubin Ultra Packages, 576 Compute Dies, and the Collapse of Conventional Hyperscale Facility Infrastructure.",
+      "title_zh": "英伟达Rubin Ultra与Kyber NVL576架构细节披露",
+      "summary_zh": "硬件评测报告深入剖析了600kW级别的Rubin Ultra超级机架架构，涵盖144个Rubin Ultra封装包与576个计算裸片，凸显出AI算力密度飙升对传统超大规模数据中心基础设施带来的严峻挑战。",
+      "original_en": "NVIDIA Kyber NVL576 Architecture Teardown: Inside the 600kW Rubin Ultra Megarack and the Looming AI Power Wall.",
       "source_platform": "Tech Media",
-      "author_handle": "@The Silicon Report",
+      "author_handle": "@TheSiliconReport",
       "image_url": "",
       "source_url": "https://www.thesiliconreport.com/articles",
       "published_at": "2026-12-16 16:00",
       "tags": [
-        "AI Chip",
         "NVIDIA",
-        "Hardware Architecture"
+        "Rubin Ultra",
+        "AI Chip",
+        "Hardware"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-19 16:17"
+      "collected_at": "2026-12-21 16:17"
     },
     {
       "id": "radar-20261216-b3754643",
@@ -318,21 +367,23 @@
       "id": "radar-20261216-7d1e894d",
       "category": "ai_science",
       "verification": "official",
-      "title_zh": "AlphaProof Nexus 结合 Lean 验证自主解决多项数学猜想",
-      "summary_zh": "Google DeepMind 推出的大模型驱动形式化证明搜索系统 AlphaProof Nexus，将大语言模型与 Lean 验证相结合以攻克开放数学难题。该系统已自主解决 353 个厄多斯问题中的 9 个，以及 492 个 OEIS 猜想中的 44 个，相关开源证明涵盖组合数学、图论及量子光学等领域。",
-      "original_en": "AlphaProof Nexus pairs large language models with Lean verification to solve open mathematics problems, autonomously resolving 9 of 353 Erdős problems and 44 of 492 OEIS conjectures with released formal proofs.",
+      "title_zh": "AlphaProof Nexus开源：大模型与形式化验证结合破解数学难题",
       "source_platform": "GitHub",
       "author_handle": "@ai4s-research",
-      "image_url": "https://opengraph.githubassets.com/323400c1c4567e337d0e73db3de65add69c26d8b88ec7947fcffc3788113e8ff/ai4s-research/awesome-ai-for-science",
+      "image_url": "https://opengraph.githubassets.com/76418846d82ce9804337cdc5ad1287b3ba311b81d53b6876255261a05ee8f05a/ai4s-research/awesome-ai-for-science",
       "source_url": "https://github.com/ai-boost/awesome-ai-for-science",
       "published_at": "2026-12-16 09:00",
+      "summary_zh": "DeepMind推出的AlphaProof Nexus结合了大语言模型与Lean形式化验证系统，自主解决了多达9个Erdos问题以及44个OEIS猜想，在组合学、图数论等领域取得了突破性进展。",
+      "original_en": "LLM-driven formal proof search system that pairs large language models with Lean verification to solve open mathematics problems; autonomously resolved 9 of 353 Erdos problems.",
+      "published_at_parsed": "2026-12-16 09:00",
       "tags": [
-        "AI Science",
         "AlphaProof",
-        "Mathematics"
+        "DeepMind",
+        "AI for Science",
+        "Lean"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-20 16:17"
+      "collected_at": "2026-12-21 16:17"
     },
     {
       "id": "radar-20261216-0f722ffb",
@@ -453,6 +504,27 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-18 16:17"
+    },
+    {
+      "id": "radar-20261215-62bfac31",
+      "category": "ai_science",
+      "verification": "official",
+      "title_zh": "综述：AI在科学多学科交叉应用中的前沿进展",
+      "summary_zh": "arXiv发布的技术综述系统总结了AI在数学定理机器证明、材料科学与化学中的深度模拟、以及地球行星科学事件检测中的广泛应用，全面展示了深度学习在各科研垂直领域的落地范式。",
+      "original_en": "Mathematics relies on Solve covering theorem proving and symbolic or numerical equation solving and Simulate. Simulation also plays a prominent role in Materials Science, Chemistry, and Engineering.",
+      "source_platform": "arXiv",
+      "author_handle": "@arXiv",
+      "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+      "source_url": "https://arxiv.org/html/2609.28504",
+      "published_at": "2026-12-15 13:00",
+      "tags": [
+        "AI for Science",
+        "Review",
+        "Simulation",
+        "Materials Science"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-21 16:17"
     },
     {
       "id": "radar-20261215-8db9fe80",
@@ -969,21 +1041,22 @@
       "id": "radar-20261211-ddb81a07",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "vLLM 与 TensorRT-LLM 及 SGLang 推理吞吐与缓存对比",
-      "summary_zh": "针对 H100 SXM、FP8 及 Llama-3.1-8B 配置的基准测试显示，SGLang 在 RadixAttention 策略下前缀缓存重用加速比达 4.1 倍，表现亮眼。TensorRT-LLM 和 vLLM 在 KV 缓存开销控制与页式管理上也各具优势。该测试为高并发大模型推理部署提供了重要的架构选型决策矩阵。",
-      "original_en": "Benchmarking serving throughput and KV-cache paging on H100 SXM, SGLang achieves 4.1x prefix-cache hit speedup using RadixAttention, while TensorRT-LLM and vLLM exhibit low cache overhead via pooled and block pages respectively.",
+      "title_zh": "主流推理引擎吞吐量与KV缓存分页深度测评",
+      "summary_zh": "针对vLLM、TensorRT-LLM和SGLang在H100集群上的实测数据表明，SGLang凭借RadixAttention在前缀缓存命中速度上达到4.1倍提升，而各框架的KV缓存开销均控制在2%至4%之间。",
+      "original_en": "Prefix-cache hit speedup (reuse 2k-token prefix): vLLM 1.9x, TensorRT-LLM 2.4x, SGLang 4.1x (RadixAttention, longest-match).",
       "source_platform": "Tech Media",
-      "author_handle": "@grfdsasdvef",
+      "author_handle": "@DEV Community",
       "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fq8n114lfwjcg2rdl2lys.png",
       "source_url": "https://dev.to/grfdsasdvef/vllm-vs-tensorrt-llm-vs-sglang-serving-throughput-kv-cache-paging-speculative-decoding-35op",
       "published_at": "2026-12-11 00:16",
       "tags": [
-        "AI Chip",
-        "Inference",
-        "vLLM"
+        "vLLM",
+        "TensorRT-LLM",
+        "SGLang",
+        "Inference"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-20 16:17"
+      "collected_at": "2026-12-21 16:17"
     },
     {
       "id": "radar-20261210-d901eeb0",
@@ -1069,21 +1142,22 @@
       "id": "radar-20261210-e616124b",
       "category": "ai_science",
       "verification": "preprint",
-      "title_zh": "谷歌研究团队利用 Lean 4 形式化验证布尔函数 q 稳定性猜想",
-      "summary_zh": "Adel Javanmard 等人于 2026 年 12 月在 arXiv 提交预印本，宣布完成了对对称 q 稳定性猜想的完整机器检查证明，所有主要定理和数值证书均在 Lean 4 中得到形式化验证。虽然社交媒体流传关于 Gemini 4 构建 1.78 亿行代码的传闻，但论文本身并未提及此说法，成果目前处于预印本阶段。",
-      "original_en": "A Google Research preprint claims a complete, machine-checked proof of the symmetric q-stability conjecture, with main theorems formally verified in Lean 4. Social posts added unverified claims of a 1.78 billion line proof built with Gemini 4.",
+      "title_zh": "谷歌研究团队利用Lean 4完成对称q稳定性猜想形式化证明",
+      "summary_zh": "Adel Javanmard等人在arXiv提交的预印本论文表明，他们对布尔函数的对称q稳定性猜想给出了完整的机器检查证明。社交媒体流传的17.8亿行规模主要由AI辅助生成流程产生，论文本身已包含Lean 4的完整验证证书。",
+      "original_en": "A Google Research preprint claims a complete, machine-checked proof of the symmetric q-stability conjecture for Boolean functions on the range from 1/2 to 9, verified in Lean 4.",
       "source_platform": "arXiv",
-      "author_handle": "@GoogleResearch",
+      "author_handle": "@Google Research",
       "image_url": "https://explainx.ai/images/blog-library/fact-check-magnifier.webp",
       "source_url": "https://explainx.ai/blog/google-research-q-stability-conjecture-lean-proof-gemini-4-1-78-billion-lines-claimed-vs-verified-december-2026",
       "published_at": "2026-12-10 08:00",
       "tags": [
-        "AI Science",
         "Lean 4",
-        "Formal Proof"
+        "Formal Verification",
+        "Mathematics",
+        "Google Research"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-20 16:17"
+      "collected_at": "2026-12-21 16:17"
     },
     {
       "id": "radar-20261210-d849bbea",
