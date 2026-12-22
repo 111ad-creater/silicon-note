@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-22 16:17 (UTC+8)",
+  "updated_at": "2026-12-23 01:00 (UTC+8)",
   "retention_days": 90,
-  "total_count": 92,
+  "total_count": 95,
   "items": [
     {
       "id": "radar-20261219-094f84e7",
@@ -25,29 +25,98 @@
       "collected_at": "2026-12-21 16:17"
     },
     {
-      "id": "radar-20261219-87650b79",
-      "category": "model_release",
+      "id": "radar-20261219-22e41e8a",
+      "category": "ai_chip",
       "verification": "official",
-      "title_zh": "谷歌发布 Gemini Helium 旨在降低高吞吐编码与代理成本",
-      "summary_zh": "谷歌发布了低成本高效能模型 Gemini Helium 以替代 Hydrogen，专为大批量工作流和子代理并行设计。该模型在保持相同智商评分的同时，大幅减少了输出 Token 消耗并降低了编码任务成本。",
-      "original_en": "Google has released Gemini Helium, a fast, low-cost model that replaces Gemini 4 Hydrogen barely five weeks after Hydrogen launched. Google built it for high-volume work, coding and teams of AI subagents running in parallel.",
+      "title_zh": "AI基础设施与硬件全景梳理：从Hopper到Blackwell架构",
+      "summary_zh": "全面梳理了当前主流AI基础设施与硬件生态，涵盖NVIDIA H200、H800、Blackwell Ultra架构的HGX B300及Rubin平台基板，以及AMD Instinct MI300和MI350系列等核心算力芯片。",
+      "original_en": "Hopper-generation GPU with 141GB HBM3e; HGX B300 Blackwell Ultra eight GPU baseboard, the successor to HGX B200 for inference heavy clusters.",
+      "source_platform": "Official Blog",
+      "author_handle": "@The World of AI",
+      "image_url": "https://theworldofai.org/brand/og.png",
+      "source_url": "https://theworldofai.org/ai-ecosystem/technology-and-core-infrastructure/ai-infrastructure-and-hardware",
+      "published_at": "2026-12-19 01:00",
+      "tags": [
+        "AI芯片",
+        "GPU",
+        "硬件生态",
+        "NVIDIA"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-23 01:00"
+    },
+    {
+      "id": "radar-20261219-87650b79",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "Google发布Gemini Helium模型，降低高并发编程成本",
+      "summary_zh": "Google推出定位高效能与高并发负载的Gemini Helium模型以替代Hydrogen。该模型在默认思考设置下匹配前代智能水平，同时减少40%以上的输出Token，并降低代码生成成本20%至30%。",
+      "original_en": "Google released Gemini Helium, a fast, low-cost model built for high-volume work, coding and teams of AI subagents running in parallel, reducing estimated coding costs by 20% to 30%.",
       "source_platform": "Tech Media",
       "author_handle": "@The Next Web",
       "image_url": "https://media.thenextweb.com/2026/12/google-gemini-logo-glowing-ring-deepmind.jpg",
       "source_url": "https://thenextweb.com/news/gemini-helium-replaces-hydrogen-google",
       "published_at": "2026-12-19 00:40",
       "tags": [
-        "Model Release",
-        "Gemini",
-        "Google"
+        "Google",
+        "Gemini Helium",
+        "开发者福利",
+        "大模型发布"
       ],
       "model_spec": {
         "is_open_weight": false,
-        "context_window": "Standard Gemini 4 window",
-        "api_pricing": "$1.50 per million input tokens, $7.50 per million output tokens",
-        "highlights": "Reduces output tokens by 40%, cuts coding costs by 20% to 30%, supports multi-step office tasks and high-speed multi-agent runs."
+        "context_window": "Standard",
+        "api_pricing": "$1.50/M input, $7.50/M output",
+        "highlights": "Optimized for high-volume workloads and parallel subagents with lower token consumption."
       },
-      "collected_at": "2026-12-19 16:17"
+      "collected_at": "2026-12-23 01:00"
+    },
+    {
+      "id": "radar-20261219-d714817a",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "OpenAI推出具备视频理解能力的全双工GPT-Live-1.2模型",
+      "summary_zh": "OpenAI发布全新全双工模型版本GPT-Live-1.2，新增强大的实时视频理解与屏幕共享交互能力，用户可通过手机镜头或屏幕共享让ChatGPT提供实时的场景视觉解答。",
+      "original_en": "OpenAI launched a new version of its full-duplex model, called GPT-Live-1.2, that can understand video, allowing users to show ChatGPT what’s around them through their phone camera.",
+      "source_platform": "Tech Media",
+      "author_handle": "@TechCrunch",
+      "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/GPT-Live-translation.jpeg?resize=1200,675",
+      "source_url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+      "published_at": "2026-12-19 00:00",
+      "tags": [
+        "OpenAI",
+        "ChatGPT",
+        "多模态",
+        "视频通话"
+      ],
+      "model_spec": {
+        "is_open_weight": false,
+        "context_window": "Standard",
+        "api_pricing": "Standard ChatGPT Plus/Team pricing",
+        "highlights": "Real-time full-duplex interaction with video perception and screen sharing capabilities."
+      },
+      "collected_at": "2026-12-23 01:00"
+    },
+    {
+      "id": "radar-20261218-94a12644",
+      "category": "ai_science",
+      "verification": "preprint",
+      "title_zh": "AI模型提出瓦利ант47年历史猜想证明",
+      "summary_zh": "AI模型近期给出了关于计算机科学复杂性理论中著名问题VP不等于VNP的证明提案。虽然数学界目前仍在对该证明进行形式化与人工验证，但被视为计算复杂度领域的一项重大进展。",
+      "original_en": "AI models reportedly produced proofs of Valiant’s conjecture that VP does not equal VNP, though human mathematicians are still verifying the proof.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Phys.org",
+      "image_url": "",
+      "source_url": "https://phys.org/news/2026-12-ai-proof-valiant-year-conjecture.html",
+      "published_at": "2026-12-18 23:00",
+      "tags": [
+        "复杂度理论",
+        "AI证明",
+        "计算机科学",
+        "学术前沿"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-23 01:00"
     },
     {
       "id": "radar-20261218-1fdb584c",
@@ -111,29 +180,24 @@
     },
     {
       "id": "radar-20261218-0994f3b1",
-      "category": "model_release",
-      "verification": "official",
-      "title_zh": "Perplexity 推出面向工程领域的 macOS 与命令行多模型切换智能体",
-      "summary_zh": "Perplexity 面向 Mac 和 Linux 终端推出了 Engineering 编码代理，支持在保持共享任务历史的同时无缝切换不同底层大模型，并实现代码编写与审查的多智能体协同。",
-      "original_en": "Perplexity launched Perplexity for Engineering on December 17, 2026, with Pro and Max access through its Mac app and command-line tool for macOS and Linux.",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "Perplexity推出面向工程的命令行与Mac编码代理工具",
+      "summary_zh": "Perplexity正式发布Perplexity for Engineering，支持Pro和Max用户通过Mac应用及命令行工具进行无缝模型切换，并可保持跨任务的历史记录与多代理协同工作。",
+      "original_en": "Perplexity launched Perplexity for Engineering on Mac and the command line, promising shared task history and work across connected computers, allowing engineers to switch models between messages.",
       "source_platform": "Tech Media",
       "author_handle": "@Digg",
       "image_url": "",
       "source_url": "https://digg.com/tech/8a8hd5tx",
       "published_at": "2026-12-18 05:58",
       "tags": [
-        "Model Release",
         "Perplexity",
-        "Coding Agent",
-        "Developer Tool"
+        "编码代理",
+        "开发者工具",
+        "效率福利"
       ],
-      "model_spec": {
-        "is_open_weight": false,
-        "context_window": "Cross-session shared context",
-        "api_pricing": "Pro and Max tier access",
-        "highlights": "Enables instant model switching without losing task history, multi-machine agent coordination, and specialized reviewer-writer pairings."
-      },
-      "collected_at": "2026-12-19 16:17"
+      "model_spec": null,
+      "collected_at": "2026-12-23 01:00"
     },
     {
       "id": "radar-20261218-e3a3303f",
@@ -164,9 +228,9 @@
       "id": "radar-20261218-57b3dc6b",
       "category": "ai_science",
       "verification": "official",
-      "title_zh": "AI 变革数学荣获《科学》杂志 2026 年度突破",
-      "summary_zh": "《科学》杂志将 AI 变革数学评为 2026 年度突破，标志着人工智能已正式进军基础数学研究前沿。近期 OpenAI 与 Anthropic 独立报告了对黎曼猜想、纳维-斯托克斯方程及指数时间假说的 AI 辅助进展，引发学术界广泛关注与反思。",
-      "original_en": "The AI revolution in math is Science’s 2026 Breakthrough of the Year, marking its arrival at the frontier of research math.",
+      "title_zh": "《科学》杂志评选2026年度突破：AI彻底变革数学研究",
+      "summary_zh": "《Science》杂志正式将“AI在数学领域的革命”评为2026年度科学突破。AI模型在今年频频涉足并推动长期未解的数学与计算理论问题，标志着科学研究进入全新范式。",
+      "original_en": "The AI revolution in math is Science’s 2026 Breakthrough of the Year. It’s undeniable that AI has now arrived at the frontier of research math.",
       "source_platform": "Nature",
       "author_handle": "@Science Magazine",
       "image_url": "",
@@ -174,19 +238,20 @@
       "published_at": "2026-12-18 03:00",
       "tags": [
         "年度突破",
-        "科学发现",
-        "数学突破"
+        "Science",
+        "AI数学",
+        "科研范式"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-22 16:17"
+      "collected_at": "2026-12-23 01:00"
     },
     {
       "id": "radar-20261217-d444ab9d",
       "category": "model_release",
       "verification": "official",
-      "title_zh": "MiniMax M4登顶SII开源权重榜 成本仅为基准0.47倍",
-      "summary_zh": "MiniMax M4在SII评测指数中位列开源权重模型榜首，综合胜率达65.5%。尽管在14个基准测试中未取得单项第一，但其在性价比维度表现抢眼，单任务成本仅为典型基准的0.47倍。",
-      "original_en": "In the index's 16 December 2026 refresh, MiniMax M4 ranks ninth of 29 models overall and first among the entries the index marks open-weight, with a 65.5% average win rate across its 14 benchmarks and a relative cost per task of 0.47× the typical model.",
+      "title_zh": "MiniMax M4登顶开源模型榜单，性价比显著",
+      "summary_zh": "MiniMax M4在12月的公开基准测试中表现优异，在开源条目中排名第一，平均胜率达65.5%，且相对任务成本仅为典型模型的0.47倍。该模型在14个基准测试中展现出极高的综合效率与经济性。",
+      "original_en": "MiniMax M4 ranks ninth of 29 models overall and first among the entries the index marks open-weight, with a 65.5% average win rate across its 14 benchmarks and a relative cost per task of 0.47× the typical model.",
       "source_platform": "Tech Media",
       "author_handle": "@OrcaRouter",
       "image_url": "https://cms.orcarouter.ai/api/media/file/minimax-m4-sii-top-open-weight-model-1.png",
@@ -195,13 +260,13 @@
       "tags": [
         "MiniMax",
         "开源模型",
-        "推理成本"
+        "基准测试"
       ],
       "model_spec": {
         "is_open_weight": true,
         "hf_repo": "RoosterGroup/MiniMax-M4-Distill-MiniCPM-V-4.7-1B-test",
-        "params_summary": "未公开完整参数规模",
-        "context_window": "未明确标明",
+        "params_summary": "Not specified",
+        "context_window": "Standard",
         "config_verified": true,
         "is_moe": false,
         "num_layers": 24,
@@ -220,7 +285,7 @@
           "head_dim": 256
         }
       },
-      "collected_at": "2026-12-22 01:57"
+      "collected_at": "2026-12-23 01:00"
     },
     {
       "id": "radar-20261217-d82a4f61",
@@ -1076,8 +1141,8 @@
       "id": "radar-20261211-ddb81a07",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "主流推理引擎吞吐量与KV缓存分页深度测评",
-      "summary_zh": "针对vLLM、TensorRT-LLM和SGLang在H100集群上的实测数据表明，SGLang凭借RadixAttention在前缀缓存命中速度上达到4.1倍提升，而各框架的KV缓存开销均控制在2%至4%之间。",
+      "title_zh": "主流大模型推理框架性能对比：vLLM、TensorRT-LLM与SGLang",
+      "summary_zh": "最新基准测试评估了vLLM 0.11、TensorRT-LLM 1.3和SGLang 0.5在H100上的服务吞吐量、KV缓存分页及投机解码表现。结果表明，SGLang凭借RadixAttention在长前缀缓存命中上实现了4.1倍的加速。",
       "original_en": "Prefix-cache hit speedup (reuse 2k-token prefix): vLLM 1.9x, TensorRT-LLM 2.4x, SGLang 4.1x (RadixAttention, longest-match).",
       "source_platform": "Tech Media",
       "author_handle": "@DEV Community",
@@ -1085,13 +1150,13 @@
       "source_url": "https://dev.to/grfdsasdvef/vllm-vs-tensorrt-llm-vs-sglang-serving-throughput-kv-cache-paging-speculative-decoding-35op",
       "published_at": "2026-12-11 00:16",
       "tags": [
+        "推理优化",
         "vLLM",
-        "TensorRT-LLM",
         "SGLang",
-        "Inference"
+        "GPU加速"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-21 16:17"
+      "collected_at": "2026-12-23 01:00"
     },
     {
       "id": "radar-20261210-d901eeb0",
@@ -1177,21 +1242,22 @@
       "id": "radar-20261210-e616124b",
       "category": "ai_science",
       "verification": "preprint",
-      "title_zh": "谷歌研究院发布基于 Lean 4 的 q-稳定性猜想证明",
-      "summary_zh": "谷歌研究院预印本论文宣称对布尔函数的对称 q-稳定性猜想给出了完整的机器检查证明，主定理及数值证书在 Lean 4 中完成形式化验证。社媒流传的 Gemini 4 生成 1.78 亿行代码的说法并未出现在原始论文中。",
-      "original_en": "A Google Research preprint claims a complete, machine-checked proof of the symmetric q-stability conjecture, formally verified in Lean 4.",
+      "title_zh": "Google Research预印本：Lean 4形式化验证布尔函数q稳定性猜想",
+      "summary_zh": "Google Research发布预印本，宣称对布尔函数对称q稳定性猜想给出了完整的、经过机器检查的证明，其主要定理和所有数值证书已在Lean 4中完成形式化验证。",
+      "original_en": "The arXiv paper says its main theorems and all numerical certificates are formally verified in Lean 4, addressing the symmetric q-stability conjecture for Boolean functions.",
       "source_platform": "arXiv",
       "author_handle": "@Google Research",
       "image_url": "https://explainx.ai/images/blog-library/fact-check-magnifier.webp",
       "source_url": "https://explainx.ai/blog/google-research-q-stability-conjecture-lean-proof-gemini-4-1-78-billion-lines-claimed-vs-verified-december-2026",
       "published_at": "2026-12-10 08:00",
       "tags": [
-        "数学",
         "形式化验证",
-        "Lean 4"
+        "Lean 4",
+        "数学证明",
+        "AI科学"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-22 16:17"
+      "collected_at": "2026-12-23 01:00"
     },
     {
       "id": "radar-20261210-d849bbea",
