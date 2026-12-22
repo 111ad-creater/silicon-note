@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22 01:57 (UTC+8)",
+  "updated_at": "2026-12-22 16:17 (UTC+8)",
   "retention_days": 90,
   "total_count": 92,
   "items": [
@@ -73,21 +73,21 @@
       "id": "radar-20261218-9c9163ee",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "Google Antigravity推出个人免费层 提供完整Agent开发环境",
-      "summary_zh": "Google Antigravity个人版提供每月0美元的免费层级，直接面向开发者开放完整智能体执行环境与CLI支持。相比竞品完全收费模式，该免费计划极大降低了个人开发者搭建自主Agent的工作门槛。",
-      "original_en": "Students and hobbyists on a $0 budget: Pick Antigravity. Its individual tier costs nothing and gives a full agent environment.",
+      "title_zh": "谷歌 Antigravity 提供个人免费额度与智能体环境",
+      "summary_zh": "在对比 Google Antigravity 与 Claude Code 的生态中，Antigravity 的个人版层级提供 0 美元每月的免费定价。该方案为预算有限的学生和开发者提供了完整的智能体开发环境支持。",
+      "original_en": "Google Antigravity features an individual tier at $0 a month, giving students and hobbyists a full agent environment on a $0 budget.",
       "source_platform": "Tech Media",
       "author_handle": "@Shattered",
       "image_url": "https://shattered.io/wp-content/uploads/2026/12/antigravity-vs-claude-code-65-5-vs-16-0-usage-dec-17-img13.webp",
       "source_url": "https://shattered.io/antigravity-vs-claude-code-65-5-vs-16-0-usage-dec-17",
       "published_at": "2026-12-18 19:38",
       "tags": [
+        "免费工具",
         "开发者福利",
-        "Google",
-        "Agent工具"
+        "Google Antigravity"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-22 01:57"
+      "collected_at": "2026-12-22 16:17"
     },
     {
       "id": "radar-20261218-f6a5c7e0",
@@ -161,24 +161,24 @@
       "collected_at": "2026-12-21 16:17"
     },
     {
-      "id": "radar-20261217-57b3dc6b",
+      "id": "radar-20261218-57b3dc6b",
       "category": "ai_science",
       "verification": "official",
-      "title_zh": "Science发布2026年度突破 AI重塑数学与前沿科学发现",
-      "summary_zh": "Science将AI对数学研究的变革评选为2026年度重大科学突破。前沿模型正被深度应用于偏微分方程求解与高难度命题形式化推导，但海量AI产出论文的同行评审与学术冲击仍在数学界引发热烈探讨。",
-      "original_en": "Science’s 2026 Breakthrough of the Year: AI transforms math. It’s undeniable that AI has now arrived at the frontier of research math, marked by landmark proofs and structural transformation of research workflows.",
+      "title_zh": "AI 变革数学荣获《科学》杂志 2026 年度突破",
+      "summary_zh": "《科学》杂志将 AI 变革数学评为 2026 年度突破，标志着人工智能已正式进军基础数学研究前沿。近期 OpenAI 与 Anthropic 独立报告了对黎曼猜想、纳维-斯托克斯方程及指数时间假说的 AI 辅助进展，引发学术界广泛关注与反思。",
+      "original_en": "The AI revolution in math is Science’s 2026 Breakthrough of the Year, marking its arrival at the frontier of research math.",
       "source_platform": "Nature",
       "author_handle": "@Science Magazine",
       "image_url": "",
       "source_url": "https://www.science.org/content/article/breakthrough-2026",
-      "published_at": "2026-12-17 20:00",
+      "published_at": "2026-12-18 03:00",
       "tags": [
-        "科学AI",
-        "数学命题",
-        "突破之年"
+        "年度突破",
+        "科学发现",
+        "数学突破"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-22 01:57"
+      "collected_at": "2026-12-22 16:17"
     },
     {
       "id": "radar-20261217-d444ab9d",
@@ -1177,22 +1177,21 @@
       "id": "radar-20261210-e616124b",
       "category": "ai_science",
       "verification": "preprint",
-      "title_zh": "谷歌研究团队利用Lean 4完成对称q稳定性猜想形式化证明",
-      "summary_zh": "Adel Javanmard等人在arXiv提交的预印本论文表明，他们对布尔函数的对称q稳定性猜想给出了完整的机器检查证明。社交媒体流传的17.8亿行规模主要由AI辅助生成流程产生，论文本身已包含Lean 4的完整验证证书。",
-      "original_en": "A Google Research preprint claims a complete, machine-checked proof of the symmetric q-stability conjecture for Boolean functions on the range from 1/2 to 9, verified in Lean 4.",
+      "title_zh": "谷歌研究院发布基于 Lean 4 的 q-稳定性猜想证明",
+      "summary_zh": "谷歌研究院预印本论文宣称对布尔函数的对称 q-稳定性猜想给出了完整的机器检查证明，主定理及数值证书在 Lean 4 中完成形式化验证。社媒流传的 Gemini 4 生成 1.78 亿行代码的说法并未出现在原始论文中。",
+      "original_en": "A Google Research preprint claims a complete, machine-checked proof of the symmetric q-stability conjecture, formally verified in Lean 4.",
       "source_platform": "arXiv",
       "author_handle": "@Google Research",
       "image_url": "https://explainx.ai/images/blog-library/fact-check-magnifier.webp",
       "source_url": "https://explainx.ai/blog/google-research-q-stability-conjecture-lean-proof-gemini-4-1-78-billion-lines-claimed-vs-verified-december-2026",
       "published_at": "2026-12-10 08:00",
       "tags": [
-        "Lean 4",
-        "Formal Verification",
-        "Mathematics",
-        "Google Research"
+        "数学",
+        "形式化验证",
+        "Lean 4"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-21 16:17"
+      "collected_at": "2026-12-22 16:17"
     },
     {
       "id": "radar-20261210-d849bbea",
