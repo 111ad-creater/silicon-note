@@ -1,8 +1,48 @@
 {
-  "updated_at": "2026-12-23 16:17 (UTC+8)",
+  "updated_at": "2026-12-24 00:45 (UTC+8)",
   "retention_days": 90,
-  "total_count": 96,
+  "total_count": 98,
   "items": [
+    {
+      "id": "radar-20261223-91975ac7",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "英伟达B300与AMD MI355X参数曝光",
+      "summary_zh": "英伟达Blackwell Ultra B300与AMD Instinct MI355X均已确认配备288GB HBM3E内存。硬件厂商正通过增加显存容量应对日益增长的大模型参数与长上下文推理需求。",
+      "original_en": "Nvidia's Blackwell Ultra B300 and AMD's Instinct MI355X both feature 288 GB of HBM3E memory.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Tom's Hardware",
+      "image_url": "https://cdn.mos.cms.futurecdn.net/9iZQXz2kmh3Yym67JMeDQD-1920-80.jpg",
+      "source_url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/custom-ai-chips-projected-to-outsell-gpus-in-2027-how-ai-agents-threaten-nvidias-cuda-moat-why-hyperscalers-are-building-their-own-silicon-and-the-risk-of-going-custom",
+      "published_at": "2026-12-23 23:00",
+      "tags": [
+        "B300",
+        "MI355X",
+        "HBM3E"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-24 00:45"
+    },
+    {
+      "id": "radar-20261223-7e183a27",
+      "category": "ai_science",
+      "verification": "official",
+      "title_zh": "AI加速基础科学发现与分子设计",
+      "summary_zh": "2026年AI已跨越辅助工具边界，开始独立提出数学猜想并验证科学假设。在化学领域，AI驱动的分子设计正显著缩短新药研发周期，推动基础学科发生质变。",
+      "original_en": "From proposing mathematical conjectures to designing entirely new molecules—scientific research itself is undergoing a qualitative transformation.",
+      "source_platform": "Tech Media",
+      "author_handle": "@36Kr",
+      "image_url": "https://img.36krcdn.com/hsossms/20261223/v2_1a8be4ccf66c46a09abaaf8003628cf9@46958@ai_oswg682112oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "source_url": "https://eu.36kr.com/en/p/4124390602690563",
+      "published_at": "2026-12-23 17:00",
+      "tags": [
+        "分子设计",
+        "科学发现",
+        "自动化实验"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-24 00:45"
+    },
     {
       "id": "radar-20261222-fc4ec845",
       "category": "ai_science",
@@ -26,23 +66,22 @@
     {
       "id": "radar-20261219-094f84e7",
       "category": "ai_science",
-      "verification": "official",
-      "title_zh": "2026年AI在科学界实现里程碑突破：助力攻克流体力学难题",
-      "summary_zh": "科技评论指出，人工智能在2026年正式跨越科学发现的第四大范式门槛，在顶尖研究人员的协作下，AI系统成功协助破解了数学与物理学中的长期世界级难题（如纳维-斯托克斯方程相关进展）。",
-      "original_en": "In 2026, artificial intelligence crossed a threshold in scientific discovery. Building on earlier milestones, AI systems working alongside leading researchers helped crack two of the hardest open problems in mathematics and physics.",
+      "verification": "unverified",
+      "title_zh": "AI宣称破解黎曼猜想与NS方程",
+      "summary_zh": "有科技评论指出AI实验室已在2026年破解黎曼猜想与纳维-斯托克斯方程。此类宣称目前仅见于播客与博客，尚未在Nature或Science等权威期刊发表同行评审论文，真实性待考。",
+      "original_en": "AI systems helped crack two of the hardest open problems in mathematics and physics: the Riemann hypothesis and Navier-Stokes.",
       "source_platform": "Tech Media",
       "author_handle": "@Azeem Azhar",
       "image_url": "https://substackcdn.com/image/youtube/w_728,c_limit/wBEnCmxOqOw",
       "source_url": "https://www.exponentialview.co/p/fourth-era-science-ai",
       "published_at": "2026-12-19 19:21",
       "tags": [
-        "AI for Science",
-        "Navier-Stokes",
-        "Physics",
-        "Mathematics"
+        "黎曼猜想",
+        "流体力学",
+        "待证实"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-21 16:17"
+      "collected_at": "2026-12-24 00:45"
     },
     {
       "id": "radar-20261219-22e41e8a",
@@ -162,21 +201,21 @@
       "id": "radar-20261218-9c9163ee",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "谷歌 Antigravity 个人版提供免费智能体开发环境",
-      "summary_zh": "在对比主流 AI 编程助手时发现，Google Antigravity 提供完全免费的个人层级（$0/月）完整智能体环境。对于预算有限的学生和开发者而言，这是一个高性价比的无门槛替代方案。",
-      "original_en": "Google Antigravity offers a free individual tier at $0 a month with a full agent environment, making it an accessible option for students and hobbyists.",
+      "title_zh": "谷歌Antigravity提供免费个人版",
+      "summary_zh": "谷歌Antigravity工具推出每月0美元的个人层级，提供完整的智能体开发环境。相比竞争对手Claude Code的纯付费模式，该版本对学生与个人开发者更具吸引力。",
+      "original_en": "Google Antigravity free tier: individual tier at $0 a month gives a full agent environment.",
       "source_platform": "Tech Media",
-      "author_handle": "@Shattered",
+      "author_handle": "@shattered.io",
       "image_url": "https://shattered.io/wp-content/uploads/2026/12/antigravity-vs-claude-code-65-5-vs-16-0-usage-dec-17-img13.webp",
       "source_url": "https://shattered.io/antigravity-vs-claude-code-65-5-vs-16-0-usage-dec-17",
       "published_at": "2026-12-18 19:38",
       "tags": [
-        "开发者福利",
         "免费工具",
-        "编程助手"
+        "Antigravity",
+        "开发者福利"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-23 16:17"
+      "collected_at": "2026-12-24 00:45"
     },
     {
       "id": "radar-20261218-f6a5c7e0",
@@ -1160,21 +1199,21 @@
       "id": "radar-20261211-ddb81a07",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "三大主流大模型推理框架全方位性能基准测试",
-      "summary_zh": "针对 vLLM、TensorRT-LLM 与 SGLang 在 H100 SXM 上的吞吐量、KV 缓存分页与推测解码进行了全面对比。结果显示 SGLang 的 RadixAttention 在前缀缓存重用上具备明显优势，各项推理优化技术大幅降低了显存开销。",
-      "original_en": "Comparative benchmark of vLLM 0.11, TensorRT-LLM 1.3, and SGLang 0.5 showing KV-cache overhead, prefix-cache hit speedup, and speculative decoding throughput gains.",
+      "title_zh": "vLLM与SGLang推理吞吐量评测",
+      "summary_zh": "针对H100显卡的最新评测显示，SGLang凭借RadixAttention技术在Prefix-cache命中速度上领先vLLM约2.1倍。在FP8精度下的Llama-3.1-8B测试中，各框架的KV-cache开销均控制在理论最大值的4%以内。",
+      "original_en": "SGLang 0.5 prefix-cache hit speedup is 4.1x via RadixAttention. KV-cache overhead vs theoretical max is ~4% for vLLM and ~3% for SGLang.",
       "source_platform": "Tech Media",
       "author_handle": "@DEV Community",
       "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fq8n114lfwjcg2rdl2lys.png",
       "source_url": "https://dev.to/grfdsasdvef/vllm-vs-tensorrt-llm-vs-sglang-serving-throughput-kv-cache-paging-speculative-decoding-35op",
       "published_at": "2026-12-11 00:16",
       "tags": [
-        "推理框架",
-        "大模型优化",
-        "基准测试"
+        "推理优化",
+        "vLLM",
+        "SGLang"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-23 16:17"
+      "collected_at": "2026-12-24 00:45"
     },
     {
       "id": "radar-20261210-d901eeb0",
@@ -1260,22 +1299,21 @@
       "id": "radar-20261210-e616124b",
       "category": "ai_science",
       "verification": "preprint",
-      "title_zh": "Google Research预印本：Lean 4形式化验证布尔函数q稳定性猜想",
-      "summary_zh": "Google Research发布预印本，宣称对布尔函数对称q稳定性猜想给出了完整的、经过机器检查的证明，其主要定理和所有数值证书已在Lean 4中完成形式化验证。",
-      "original_en": "The arXiv paper says its main theorems and all numerical certificates are formally verified in Lean 4, addressing the symmetric q-stability conjecture for Boolean functions.",
+      "title_zh": "Lean 4形式化验证对称q稳定性猜想",
+      "summary_zh": "谷歌研究人员在arXiv提交预印本，宣称利用Lean 4形式化验证了布尔函数的对称q稳定性猜想。该证明包含大量数值证书，标志着机器辅助证明在复杂数学命题上的新进展。",
+      "original_en": "A Google Research preprint claims a complete, machine-checked proof of the symmetric q-stability conjecture. All numerical certificates are formally verified in Lean 4.",
       "source_platform": "arXiv",
       "author_handle": "@Google Research",
       "image_url": "https://explainx.ai/images/blog-library/fact-check-magnifier.webp",
       "source_url": "https://explainx.ai/blog/google-research-q-stability-conjecture-lean-proof-gemini-4-1-78-billion-lines-claimed-vs-verified-december-2026",
       "published_at": "2026-12-10 08:00",
       "tags": [
-        "形式化验证",
         "Lean 4",
         "数学证明",
-        "AI科学"
+        "形式化验证"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-23 01:00"
+      "collected_at": "2026-12-24 00:45"
     },
     {
       "id": "radar-20261210-d849bbea",
