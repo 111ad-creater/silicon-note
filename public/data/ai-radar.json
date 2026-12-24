@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-24 16:17 (UTC+8)",
+  "updated_at": "2026-12-25 00:38 (UTC+8)",
   "retention_days": 90,
-  "total_count": 108,
+  "total_count": 114,
   "items": [
     {
       "id": "radar-20261223-91975ac7",
@@ -44,24 +44,128 @@
       "collected_at": "2026-12-24 00:45"
     },
     {
+      "id": "radar-20261223-0b1d3308",
+      "category": "ai_science",
+      "verification": "unverified",
+      "title_zh": "研究员宣称用Claude证明黎曼猜想尚存争议",
+      "summary_zh": "Anthropic数论研究员Levent Alpöge公开了借助Claude以Lean代码形式生成的黎曼猜想证明简报。尽管作者自称已完成形式化，但主流数学界如蒙特利尔大学学者指出该4页说明存在语焉不详之处，目前尚未通过同行严谨复核，需理性审视。",
+      "original_en": "Levent Alpöge posted the proof with a four-page note: 'I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis.' Andrew Granville told Nature that the note is 'garbled'.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Aliteq",
+      "image_url": "https://media.aliteq.com/media/teq/rich/claude-riemann-hypothesis-67-percent-not-solved-hero-teq-2026-12-24.jpg",
+      "source_url": "https://aliteq.com/claude-riemann-hypothesis-67-percent-not-solved-2026",
+      "published_at": "2026-12-23 08:03",
+      "tags": [
+        "黎曼猜想",
+        "Lean代码",
+        "学术争议"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-25 00:38"
+    },
+    {
+      "id": "radar-20261223-d7827aaa",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "DeepSeek发布V4.1 Flash开源模型",
+      "summary_zh": "DeepSeek在Hugging Face上线开源模型DeepSeek-V4.1-Flash-1214，采用MIT协议。该版本在Terminal-Bench 4.1提升至61.1%，OSWorld v2.1基准达83.3%，API非高峰期每百万输入代币定价为0.15美元。",
+      "original_en": "DeepSeek V4.1 Flash (1214): MIT open weights, Terminal-Bench 4.1 jumped 39.2% → 61.1%, OSWorld v2.1 83.3% ($0.15 input / $0.60 output off-peak).",
+      "source_platform": "Tech Media",
+      "author_handle": "@DeepSeek",
+      "image_url": "",
+      "source_url": "https://www.youtube.com/watch?v=w20QEwnAgwM",
+      "published_at": "2026-12-23 01:00",
+      "tags": [
+        "DeepSeek",
+        "开源模型",
+        "基准评测"
+      ],
+      "model_spec": {
+        "is_open_weight": true,
+        "hf_repo": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "params_summary": "未公开完整参数规模",
+        "context_window": "未披露",
+        "config_verified": true,
+        "is_moe": true,
+        "num_layers": 40,
+        "hidden_size": 5120,
+        "gqa_ratio": 64.0,
+        "kv_kb_per_token_bf16": 80.0,
+        "max_context": 1048576,
+        "raw_config": {
+          "num_hidden_layers": 40,
+          "hidden_size": 5120,
+          "num_attention_heads": 64,
+          "num_key_value_heads": 1,
+          "vocab_size": 129280,
+          "num_experts_per_tok": 6,
+          "max_position_embeddings": 1048576,
+          "head_dim": 512
+        }
+      },
+      "collected_at": "2026-12-25 00:38"
+    },
+    {
+      "id": "radar-20261222-d5ed061b",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "阿里开源通义千问Qwen4-35B-A3B模型",
+      "summary_zh": "阿里Qwen团队在官方代码库发布全新权重开源模型Qwen4-35B-A3B。该模型采用35B级架构设计，针对端侧与云端混合推理进行了深度调优，现已开放下载使用。",
+      "original_en": "New open-weight model repositories: Qwen41 repository: Qwen4-35B-A3B. Published on official Hugging Face accounts.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Qwen",
+      "image_url": "https://axis-intelligence.com/wp-content/uploads/2026/08/ai-model-release-tracker-1024x654.avif",
+      "source_url": "https://axis-intelligence.com/ai-model-release-tracker",
+      "published_at": "2026-12-22 17:01",
+      "tags": [
+        "Qwen",
+        "开源模型",
+        "通义千问"
+      ],
+      "model_spec": {
+        "is_open_weight": true,
+        "hf_repo": "Qwen/Qwen4-35B-A3B",
+        "params_summary": "35B",
+        "context_window": "未披露",
+        "config_verified": true,
+        "is_moe": false,
+        "num_layers": 40,
+        "hidden_size": 2048,
+        "gqa_ratio": 8.0,
+        "kv_kb_per_token_bf16": 80.0,
+        "max_context": 1048576,
+        "raw_config": {
+          "num_hidden_layers": 40,
+          "hidden_size": 2048,
+          "num_attention_heads": 16,
+          "num_key_value_heads": 2,
+          "vocab_size": 248320,
+          "num_experts_per_tok": 8,
+          "max_position_embeddings": 1048576,
+          "head_dim": 256
+        }
+      },
+      "collected_at": "2026-12-25 00:38"
+    },
+    {
       "id": "radar-20261222-697a0653",
       "category": "ai_science",
-      "verification": "official",
-      "title_zh": "FormalGen生成六万种生物机制证明",
-      "summary_zh": "MIT研究团队开发FormalGen框架，基于32种已知机制生成了近6万条具有数学保证的生物物理定律链。该成果通过Lean验证，可将数亿年的进化研究压缩至数周。",
-      "original_en": "In FormalGen, AI writes Lean-verified proofs of thousands of biological mechanisms. Our framework generated nearly 60,000 novel chains of physical laws.",
+      "verification": "preprint",
+      "title_zh": "MIT团队利用FormalGen与Lean形式化验证生物机制",
+      "summary_zh": "麻省理工学院Buehler教授团队推出FormalGen框架，利用AI直接在Lean证明器中形式化生物学机制。系统从32条基础科学文献出发，自动生成近6万条具备严格数学有效性边界的物理与生物法则链条，无需额外证明搜索。",
+      "original_en": "In FormalGen, AI writes Lean-verified proofs of thousands of biological mechanisms... our framework generated nearly 60,000 novel chains of physical laws with machine-checked mathematical guarantees.",
       "source_platform": "X (Twitter)",
       "author_handle": "@ProfBuehlerMIT",
       "image_url": "",
       "source_url": "https://x.com/ProfBuehlerMIT/status/2135267421439078466",
       "published_at": "2026-12-22 14:53",
       "tags": [
-        "Biology",
-        "Formal-Verification",
-        "Scientific-Discovery"
+        "Lean形式化",
+        "计算生物学",
+        "科学发现"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-24 16:17"
+      "collected_at": "2026-12-25 00:38"
     },
     {
       "id": "radar-20261222-fc4ec845",
@@ -234,9 +338,9 @@
       "id": "radar-20261219-803509f2",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "AMD发布MI350显卡配备288GB显存",
-      "summary_zh": "AMD Instinct MI350正式发布，搭载288GB HBM3e内存。AMD通过提供超大本地内存池，在生成式AI基础设施领域与英伟达Blackwell展开差异化竞争。",
-      "original_en": "AMD Instinct MI350 288GB GPU. AMD is taking a distinct route by prioritizing massive local memory pools over pure interconnect scaling.",
+      "title_zh": "AMD Instinct MI350配备288GB显存主攻超大推理",
+      "summary_zh": "AMD企业级AI加速卡Instinct MI350参数公布，配备288GB HBM3e高带宽显存。AMD采取大显存优先路径以应对百亿与千亿MoE模型的单卡承载需求，与NVIDIA Blackwell展开直接竞争。",
+      "original_en": "Evaluating the MI350 vs NVIDIA Blackwell rivalry requires looking past marketing claims to analyze raw engineering realities. AMD is prioritizing massive local memory pools (288GB HBM3e).",
       "source_platform": "Tech Media",
       "author_handle": "@WireWiz",
       "image_url": "",
@@ -245,10 +349,10 @@
       "tags": [
         "AMD",
         "MI350",
-        "HBM3e"
+        "AI芯片"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-24 16:17"
+      "collected_at": "2026-12-25 00:38"
     },
     {
       "id": "radar-20261219-22e41e8a",
@@ -388,6 +492,26 @@
       "collected_at": "2026-12-23 01:00"
     },
     {
+      "id": "radar-20261218-d10b4fcb",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "四大主流LLM推理引擎量化与硬件生态横评",
+      "summary_zh": "DEV社区系统梳理了vLLM、SGLang、TensorRT-LLM与llama.cpp的技术差异。主流引擎均已支持FP8及NVFP4的KV缓存量化，vLLM与SGLang展现出对NVIDIA、AMD、TPU及昇腾等多异构芯片的广泛兼容性。",
+      "original_en": "vLLM vs SGLang vs TensorRT-LLM vs llama.cpp: Inference Engines Compared. KV cache quantization: FP8, NVFP4, INT8, INT4 across multiple backends.",
+      "source_platform": "Tech Media",
+      "author_handle": "@DEVCommunity",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Ffp8.co%2Fassets%2Fimages%2Farticles%2Fvllm-vs-sglang-vs-tensorrt-llm-vs-llama-cpp.webp",
+      "source_url": "https://practicaldev-herokuapp-com.freetls.fastly.net/devtoaaron/vllm-vs-sglang-vs-tensorrt-llm-vs-llamacpp-compared-4jb7",
+      "published_at": "2026-12-18 22:08",
+      "tags": [
+        "推理引擎",
+        "KV缓存量化",
+        "硬件适配"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-25 00:38"
+    },
+    {
       "id": "radar-20261218-1fdb584c",
       "category": "ai_chip",
       "verification": "official",
@@ -426,6 +550,26 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-24 00:45"
+    },
+    {
+      "id": "radar-20261218-bb906e49",
+      "category": "ai_science",
+      "verification": "official",
+      "title_zh": "Anthropic发布数百个AI生物猜想并设验证基金",
+      "summary_zh": "据Nature报道，Anthropic团队通过模型生成了数百个基于计算证据的全新生物学猜想。为推动理论在湿实验环境下的真实落地，官方设立1亿美元专项基金资助全球科研机构进行实验验证。",
+      "original_en": "Anthropic releases hundreds of AI biology ‘conjectures’ — and offers $100 million for testing them. Conjectures are AI-generated insights supported by computational evidence.",
+      "source_platform": "Nature",
+      "author_handle": "@NatureNews",
+      "image_url": "",
+      "source_url": "https://www.nature.com/subjects/machine-learning/nature",
+      "published_at": "2026-12-18 18:00",
+      "tags": [
+        "AI生物学",
+        "科学猜想",
+        "Nature"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-25 00:38"
     },
     {
       "id": "radar-20261218-f6a5c7e0",
@@ -494,24 +638,44 @@
       "collected_at": "2026-12-21 16:17"
     },
     {
+      "id": "radar-20261218-5971d12c",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "vLLM全面支持昇腾异步负载均衡与Rubin芯片",
+      "summary_zh": "vLLM官方发布硬件适配更新，推出针对华为昇腾NPU的异步专家并行负载均衡技术，解决MoE集群卡顿问题。同时宣布提供对NVIDIA Rubin及AMD MI350系列的原生NVFP4内核与解耦服务架构支持。",
+      "original_en": "Inside vLLM Ascend's Async EPLB. Day-0 vLLM support for MiniMax-M3.1-Flash on NVIDIA Blackwell, NVIDIA Rubin, and AMD MI350-series GPUs, with NVFP4 MSA kernels.",
+      "source_platform": "Official Blog",
+      "author_handle": "@vLLM",
+      "image_url": "https://vllm.ai/og?title=vLLM%20Blog&path=/blog",
+      "source_url": "https://vllm.ai/blog/tags/hardware",
+      "published_at": "2026-12-18",
+      "tags": [
+        "vLLM",
+        "昇腾",
+        "推理优化"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-25 00:38"
+    },
+    {
       "id": "radar-20261218-1744a967",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "AgentRouter每日签到赠送25美元额度",
-      "summary_zh": "开发者福利平台AgentRouter推出签到奖励，每日登录可获得25美元AI信用额度。该额度支持Claude Code、Codex和Cline等主流编程智能体。",
-      "original_en": "AgentRouter: $25 of credit per daily check-in for supported coding agents such as Claude Code, Codex and Cline.",
-      "source_platform": "Official Blog",
-      "author_handle": "@aifree.dev",
+      "title_zh": "开发者可利用AgentRouter每日签到获取编程额度",
+      "summary_zh": "面向工程开发者的免费资源汇总显示，AgentRouter平台提供每日签到领取25美元额度的常态化福利。所领额度支持接入Claude Code、Codex及Cline等主流CLI与编辑器编程智能体。",
+      "original_en": "AgentRouter ($25 of credit per daily check-in) for supported coding agents such as Claude Code, Codex and Cline - enough to explore zero-cost dev tooling.",
+      "source_platform": "Tech Media",
+      "author_handle": "@aifreedev",
       "image_url": "https://aifree.dev/free-ai-coding-tools/opengraph-image",
       "source_url": "https://aifree.dev/free-ai-coding-tools?refill=weekly",
       "published_at": "2026-12-18",
       "tags": [
-        "Developer-Tool",
-        "Free-Credits",
-        "Coding-Agent"
+        "开发者福利",
+        "编程Agent",
+        "免费API"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-24 16:17"
+      "collected_at": "2026-12-25 00:38"
     },
     {
       "id": "radar-20261217-57b3dc6b",
