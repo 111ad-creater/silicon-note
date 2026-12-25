@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25 16:17 (UTC+8)",
+  "updated_at": "2026-12-26 00:42 (UTC+8)",
   "retention_days": 90,
-  "total_count": 117,
+  "total_count": 118,
   "items": [
     {
       "id": "radar-20261223-91975ac7",
@@ -47,41 +47,41 @@
       "id": "radar-20261223-0b1d3308",
       "category": "ai_science",
       "verification": "unverified",
-      "title_zh": "研究员宣称用Claude证明黎曼猜想尚存争议",
-      "summary_zh": "Anthropic数论研究员Levent Alpöge公开了借助Claude以Lean代码形式生成的黎曼猜想证明简报。尽管作者自称已完成形式化，但主流数学界如蒙特利尔大学学者指出该4页说明存在语焉不详之处，目前尚未通过同行严谨复核，需理性审视。",
-      "original_en": "Levent Alpöge posted the proof with a four-page note: 'I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis.' Andrew Granville told Nature that the note is 'garbled'.",
-      "source_platform": "Tech Media",
-      "author_handle": "@Aliteq",
+      "title_zh": "媒体报道Claude与GPT协助证明黎曼猜想",
+      "summary_zh": "数字理论家Levent Alpöge与Anthropic合作发布了一份包含Lean代码的四页笔记，宣称在Claude协助下发现了黎曼猜想的证明。目前该成果正处于学术界争议与独立核验阶段。",
+      "original_en": "Levent Alpöge, working with Claude, posted a proof of the Riemann Hypothesis in Lean, though experts noted the note is garbled and yet to be fully verified.",
+      "source_platform": "Nature",
+      "author_handle": "@Scientific American",
       "image_url": "https://media.aliteq.com/media/teq/rich/claude-riemann-hypothesis-67-percent-not-solved-hero-teq-2026-12-24.jpg",
       "source_url": "https://aliteq.com/claude-riemann-hypothesis-67-percent-not-solved-2026",
       "published_at": "2026-12-23 08:03",
       "tags": [
         "黎曼猜想",
-        "Lean代码",
-        "学术争议"
+        "形式化验证",
+        "数学突破"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-25 00:38"
+      "collected_at": "2026-12-26 00:42"
     },
     {
       "id": "radar-20261223-a63febc3",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "多款主流 AI 编码工具免费层与额度盘点",
-      "summary_zh": "开发者社区盘点多款 AI 编码助手和 IDE 的免费福利。包括 Cursor Free Plan、Cline 免费模型轮换额度以及 Google Antigravity 的个人免费层，为开发者提供了多样化的免付费开发选择。",
-      "original_en": "Free AI coding tools offering ongoing free tiers and limited-time model promotions without requiring upfront payment.",
+      "title_zh": "多款主流AI代码编辑器与IDE免费额度汇总",
+      "summary_zh": "年末开发者社区盘点显示，Cursor、Cline、Devin Desktop及Google Antigravity等多款AI原生集成开发环境均保留了面向个人用户的轻量免费使用额度。",
+      "original_en": "AI coding tools and IDEs including Cursor, Cline, and Devin Desktop provide ongoing free tiers or light agent coding quotas for individual developers.",
       "source_platform": "Tech Media",
-      "author_handle": "@aifree.dev",
+      "author_handle": "@DEV Community",
       "image_url": "https://aifree.dev/offers/opengraph-image",
       "source_url": "https://aifree.dev/offers?gpu=kaggle-free-gpu-tpu&host=cloudflare-workers-free-plan&llm=ovhcloud-ai-endpoints-free-tier",
       "published_at": "2026-12-23 08:00",
       "tags": [
         "Cursor",
-        "Cline",
-        "Free Credits"
+        "开发者福利",
+        "免费工具"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-25 16:17"
+      "collected_at": "2026-12-26 00:42"
     },
     {
       "id": "radar-20261223-d7827aaa",
@@ -129,24 +129,26 @@
       "id": "radar-20261222-d5ed061b",
       "category": "model_release",
       "verification": "official",
-      "title_zh": "阿里巴巴开源 Qwen4-35B-A3B 模型",
-      "summary_zh": "阿里云 Qwen 团队在 Hugging Face 释出全新开源架构模型 Qwen4-35B-A3B。该模型采用先进的 MoE 架构，在多项中等参数量基准中表现亮眼，兼顾了推理效率与生成质量。",
-      "original_en": "New open-weight model repositories: Qwen41 repository: Qwen4-35B-A3B on Hugging Face.",
-      "source_platform": "GitHub",
-      "author_handle": "@Qwen",
-      "image_url": "https://axis-intelligence.com/wp-content/uploads/2026/08/ai-model-release-tracker-1024x654.avif",
+      "title_zh": "阿里巴巴开源Qwen4-35B-A3B模型",
+      "summary_zh": "阿里Qwen团队发布了Qwen4-35B-A3B开源模型，基于Apache 2.0协议。该模型总参数量约560亿，激活参数约30亿至38亿，支持本地硬件处理文本、图像和视频。",
+      "original_en": "Qwen4-35B-A3B by Alibaba's Qwen team has about 56 billion parameters, 3 to 3.8 billion active, under Apache 2.0 for local hardware.",
+      "source_platform": "Hugging Face",
+      "author_handle": "@Alibaba Qwen",
+      "image_url": "",
       "source_url": "https://axis-intelligence.com/ai-model-release-tracker",
       "published_at": "2026-12-22 17:01",
       "tags": [
         "Qwen",
-        "Alibaba",
-        "Open Weight"
+        "开源模型",
+        "多模态"
       ],
       "model_spec": {
         "is_open_weight": true,
         "hf_repo": "Qwen/Qwen4-35B-A3B",
-        "params_summary": "35B total, 3B active MoE",
-        "context_window": "128k",
+        "params_summary": "56B total / 3-3.8B active",
+        "context_window": "64k",
+        "api_pricing": null,
+        "highlights": "Apache 2.0 license, supports text, image, and video on local hardware",
         "config_verified": true,
         "is_moe": false,
         "num_layers": 40,
@@ -165,27 +167,27 @@
           "head_dim": 256
         }
       },
-      "collected_at": "2026-12-25 16:17"
+      "collected_at": "2026-12-26 00:42"
     },
     {
       "id": "radar-20261222-697a0653",
       "category": "ai_science",
-      "verification": "preprint",
-      "title_zh": "MIT团队利用FormalGen与Lean形式化验证生物机制",
-      "summary_zh": "麻省理工学院Buehler教授团队推出FormalGen框架，利用AI直接在Lean证明器中形式化生物学机制。系统从32条基础科学文献出发，自动生成近6万条具备严格数学有效性边界的物理与生物法则链条，无需额外证明搜索。",
-      "original_en": "In FormalGen, AI writes Lean-verified proofs of thousands of biological mechanisms... our framework generated nearly 60,000 novel chains of physical laws with machine-checked mathematical guarantees.",
+      "verification": "official",
+      "title_zh": "FormalGen框架利用AI生成大量生物物理机制证明",
+      "summary_zh": "科研人员推出的FormalGen框架利用AI从少量文献出发，自动生成了近6万条带有机器核验数学保证的物理定律与生物机制演化链，扩展了AI在生物学发现中的应用。",
+      "original_en": "In FormalGen, AI writes Lean-verified proofs of thousands of biological mechanisms, generating nearly 60,000 novel chains of physical laws.",
       "source_platform": "X (Twitter)",
       "author_handle": "@ProfBuehlerMIT",
       "image_url": "",
       "source_url": "https://x.com/ProfBuehlerMIT/status/2135267421439078466",
       "published_at": "2026-12-22 14:53",
       "tags": [
-        "Lean形式化",
-        "计算生物学",
-        "科学发现"
+        "生物学",
+        "FormalGen",
+        "形式化证明"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-25 00:38"
+      "collected_at": "2026-12-26 00:42"
     },
     {
       "id": "radar-20261222-1dc9448e",
@@ -258,21 +260,21 @@
       "id": "radar-20261222-95096f4b",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "SambaNova 提出结合 NVIDIA GPU 的高能效推理架构",
-      "summary_zh": "SambaNova 发布了一种创新的异构推理架构，将 Prompt 预填充（Prefill）交由 NVIDIA B200 GPU 处理，而解码生成（Decode）阶段则由其专有的可重构数据流单元（RDU）执行，以实现更高的每兆瓦 AI 输出能效。",
-      "original_en": "SambaNova's reference architecture divides inference into two jobs, assigning prefill to B200 GPUs and decode to specialized Reconfigurable Dataflow Units.",
+      "title_zh": "SambaNova推出结合GPU与RDU的推理架构",
+      "summary_zh": "SambaNova提出了一种新型推理参考架构，将提示词预填充阶段分配给英伟达B200 GPU处理，而解码生成阶段则交由其专用的重构数据流单元（RDU）执行，以提升能效比。",
+      "original_en": "SambaNova’s reference architecture assigns prefill to B200 GPUs and decode to specialized Reconfigurable Dataflow Units for higher efficiency.",
       "source_platform": "Tech Media",
-      "author_handle": "@SuperpowerDaily",
+      "author_handle": "@Superpower Daily",
       "image_url": "",
       "source_url": "https://superpowerdaily.com/posts/sambanova-claims-more-ai-output-per-megawatt-with-nvidia-gpus-still-handling-prompts",
       "published_at": "2026-12-22 05:34",
       "tags": [
         "SambaNova",
-        "Inference Optimization",
-        "RDU"
+        "推理优化",
+        "芯片架构"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-25 16:17"
+      "collected_at": "2026-12-26 00:42"
     },
     {
       "id": "radar-20261221-16a26cc0",
@@ -297,22 +299,42 @@
     {
       "id": "radar-20261220-822de617",
       "category": "ai_science",
-      "verification": "official",
-      "title_zh": "MIT利用AI完成三体问题形式化证明",
-      "summary_zh": "MIT研究人员通过与GPT-6.2 Astra交互发现关键定理，并使用Lean语言完成了三体问题的形式化证明。该论文长达147页，标志着AI在解决经典物理难题中的里程碑。",
-      "original_en": "MIT just dropped a massive 147-page epic paper that formally proves the Three-Body Problem. The authors discovered the main theorem by repeatedly interacting with GPT-6.2 Astra.",
-      "source_platform": "Official Blog",
-      "author_handle": "@MIT",
+      "verification": "preprint",
+      "title_zh": "MIT论文称利用GPT-6.2 Astra求解三体问题",
+      "summary_zh": "麻省理工学院发布了一篇147页的论文，探讨了通过与GPT-6.2 Astra交互发现主要定理并完成Lean形式化证明的过程。不过学术界的实际有效性与最终同行评议仍在进行中。",
+      "original_en": "MIT dropped a 147-page paper formally proving aspects of the Three-Body Problem, with authors admitting theorems were discovered interacting with GPT-6.2 Astra.",
+      "source_platform": "arXiv",
+      "author_handle": "@MIT Physics",
       "image_url": "",
       "source_url": "https://www.facebook.com/officialpurephysics/posts/mit-just-dropped-a-massive-147-page-epic-paper-that-formally-proves-the-three-bo/1718317109953749",
       "published_at": "2026-12-20 14:04",
       "tags": [
-        "Three-Body-Problem",
-        "Lean",
-        "GPT-6.2"
+        "三体问题",
+        "物理学",
+        "AI辅助定理"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-24 16:17"
+      "collected_at": "2026-12-26 00:42"
+    },
+    {
+      "id": "radar-20261220-7112c8a5",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "GitHub Copilot 2026年末定价与免费套餐更新",
+      "summary_zh": "GitHub Copilot公布了最新的套餐方案，其中免费层提供每月2000次代码补全以及受限的聊天和智能体使用额度，Pro版起步价为每月10美元并附带15美元的AI额度。",
+      "original_en": "GitHub Copilot free tier gives 2,000 completions a month plus limited chat and agent use, with Pro at 10 dollars a month including 15 dollars of AI credits.",
+      "source_platform": "Official Blog",
+      "author_handle": "@GitHub",
+      "image_url": "https://www.toolpick.dev/tools/github-copilot/opengraph-image-1jbe72?d487aa9ed2769dc0",
+      "source_url": "https://www.toolpick.dev/tools/github-copilot",
+      "published_at": "2026-12-20 08:00",
+      "tags": [
+        "GitHub Copilot",
+        "开发者福利",
+        "编程助手"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-26 00:42"
     },
     {
       "id": "radar-20261220-b48c00d0",
@@ -338,21 +360,21 @@
       "id": "radar-20261219-1e682e81",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "英伟达正式宣布下一代 Vera Rubin 架构芯片",
-      "summary_zh": "在 COMPUTEX 与 GTC 大会上，英伟达 CEO 黄仁勋正式发布了接替 Blackwell 系列的下一代 Vera Rubin 架构平台。该平台采用台积电 3nm 增强工艺，主打物理 AI 与机器人市场，已获得大量预定并在量产交付中。",
-      "original_en": "Nvidia CEO Jensen Huang officially unveiled the Vera Rubin platform, a next-generation AI architecture built on TSMC's advanced 3nm N3P process.",
+      "title_zh": "英伟达在GTC发布Vera Rubin下一代AI架构",
+      "summary_zh": "英伟达CEO黄仁勋在GTC大会上正式揭晓了Blackwell的下一代架构Vera Rubin。该平台基于台积电3纳米N3P工艺制造，包含Vera CPU与Rubin GPU。",
+      "original_en": "At GTC 2026, NVIDIA CEO Jensen Huang unveiled the Vera Rubin architecture, built on TSMC’s advanced 3nm N3P process to succeed Blackwell.",
       "source_platform": "Official Blog",
       "author_handle": "@NVIDIA",
-      "image_url": "https://scontent-dfw5-3.cdninstagram.com/v/t51.71878-15/656436042_1660135564987879_4002550221863952661_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=VdDRCo_znvMQ7kNvwHsdl4_&_nc_oc=AdriGBfiW8PE0kMMwKaKAhEOGW_sHehkka1Yl7obaREM7F8ZsJ6W4KL_wxLreUkFmnE&_nc_zt=23&_nc_ht=scontent-dfw5-3.cdninstagram.com&_nc_gid=4f2RlhnbSYjZTh2zycxwqQ&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVChUIAAAA&oh=00_AQWm0FJViy3S6iETd55e77nZvAkG8ATAcOkCJ1pZGVDgOA&oe=6B3410C9",
+      "image_url": "https://scontent-sea5-1.cdninstagram.com/v/t51.71878-15/656436042_1660135564987879_4002550221863952661_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=VdDRCo_znvMQ7kNvwGBToFK&_nc_oc=AdoHjoeBmzNLi3FEPAOfve2yllPfbZ9n6IadnK2mivuGXUXx0KlI33JlmfPVo2OTRpE&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=-jBuRLnGuSna-0IGGsq_Iw&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVChUIAAAA&oh=00_AQV2I9OYv5AKJzZ4WH5gAf93j5MmHN6TZ4NCusR0f4oHBw&oe=6B348149",
       "source_url": "https://www.instagram.com/popular/vera-jensen",
       "published_at": "2026-12-19 23:00",
       "tags": [
         "NVIDIA",
-        "Vera Rubin",
-        "AI Chip"
+        "AI芯片",
+        "Rubin架构"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-25 16:17"
+      "collected_at": "2026-12-26 00:42"
     },
     {
       "id": "radar-20261219-094f84e7",
@@ -378,9 +400,9 @@
       "id": "radar-20261219-803509f2",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "AMD 推出 Instinct MI350 288GB 旗舰 GPU",
-      "summary_zh": "AMD 针对生成式 AI 基础设施推出了 Instinct MI350 系列 GPU，配备高达 288GB 的 HBM3e 内存池。该硬件采取大容量本地内存路线，旨在极高负载下加速大模型推理与训练。",
-      "original_en": "Hardware comparison points show that AMD is taking a distinct route by prioritizing massive local memory pools over pure interconnect scaling.",
+      "title_zh": "AMD推出Instinct MI350 288GB GPU芯片",
+      "summary_zh": "AMD发布了Instinct MI350系列GPU，配备288GB超大容量HBM3e本地内存池。该硬件旨在通过海量本地显存满足生成式AI推理与基础设施的严苛需求。",
+      "original_en": "The AMD Instinct MI350 GPU features 288GB HBM3e, prioritizing massive local memory pools for generative AI infrastructure.",
       "source_platform": "Tech Media",
       "author_handle": "@WireWiz",
       "image_url": "",
@@ -388,11 +410,11 @@
       "published_at": "2026-12-19 12:18",
       "tags": [
         "AMD",
-        "MI350",
-        "GPU"
+        "AI芯片",
+        "硬件对比"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-25 16:17"
+      "collected_at": "2026-12-26 00:42"
     },
     {
       "id": "radar-20261219-22e41e8a",
@@ -419,44 +441,46 @@
       "id": "radar-20261219-25f9c23f",
       "category": "model_release",
       "verification": "official",
-      "title_zh": "DeepSeek发布V4.1-Flash-1214模型",
-      "summary_zh": "DeepSeek推出7630亿参数的MoE模型，激活参数仅为80亿至160亿。该模型采用MIT开源协议，在编程、数学及计算机操作任务上表现优异。",
-      "original_en": "DeepSeek-V4.1-Flash-1214 (DeepSeek), December 14: 763 billion parameters, 8 to 16 billion active. MIT. Coding, math and computer use.",
+      "title_zh": "亚马逊发布Ergo开源代码与智能体模型",
+      "summary_zh": "亚马逊推出了Ergo大模型，拥有1.1万亿总参数和550亿激活参数。该模型采用允许商业使用的免费许可证，专为代码编写和智能体应用构建。",
+      "original_en": "Ergo by Amazon features 1.1 trillion parameters, 55 billion active, with a free commercial license built for coding and agents.",
       "source_platform": "Official Blog",
-      "author_handle": "@DeepSeek",
+      "author_handle": "@Amazon",
       "image_url": "https://blog.lightchain.ai/uploads/2026/12/new-open-weight-models-social-12a1236ee3.webp",
       "source_url": "https://blog.lightchain.ai/blog-details/new-open-weight-models-december-2026",
       "published_at": "2026-12-19 00:57",
       "tags": [
-        "DeepSeek",
-        "MoE",
-        "MIT-License"
+        "Amazon",
+        "代码模型",
+        "开源模型"
       ],
       "model_spec": {
         "is_open_weight": true,
-        "hf_repo": "deepseek-ai/DeepSeek-V4.1-Flash",
-        "params_summary": "763B total, 8B-16B active",
-        "context_window": "Unknown",
-        "highlights": "Optimized for math and computer use",
+        "hf_repo": "ciruai/M5-Ultra-512-CVQ-Amazon-Ergo-1.1T",
+        "params_summary": "1.1T total / 55B active",
+        "context_window": "128k",
+        "api_pricing": null,
+        "highlights": "Optimized for coding and autonomous agents",
         "config_verified": true,
-        "is_moe": true,
-        "num_layers": 40,
-        "hidden_size": 5120,
-        "gqa_ratio": 64.0,
-        "kv_kb_per_token_bf16": 80.0,
+        "is_moe": false,
+        "num_layers": 64,
+        "hidden_size": 8192,
+        "gqa_ratio": 8.0,
+        "kv_kb_per_token_bf16": 256.0,
         "max_context": 1048576,
         "raw_config": {
-          "num_hidden_layers": 40,
-          "hidden_size": 5120,
+          "num_hidden_layers": 64,
+          "hidden_size": 8192,
+          "intermediate_size": 4096,
           "num_attention_heads": 64,
-          "num_key_value_heads": 1,
-          "vocab_size": 129280,
-          "num_experts_per_tok": 6,
+          "num_key_value_heads": 8,
+          "vocab_size": 262144,
+          "num_experts_per_tok": 8,
           "max_position_embeddings": 1048576,
-          "head_dim": 512
+          "head_dim": 128
         }
       },
-      "collected_at": "2026-12-24 16:17"
+      "collected_at": "2026-12-26 00:42"
     },
     {
       "id": "radar-20261219-87650b79",

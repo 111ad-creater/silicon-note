@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-25 16:19 (UTC+8)",
+  "updated_at": "2026-12-26 00:44 (UTC+8)",
   "engines": [
     {
       "id": "vllm",
       "name": "vLLM",
       "repo": "vllm-project/vllm",
-      "latest_version": "v0.35.0",
-      "released_at": "2026-12-08",
+      "latest_version": "v0.36.0",
+      "released_at": "2026-12-25",
       "category": "通用推理引擎",
-      "highlights_zh": "vLLM v0.35.0 增加了多款新模型支持，升级了 Python 与主流硬件驱动，并大幅提升了英伟达平台推理性能。",
-      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
+      "highlights_zh": "v0.36.0版本扩展了多模态模型支持，引入了原生FP8/NVFP4 KV缓存与FlashAttention 4优化，并大幅提升了NVIDIA平台的推理吞吐量。",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0"
     },
     {
       "id": "sglang",
