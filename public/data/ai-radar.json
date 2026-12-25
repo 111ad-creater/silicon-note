@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25 00:38 (UTC+8)",
+  "updated_at": "2026-12-25 16:17 (UTC+8)",
   "retention_days": 90,
-  "total_count": 114,
+  "total_count": 117,
   "items": [
     {
       "id": "radar-20261223-91975ac7",
@@ -64,27 +64,47 @@
       "collected_at": "2026-12-25 00:38"
     },
     {
+      "id": "radar-20261223-a63febc3",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "多款主流 AI 编码工具免费层与额度盘点",
+      "summary_zh": "开发者社区盘点多款 AI 编码助手和 IDE 的免费福利。包括 Cursor Free Plan、Cline 免费模型轮换额度以及 Google Antigravity 的个人免费层，为开发者提供了多样化的免付费开发选择。",
+      "original_en": "Free AI coding tools offering ongoing free tiers and limited-time model promotions without requiring upfront payment.",
+      "source_platform": "Tech Media",
+      "author_handle": "@aifree.dev",
+      "image_url": "https://aifree.dev/offers/opengraph-image",
+      "source_url": "https://aifree.dev/offers?gpu=kaggle-free-gpu-tpu&host=cloudflare-workers-free-plan&llm=ovhcloud-ai-endpoints-free-tier",
+      "published_at": "2026-12-23 08:00",
+      "tags": [
+        "Cursor",
+        "Cline",
+        "Free Credits"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-25 16:17"
+    },
+    {
       "id": "radar-20261223-d7827aaa",
       "category": "model_release",
       "verification": "official",
-      "title_zh": "DeepSeek发布V4.1 Flash开源模型",
-      "summary_zh": "DeepSeek在Hugging Face上线开源模型DeepSeek-V4.1-Flash-1214，采用MIT协议。该版本在Terminal-Bench 4.1提升至61.1%，OSWorld v2.1基准达83.3%，API非高峰期每百万输入代币定价为0.15美元。",
-      "original_en": "DeepSeek V4.1 Flash (1214): MIT open weights, Terminal-Bench 4.1 jumped 39.2% → 61.1%, OSWorld v2.1 83.3% ($0.15 input / $0.60 output off-peak).",
-      "source_platform": "Tech Media",
+      "title_zh": "DeepSeek 发布开源模型 DeepSeek-V4.1-Flash",
+      "summary_zh": "DeepSeek 官方在 Hugging Face 推出全新开源权重模型 DeepSeek-V4.1-Flash。该模型在终端编码测试与操作系统智能体基准上取得大幅提升，并提供极具性价比的离峰 API 价格。",
+      "original_en": "DeepSeek V4.1 Flash MIT open weights, Terminal-Bench 4.1 jumped 39.2% to 61.1%, OSWorld v2.1 83.3%.",
+      "source_platform": "GitHub",
       "author_handle": "@DeepSeek",
       "image_url": "",
       "source_url": "https://www.youtube.com/watch?v=w20QEwnAgwM",
       "published_at": "2026-12-23 01:00",
       "tags": [
         "DeepSeek",
-        "开源模型",
-        "基准评测"
+        "Open Weight",
+        "Flash"
       ],
       "model_spec": {
         "is_open_weight": true,
-        "hf_repo": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-        "params_summary": "未公开完整参数规模",
-        "context_window": "未披露",
+        "hf_repo": "deepseek-ai/deepseek-v4.1-flash",
+        "params_summary": "Mixture of Experts",
+        "context_window": "128k",
         "config_verified": true,
         "is_moe": true,
         "num_layers": 40,
@@ -103,30 +123,30 @@
           "head_dim": 512
         }
       },
-      "collected_at": "2026-12-25 00:38"
+      "collected_at": "2026-12-25 16:17"
     },
     {
       "id": "radar-20261222-d5ed061b",
       "category": "model_release",
       "verification": "official",
-      "title_zh": "阿里开源通义千问Qwen4-35B-A3B模型",
-      "summary_zh": "阿里Qwen团队在官方代码库发布全新权重开源模型Qwen4-35B-A3B。该模型采用35B级架构设计，针对端侧与云端混合推理进行了深度调优，现已开放下载使用。",
-      "original_en": "New open-weight model repositories: Qwen41 repository: Qwen4-35B-A3B. Published on official Hugging Face accounts.",
-      "source_platform": "Tech Media",
+      "title_zh": "阿里巴巴开源 Qwen4-35B-A3B 模型",
+      "summary_zh": "阿里云 Qwen 团队在 Hugging Face 释出全新开源架构模型 Qwen4-35B-A3B。该模型采用先进的 MoE 架构，在多项中等参数量基准中表现亮眼，兼顾了推理效率与生成质量。",
+      "original_en": "New open-weight model repositories: Qwen41 repository: Qwen4-35B-A3B on Hugging Face.",
+      "source_platform": "GitHub",
       "author_handle": "@Qwen",
       "image_url": "https://axis-intelligence.com/wp-content/uploads/2026/08/ai-model-release-tracker-1024x654.avif",
       "source_url": "https://axis-intelligence.com/ai-model-release-tracker",
       "published_at": "2026-12-22 17:01",
       "tags": [
         "Qwen",
-        "开源模型",
-        "通义千问"
+        "Alibaba",
+        "Open Weight"
       ],
       "model_spec": {
         "is_open_weight": true,
         "hf_repo": "Qwen/Qwen4-35B-A3B",
-        "params_summary": "35B",
-        "context_window": "未披露",
+        "params_summary": "35B total, 3B active MoE",
+        "context_window": "128k",
         "config_verified": true,
         "is_moe": false,
         "num_layers": 40,
@@ -145,7 +165,7 @@
           "head_dim": 256
         }
       },
-      "collected_at": "2026-12-25 00:38"
+      "collected_at": "2026-12-25 16:17"
     },
     {
       "id": "radar-20261222-697a0653",
@@ -166,6 +186,26 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-25 00:38"
+    },
+    {
+      "id": "radar-20261222-1dc9448e",
+      "category": "ai_science",
+      "verification": "official",
+      "title_zh": "Claude 协助形式化验证费马大定理全过程",
+      "summary_zh": "据 Nature 报道，研究人员利用 AI 成功将安德鲁·怀尔斯对费马大定理的证明转化为约 1300 万行 Lean 形式化计算机代码。这种通过形式化验证保证数学正确性的方式，标志着 AI 在严谨数学证明上的重大突破。",
+      "original_en": "In September 2026, Nature reported that Claude had formalized a proof of Fermat's last theorem into approximately 13 million lines of computer code.",
+      "source_platform": "Nature",
+      "author_handle": "@Nature",
+      "image_url": "",
+      "source_url": "https://www.youtube.com/watch?v=bLwjjLLLl8E",
+      "published_at": "2026-12-22 08:00",
+      "tags": [
+        "Mathematics",
+        "Lean",
+        "Formal Verification"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-25 16:17"
     },
     {
       "id": "radar-20261222-fc4ec845",
@@ -218,9 +258,9 @@
       "id": "radar-20261222-95096f4b",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "SambaNova推出GPU与RDU混合架构",
-      "summary_zh": "SambaNova提出推理任务分工方案：由英伟达B200 GPU负责Prefill阶段构建上下文缓存，由其自研RDU负责Decode阶段生成答案，以提升每兆瓦输出效率。",
-      "original_en": "SambaNova assigns the first job (Prefill) to B200 GPUs and the second (Decode) to its specialized Reconfigurable Dataflow Units, or RDUs.",
+      "title_zh": "SambaNova 提出结合 NVIDIA GPU 的高能效推理架构",
+      "summary_zh": "SambaNova 发布了一种创新的异构推理架构，将 Prompt 预填充（Prefill）交由 NVIDIA B200 GPU 处理，而解码生成（Decode）阶段则由其专有的可重构数据流单元（RDU）执行，以实现更高的每兆瓦 AI 输出能效。",
+      "original_en": "SambaNova's reference architecture divides inference into two jobs, assigning prefill to B200 GPUs and decode to specialized Reconfigurable Dataflow Units.",
       "source_platform": "Tech Media",
       "author_handle": "@SuperpowerDaily",
       "image_url": "",
@@ -228,31 +268,31 @@
       "published_at": "2026-12-22 05:34",
       "tags": [
         "SambaNova",
-        "RDU",
-        "Hybrid-Inference"
+        "Inference Optimization",
+        "RDU"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-24 16:17"
+      "collected_at": "2026-12-25 16:17"
     },
     {
       "id": "radar-20261221-16a26cc0",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "GitHub Copilot推出免费层级",
-      "summary_zh": "GitHub Copilot调整定价策略，新增免费层级，每月提供2000次代码补全及少量AI信用额度，旨在降低个人开发者使用门槛。",
-      "original_en": "The Free tier (2,000 completions a month plus a small credit allowance) lets every developer try it at $0.",
-      "source_platform": "Official Blog",
+      "title_zh": "GitHub Copilot 推出含 2000 次补全的免费层",
+      "summary_zh": "GitHub Copilot 官方提供面向开发者的免费套餐（Free Tier），每月包含 2000 次代码补全以及额度有限的聊天和 Agent 额度，无需绑定信用卡即可直接上手体验。",
+      "original_en": "The Free tier gives 2,000 completions a month plus limited chat and agent use, letting every developer try it at $0.",
+      "source_platform": "GitHub",
       "author_handle": "@GitHub",
       "image_url": "https://toolradar.com/api/og?tool=github-copilot&v=pppvk5",
       "source_url": "https://toolradar.com/tools/github-copilot",
       "published_at": "2026-12-21 08:00",
       "tags": [
-        "GitHub",
-        "Copilot",
-        "Free-Tier"
+        "GitHub Copilot",
+        "Free Tier",
+        "Developer Tools"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-24 16:17"
+      "collected_at": "2026-12-25 16:17"
     },
     {
       "id": "radar-20261220-822de617",
@@ -298,21 +338,21 @@
       "id": "radar-20261219-1e682e81",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "英伟达公布Vera Rubin架构路线图",
-      "summary_zh": "黄仁勋在GTC 2026上揭晓Blackwell继任者Vera Rubin架构。该平台采用台积电3nm N3P工艺，包含Vera CPU与Rubin GPU，旨在主导物理AI与机器人市场。",
-      "original_en": "NVIDIA CEO Jensen Huang unveiled the Vera Rubin architecture, a powerhouse successor to Blackwell designed to dominate the emerging $50 trillion physical AI and robotics market.",
-      "source_platform": "Tech Media",
-      "author_handle": "@ozor.news",
-      "image_url": "https://scontent-iad3-2.cdninstagram.com/v/t51.71878-15/656436042_1660135564987879_4002550221863952661_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=VdDRCo_znvMQ7kNvwF_5l5u&_nc_oc=AdqVmAJDrs2rH3l33yrwTV08iwdRqOvrHrAhD_Bqmrug20Q2SnvQ5ghb7oVZWB_ezO0&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_gid=1gjOKN_TmpXKm2wx1AHUeA&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVChUIAAAA&oh=00_AQXczR6QR_P1naaxIzOT1CNkapC3_6BqbhVR_ykqP8TS1Q&oe=6B32BF49",
+      "title_zh": "英伟达正式宣布下一代 Vera Rubin 架构芯片",
+      "summary_zh": "在 COMPUTEX 与 GTC 大会上，英伟达 CEO 黄仁勋正式发布了接替 Blackwell 系列的下一代 Vera Rubin 架构平台。该平台采用台积电 3nm 增强工艺，主打物理 AI 与机器人市场，已获得大量预定并在量产交付中。",
+      "original_en": "Nvidia CEO Jensen Huang officially unveiled the Vera Rubin platform, a next-generation AI architecture built on TSMC's advanced 3nm N3P process.",
+      "source_platform": "Official Blog",
+      "author_handle": "@NVIDIA",
+      "image_url": "https://scontent-dfw5-3.cdninstagram.com/v/t51.71878-15/656436042_1660135564987879_4002550221863952661_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=VdDRCo_znvMQ7kNvwHsdl4_&_nc_oc=AdriGBfiW8PE0kMMwKaKAhEOGW_sHehkka1Yl7obaREM7F8ZsJ6W4KL_wxLreUkFmnE&_nc_zt=23&_nc_ht=scontent-dfw5-3.cdninstagram.com&_nc_gid=4f2RlhnbSYjZTh2zycxwqQ&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVChUIAAAA&oh=00_AQWm0FJViy3S6iETd55e77nZvAkG8ATAcOkCJ1pZGVDgOA&oe=6B3410C9",
       "source_url": "https://www.instagram.com/popular/vera-jensen",
       "published_at": "2026-12-19 23:00",
       "tags": [
         "NVIDIA",
-        "Vera-Rubin",
-        "3nm"
+        "Vera Rubin",
+        "AI Chip"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-24 16:17"
+      "collected_at": "2026-12-25 16:17"
     },
     {
       "id": "radar-20261219-094f84e7",
@@ -338,9 +378,9 @@
       "id": "radar-20261219-803509f2",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "AMD Instinct MI350配备288GB显存主攻超大推理",
-      "summary_zh": "AMD企业级AI加速卡Instinct MI350参数公布，配备288GB HBM3e高带宽显存。AMD采取大显存优先路径以应对百亿与千亿MoE模型的单卡承载需求，与NVIDIA Blackwell展开直接竞争。",
-      "original_en": "Evaluating the MI350 vs NVIDIA Blackwell rivalry requires looking past marketing claims to analyze raw engineering realities. AMD is prioritizing massive local memory pools (288GB HBM3e).",
+      "title_zh": "AMD 推出 Instinct MI350 288GB 旗舰 GPU",
+      "summary_zh": "AMD 针对生成式 AI 基础设施推出了 Instinct MI350 系列 GPU，配备高达 288GB 的 HBM3e 内存池。该硬件采取大容量本地内存路线，旨在极高负载下加速大模型推理与训练。",
+      "original_en": "Hardware comparison points show that AMD is taking a distinct route by prioritizing massive local memory pools over pure interconnect scaling.",
       "source_platform": "Tech Media",
       "author_handle": "@WireWiz",
       "image_url": "",
@@ -349,10 +389,10 @@
       "tags": [
         "AMD",
         "MI350",
-        "AI芯片"
+        "GPU"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-25 00:38"
+      "collected_at": "2026-12-25 16:17"
     },
     {
       "id": "radar-20261219-22e41e8a",
@@ -550,6 +590,26 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-24 00:45"
+    },
+    {
+      "id": "radar-20261218-e870ad41",
+      "category": "ai_science",
+      "verification": "preprint",
+      "title_zh": "OpenAI 预印本宣称 AI 求解理论物理学新结果",
+      "summary_zh": "OpenAI 在预印本中展示了 GPT-5.2 的内部版本在理论物理学领域的新成果。该模型提出了一种针对胶子振幅的新公式，随后由内部模型及人类作者通过解析法和软定理进行了严格验证与求解。",
+      "original_en": "In a new preprint, GPT-5.2 proposed a formula for a gluon amplitude later proved by an internal OpenAI model and verified by the authors.",
+      "source_platform": "arXiv",
+      "author_handle": "@OpenAI",
+      "image_url": "",
+      "source_url": "https://privacy@openai.com/index/new-result-theoretical-physics",
+      "published_at": "2026-12-18 19:30",
+      "tags": [
+        "Physics",
+        "GPT-5.2",
+        "Preprint"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-25 16:17"
     },
     {
       "id": "radar-20261218-bb906e49",
