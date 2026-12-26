@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-26 00:42 (UTC+8)",
+  "updated_at": "2026-12-26 16:17 (UTC+8)",
   "retention_days": 90,
-  "total_count": 118,
+  "total_count": 123,
   "items": [
     {
       "id": "radar-20261223-91975ac7",
@@ -62,6 +62,26 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-26 00:42"
+    },
+    {
+      "id": "radar-20261223-5382445b",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "通义灵码个人专业版免费额度与轻量化配置方案",
+      "summary_zh": "通义灵码个人专业版每月包含 2,000 积分用于 Repowiki、多文件生成和长文本处理，社区版基础代码补全与问答长期免收费用。",
+      "original_en": "Tongyi Lingma personal Pro edition includes 2,000 Credits per month for advanced features, while community edition basic completion remains uncharged.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Baipiaoji",
+      "image_url": "",
+      "source_url": "https://baipiaoji.com/en/which-free-coding-tool-gives-the-most",
+      "published_at": "2026-12-23 08:00",
+      "tags": [
+        "Tongyi Lingma",
+        "Developer Freebie",
+        "Coding Tool"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-26 16:17"
     },
     {
       "id": "radar-20261223-a63febc3",
@@ -126,29 +146,47 @@
       "collected_at": "2026-12-25 16:17"
     },
     {
+      "id": "radar-20261223-6064d135",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "主流大模型推理引擎 KV 缓存量化与吞吐对比",
+      "summary_zh": "开发者社区对 vLLM、SGLang 与 TensorRT-LLM 在吞吐量、KV 缓存分页以及前缀缓存命中加速方面进行了基准横向测评，其中 SGLang 的 RadixAttention 表现亮眼。",
+      "original_en": "Benchmarking vLLM, TensorRT-LLM and SGLang on H100 SXM highlights performance differences in KV-cache paging and prefix-cache hit speedup.",
+      "source_platform": "Tech Media",
+      "author_handle": "@DEV Community",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fioqb7r8p0ohr8lg3sb6v.png",
+      "source_url": "https://dev.to/grfdsasdvef/vllm-vs-tensorrt-llm-vs-sglang-serving-throughput-kv-cache-paging-speculative-decoding-2nk7",
+      "published_at": "2026-12-23 00:15",
+      "tags": [
+        "Inference",
+        "vLLM",
+        "SGLang"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-26 16:17"
+    },
+    {
       "id": "radar-20261222-d5ed061b",
       "category": "model_release",
       "verification": "official",
-      "title_zh": "阿里巴巴开源Qwen4-35B-A3B模型",
-      "summary_zh": "阿里Qwen团队发布了Qwen4-35B-A3B开源模型，基于Apache 2.0协议。该模型总参数量约560亿，激活参数约30亿至38亿，支持本地硬件处理文本、图像和视频。",
-      "original_en": "Qwen4-35B-A3B by Alibaba's Qwen team has about 56 billion parameters, 3 to 3.8 billion active, under Apache 2.0 for local hardware.",
+      "title_zh": "阿里开源 Qwen4 系列 Qwen4-35B-A3B",
+      "summary_zh": "Alibaba Qwen 团队在 Hugging Face 推出全新开源模型仓库 Qwen4-35B-A3B。该模型在开源混合架构领域性能表现抢眼。",
+      "original_en": "Qwen Alibaba published new open-weight model repositories including Qwen4-35B-A3B on Hugging Face.",
       "source_platform": "Hugging Face",
-      "author_handle": "@Alibaba Qwen",
-      "image_url": "",
+      "author_handle": "@Qwen",
+      "image_url": "https://axis-intelligence.com/wp-content/uploads/2026/08/ai-model-release-tracker-1024x654.avif",
       "source_url": "https://axis-intelligence.com/ai-model-release-tracker",
       "published_at": "2026-12-22 17:01",
       "tags": [
-        "Qwen",
-        "开源模型",
-        "多模态"
+        "Alibaba",
+        "Qwen4",
+        "Open Weight"
       ],
       "model_spec": {
         "is_open_weight": true,
         "hf_repo": "Qwen/Qwen4-35B-A3B",
-        "params_summary": "56B total / 3-3.8B active",
-        "context_window": "64k",
-        "api_pricing": null,
-        "highlights": "Apache 2.0 license, supports text, image, and video on local hardware",
+        "params_summary": "35B total with active parameters",
+        "context_window": "32k",
         "config_verified": true,
         "is_moe": false,
         "num_layers": 40,
@@ -167,7 +205,7 @@
           "head_dim": 256
         }
       },
-      "collected_at": "2026-12-26 00:42"
+      "collected_at": "2026-12-26 16:17"
     },
     {
       "id": "radar-20261222-697a0653",
@@ -188,6 +226,26 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-26 00:42"
+    },
+    {
+      "id": "radar-20261222-5a7be605",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "NVIDIA CEO 确认已解决 Blackwell 芯片设计瑕疵",
+      "summary_zh": "针对此前导致出货延迟的 Blackwell 芯片设计瑕疵，NVIDIA CEO 黄仁勋坦承系公司全责并宣布已成功解决，目前正全力推进第四季度及后续的产能交付。",
+      "original_en": "Nvidia explained that Blackwell chips had a functional design flaw leading to production delays, but the issue has been successfully resolved.",
+      "source_platform": "Tech Media",
+      "author_handle": "@The Daily Star",
+      "image_url": "https://www.thedailystar.net/sites/default/files/styles/social_share/public/images/2024/06/21/afp_20240602_34uq6dk_v1_preview_taiwancomputerssemiconductorsaicomputex.jpg",
+      "source_url": "https://www.thedailystar.net/tech-startup/news/nvidia-resolves-design-flaw-blackwell-ai-chips-ceo-says-3734576",
+      "published_at": "2026-12-22 10:00",
+      "tags": [
+        "NVIDIA",
+        "Blackwell",
+        "Hardware Yield"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-26 16:17"
     },
     {
       "id": "radar-20261222-1dc9448e",
@@ -277,6 +335,26 @@
       "collected_at": "2026-12-26 00:42"
     },
     {
+      "id": "radar-20261221-baf1303e",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "NVIDIA 预览下一代 Vera Rubin 架构 AI 芯片",
+      "summary_zh": "NVIDIA 预览了采用台积电 3nm 工艺制造的 Vera Rubin 平台，其大型语言模型训练能效比 Blackwell 提升一倍。首批芯片计划于 2027 年下半年向云服务商交付。",
+      "original_en": "Nvidia previewed its Rubin artificial intelligence platform, promising twice the performance per watt of its Blackwell generation, shipping to cloud providers in late 2027.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Tech and Analysis",
+      "image_url": "https://techandanalysis.com/wp-content/uploads/2026/12/b5-techandanalysis.com-nvidia-unveils.jpg",
+      "source_url": "https://techandanalysis.com/reviews/nvidia-unveils-rubin-ai-chips-with-twice-the-efficiency-of-blackwell-at-ces-preview-december-2026",
+      "published_at": "2026-12-21 08:46",
+      "tags": [
+        "NVIDIA",
+        "Rubin",
+        "AI Chip"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-26 16:17"
+    },
+    {
       "id": "radar-20261221-16a26cc0",
       "category": "freebie",
       "verification": "freebie",
@@ -337,24 +415,44 @@
       "collected_at": "2026-12-26 00:42"
     },
     {
+      "id": "radar-20261220-1c5d4ede",
+      "category": "ai_science",
+      "verification": "official",
+      "title_zh": "MIT 研究员利用 AI 辅助证明三体问题预测为 PSPACE 难",
+      "summary_zh": "MIT 的 Ilan Doron-Arad 与 Elchanan Mossel 证明了牛顿重力下的三体预测问题是 PSPACE-hard，该证明借助了 AI 寻找主证明路径，并在 Lean 中进行了形式化验证。",
+      "original_en": "MIT's Ilan Doron-Arad and Elchanan Mossel proved three-body prediction is PSPACE-hard with AI helping find the main proof, formally verified in Lean.",
+      "source_platform": "X (Twitter)",
+      "author_handle": "@worldofscitech",
+      "image_url": "",
+      "source_url": "https://x.com/worldofscitech/status/2134393539979051069",
+      "published_at": "2026-12-20 05:00",
+      "tags": [
+        "Three-Body Problem",
+        "Formal Verification",
+        "Lean"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-26 16:17"
+    },
+    {
       "id": "radar-20261220-b48c00d0",
       "category": "ai_science",
       "verification": "unverified",
-      "title_zh": "OpenAI宣称证伪光滑四维庞加莱猜想",
-      "summary_zh": "OpenAI发布177页论文宣称通过Khovanov同调证伪了光滑四维庞加莱猜想。目前该证明尚未经过同行评审或独立形式化验证，数学界持谨慎态度。",
-      "original_en": "OpenAI Says Its AI Has Disproved the Smooth Four-Dimensional Poincaré Conjecture. Nature stressed that the findings were yet to be independently verified.",
-      "source_platform": "Nature",
-      "author_handle": "@OpenAI",
+      "title_zh": "OpenAI 宣称其 AI 达成光滑四维庞加莱猜想反例",
+      "summary_zh": "媒体报道称一份长达 177 页署名 OpenAI 的论文宣称反驳了光滑四维庞加莱猜想。Nature 杂志等主流科学媒体指出该结论极其轰动，但目前仍在等待学术界独立复核与同行评审。",
+      "original_en": "A 177-page paper signed only OpenAI claims to disprove the smooth four-dimensional Poincare conjecture, though findings are yet to be independently verified.",
+      "source_platform": "Tech Media",
+      "author_handle": "@World Daily News Hub",
       "image_url": "",
       "source_url": "https://worlddailynewshub.blogspot.com/2026/12/openai-ai-disproves-poincare-conjecture-2026.html",
       "published_at": "2026-12-20 03:46",
       "tags": [
-        "Poincare-Conjecture",
-        "Mathematics",
-        "Unverified"
+        "Poincare Conjecture",
+        "OpenAI",
+        "Topology"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-24 16:17"
+      "collected_at": "2026-12-26 16:17"
     },
     {
       "id": "radar-20261219-1e682e81",
