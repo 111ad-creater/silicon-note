@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-26 16:17 (UTC+8)",
+  "updated_at": "2026-12-27 16:17 (UTC+8)",
   "retention_days": 90,
-  "total_count": 123,
+  "total_count": 125,
   "items": [
     {
       "id": "radar-20261223-91975ac7",
@@ -22,6 +22,26 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-24 00:45"
+    },
+    {
+      "id": "radar-20261223-b86d1c88",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "NVIDIA Blackwell架构第二代Transformer引擎详解",
+      "summary_zh": "NVIDIA Blackwell架构通过第二代Transformer引擎与TensorRT-LLM深度集成，支持微标定精度，显著加速大规模MoE模型的训练与推理。",
+      "original_en": "The second-generation Transformer Engine uses custom NVIDIA Blackwell Tensor Core technology combined with TensorRT-LLM and NeMo Framework innovations.",
+      "source_platform": "Official Blog",
+      "author_handle": "@NVIDIA",
+      "image_url": "https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/technologies/blackwell-architecture/nvidia-blackwell-architecture-og.jpg",
+      "source_url": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture",
+      "published_at": "2026-12-23 20:00",
+      "tags": [
+        "Blackwell",
+        "Tensor Engine",
+        "Inference"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-27 16:17"
     },
     {
       "id": "radar-20261223-7e183a27",
@@ -67,9 +87,9 @@
       "id": "radar-20261223-5382445b",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "通义灵码个人专业版免费额度与轻量化配置方案",
-      "summary_zh": "通义灵码个人专业版每月包含 2,000 积分用于 Repowiki、多文件生成和长文本处理，社区版基础代码补全与问答长期免收费用。",
-      "original_en": "Tongyi Lingma personal Pro edition includes 2,000 Credits per month for advanced features, while community edition basic completion remains uncharged.",
+      "title_zh": "通义灵码个人社区版免费及Pro版权益解析",
+      "summary_zh": "阿里云通义灵码社区版全面免费，提供基础代码补全与问答；个人Pro版包含每月2,000积分，支持Repowiki、多文件生成与长上下文开发。",
+      "original_en": "The community edition is free, with basic code completion and Q&A explicitly uncharged; the personal Pro edition includes 2,000 Credits a month.",
       "source_platform": "Tech Media",
       "author_handle": "@Baipiaoji",
       "image_url": "",
@@ -77,11 +97,11 @@
       "published_at": "2026-12-23 08:00",
       "tags": [
         "Tongyi Lingma",
-        "Developer Freebie",
-        "Coding Tool"
+        "Developer Tool",
+        "Freebie"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-26 16:17"
+      "collected_at": "2026-12-27 16:17"
     },
     {
       "id": "radar-20261223-a63febc3",
@@ -107,125 +127,91 @@
       "id": "radar-20261223-d7827aaa",
       "category": "model_release",
       "verification": "official",
-      "title_zh": "DeepSeek 发布开源模型 DeepSeek-V4.1-Flash",
-      "summary_zh": "DeepSeek 官方在 Hugging Face 推出全新开源权重模型 DeepSeek-V4.1-Flash。该模型在终端编码测试与操作系统智能体基准上取得大幅提升，并提供极具性价比的离峰 API 价格。",
-      "original_en": "DeepSeek V4.1 Flash MIT open weights, Terminal-Bench 4.1 jumped 39.2% to 61.1%, OSWorld v2.1 83.3%.",
-      "source_platform": "GitHub",
-      "author_handle": "@DeepSeek",
+      "title_zh": "Meta推出Muse Spark 1.3与开源系列",
+      "summary_zh": "Meta发布Muse Spark 1.3闭源模型及Muse Spark Open系列大模型。模型在多项基准测试中表现优异，支持长上下文与多模态交互。",
+      "original_en": "Meta: Muse Spark 1.3 (48 on v5.1, $1.25/$4.25), Muse Spark Open (816B/42B MoE), Llama 4 Scout (10M context on a single GPU).",
+      "source_platform": "Official Blog",
+      "author_handle": "@Meta",
       "image_url": "",
       "source_url": "https://www.youtube.com/watch?v=w20QEwnAgwM",
       "published_at": "2026-12-23 01:00",
       "tags": [
-        "DeepSeek",
-        "Open Weight",
-        "Flash"
+        "Meta",
+        "Muse Spark",
+        "MoE"
       ],
       "model_spec": {
-        "is_open_weight": true,
-        "hf_repo": "deepseek-ai/deepseek-v4.1-flash",
-        "params_summary": "Mixture of Experts",
-        "context_window": "128k",
-        "config_verified": true,
-        "is_moe": true,
-        "num_layers": 40,
-        "hidden_size": 5120,
-        "gqa_ratio": 64.0,
-        "kv_kb_per_token_bf16": 80.0,
-        "max_context": 1048576,
-        "raw_config": {
-          "num_hidden_layers": 40,
-          "hidden_size": 5120,
-          "num_attention_heads": 64,
-          "num_key_value_heads": 1,
-          "vocab_size": 129280,
-          "num_experts_per_tok": 6,
-          "max_position_embeddings": 1048576,
-          "head_dim": 512
-        }
+        "is_open_weight": false,
+        "context_window": "1M",
+        "api_pricing": "$1.25 / 1M input, $4.25 / 1M output",
+        "highlights": "Features Muse Spark Open (816B/42B MoE) and strong multimodal capabilities."
       },
-      "collected_at": "2026-12-25 16:17"
+      "collected_at": "2026-12-27 16:17"
     },
     {
       "id": "radar-20261223-6064d135",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "主流大模型推理引擎 KV 缓存量化与吞吐对比",
-      "summary_zh": "开发者社区对 vLLM、SGLang 与 TensorRT-LLM 在吞吐量、KV 缓存分页以及前缀缓存命中加速方面进行了基准横向测评，其中 SGLang 的 RadixAttention 表现亮眼。",
-      "original_en": "Benchmarking vLLM, TensorRT-LLM and SGLang on H100 SXM highlights performance differences in KV-cache paging and prefix-cache hit speedup.",
+      "title_zh": "主流推理引擎vLLM、SGLang与TensorRT-LLM横向评测",
+      "summary_zh": "最新基准测试对比了vLLM 0.11、SGLang 0.5和TensorRT-LLM 1.3在H100上的表现。SGLang的RadixAttention前缀缓存命中加速比达到4.1倍。",
+      "original_en": "Prefix-cache hit speedup (reuse 2k-token prefix): 1.9x for vLLM, 2.4x for TensorRT-LLM, 4.1x for SGLang (RadixAttention, longest-match).",
       "source_platform": "Tech Media",
       "author_handle": "@DEV Community",
       "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fioqb7r8p0ohr8lg3sb6v.png",
       "source_url": "https://dev.to/grfdsasdvef/vllm-vs-tensorrt-llm-vs-sglang-serving-throughput-kv-cache-paging-speculative-decoding-2nk7",
       "published_at": "2026-12-23 00:15",
       "tags": [
-        "Inference",
         "vLLM",
-        "SGLang"
+        "SGLang",
+        "Inference Engine"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-26 16:17"
+      "collected_at": "2026-12-27 16:17"
     },
     {
       "id": "radar-20261222-d5ed061b",
       "category": "model_release",
       "verification": "official",
-      "title_zh": "阿里开源 Qwen4 系列 Qwen4-35B-A3B",
-      "summary_zh": "Alibaba Qwen 团队在 Hugging Face 推出全新开源模型仓库 Qwen4-35B-A3B。该模型在开源混合架构领域性能表现抢眼。",
-      "original_en": "Qwen Alibaba published new open-weight model repositories including Qwen4-35B-A3B on Hugging Face.",
-      "source_platform": "Hugging Face",
-      "author_handle": "@Qwen",
-      "image_url": "https://axis-intelligence.com/wp-content/uploads/2026/08/ai-model-release-tracker-1024x654.avif",
+      "title_zh": "OpenAI发布GPT-6.3 Astra旗舰模型",
+      "summary_zh": "OpenAI在其官方新闻源正式推出新一代旗舰模型GPT-6.3 Astra。该模型在多模态理解与高级推理能力上实现了跨越式升级。",
+      "original_en": "Introducing GPT-6.3 Astra from OpenAI News feed, raising the bar for frontier reasoning and multimodal tasks.",
+      "source_platform": "Official Blog",
+      "author_handle": "@OpenAI",
+      "image_url": "",
       "source_url": "https://axis-intelligence.com/ai-model-release-tracker",
       "published_at": "2026-12-22 17:01",
       "tags": [
-        "Alibaba",
-        "Qwen4",
-        "Open Weight"
+        "OpenAI",
+        "GPT-6.3",
+        "Frontier Model"
       ],
       "model_spec": {
-        "is_open_weight": true,
-        "hf_repo": "Qwen/Qwen4-35B-A3B",
-        "params_summary": "35B total with active parameters",
-        "context_window": "32k",
-        "config_verified": true,
-        "is_moe": false,
-        "num_layers": 40,
-        "hidden_size": 2048,
-        "gqa_ratio": 8.0,
-        "kv_kb_per_token_bf16": 80.0,
-        "max_context": 1048576,
-        "raw_config": {
-          "num_hidden_layers": 40,
-          "hidden_size": 2048,
-          "num_attention_heads": 16,
-          "num_key_value_heads": 2,
-          "vocab_size": 248320,
-          "num_experts_per_tok": 8,
-          "max_position_embeddings": 1048576,
-          "head_dim": 256
-        }
+        "is_open_weight": false,
+        "context_window": "2M",
+        "api_pricing": "Standard enterprise tier",
+        "highlights": "Next-generation flagship model with advanced multimodal and reasoning engines."
       },
-      "collected_at": "2026-12-26 16:17"
+      "collected_at": "2026-12-27 16:17"
     },
     {
       "id": "radar-20261222-697a0653",
       "category": "ai_science",
       "verification": "official",
-      "title_zh": "FormalGen框架利用AI生成大量生物物理机制证明",
-      "summary_zh": "科研人员推出的FormalGen框架利用AI从少量文献出发，自动生成了近6万条带有机器核验数学保证的物理定律与生物机制演化链，扩展了AI在生物学发现中的应用。",
-      "original_en": "In FormalGen, AI writes Lean-verified proofs of thousands of biological mechanisms, generating nearly 60,000 novel chains of physical laws.",
+      "title_zh": "MIT FormalGen框架利用AI生成Lean验证的生物机制证明",
+      "summary_zh": "MIT学者推出FormalGen框架，基于少量文献机制由AI自动生成近6万条带有机器校验数学保证的生物物理规律演化链，大幅拓展了科学发现的边界。",
+      "original_en": "In FormalGen, AI writes Lean-verified proofs of thousands of biological mechanisms so that they can be checked with mathematical guarantees.",
       "source_platform": "X (Twitter)",
       "author_handle": "@ProfBuehlerMIT",
       "image_url": "",
       "source_url": "https://x.com/ProfBuehlerMIT/status/2135267421439078466",
       "published_at": "2026-12-22 14:53",
       "tags": [
-        "生物学",
-        "FormalGen",
-        "形式化证明"
+        "Biology",
+        "Lean",
+        "Formal Verification"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-26 00:42"
+      "collected_at": "2026-12-27 16:17"
     },
     {
       "id": "radar-20261222-5a7be605",
@@ -251,8 +237,8 @@
       "id": "radar-20261222-1dc9448e",
       "category": "ai_science",
       "verification": "official",
-      "title_zh": "Claude 协助形式化验证费马大定理全过程",
-      "summary_zh": "据 Nature 报道，研究人员利用 AI 成功将安德鲁·怀尔斯对费马大定理的证明转化为约 1300 万行 Lean 形式化计算机代码。这种通过形式化验证保证数学正确性的方式，标志着 AI 在严谨数学证明上的重大突破。",
+      "title_zh": "Nature报道Claude成功形式化证明费马大定理",
+      "summary_zh": "据Nature报道，研究人员利用Claude在Lean证明助手系统中完成了对费马大定理证明的完整形式化，代码规模达数百万行，具备严格的机器校验保证。",
       "original_en": "In September 2026, Nature reported that Claude had formalized a proof of Fermat's last theorem into approximately 13 million lines of computer code.",
       "source_platform": "Nature",
       "author_handle": "@Nature",
@@ -260,12 +246,12 @@
       "source_url": "https://www.youtube.com/watch?v=bLwjjLLLl8E",
       "published_at": "2026-12-22 08:00",
       "tags": [
+        "Formal Verification",
         "Mathematics",
-        "Lean",
-        "Formal Verification"
+        "Claude"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-25 16:17"
+      "collected_at": "2026-12-27 16:17"
     },
     {
       "id": "radar-20261222-fc4ec845",
@@ -335,14 +321,34 @@
       "collected_at": "2026-12-26 00:42"
     },
     {
+      "id": "radar-20261221-aab96630",
+      "category": "ai_science",
+      "verification": "preprint",
+      "title_zh": "OpenAI模型提出并证明全新胶子散射振幅公式",
+      "summary_zh": "OpenAI研究团队报告称，GPT-5.2 Pro提出了一种此前被物理学教科书认为恒等于零的胶子散射振幅新公式，经内部模型推理并在12小时内完成数学证明。",
+      "original_en": "On 13 February OpenAI reported that GPT-5.2 Pro had proposed a formula for a gluon scattering amplitude that standard textbook arguments said must be zero.",
+      "source_platform": "arXiv",
+      "author_handle": "@OpenAI & Harvard Physics",
+      "image_url": "https://fourthtimes.com/wp-content/uploads/2026/12/day1-ai-review.jpg",
+      "source_url": "https://fourthtimes.com/2026-in-ai-year-machines-started-making-discoveries",
+      "published_at": "2026-12-21 14:30",
+      "tags": [
+        "Physics",
+        "AI Discovery",
+        "GPT-5.2"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-27 16:17"
+    },
+    {
       "id": "radar-20261221-baf1303e",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "NVIDIA 预览下一代 Vera Rubin 架构 AI 芯片",
-      "summary_zh": "NVIDIA 预览了采用台积电 3nm 工艺制造的 Vera Rubin 平台，其大型语言模型训练能效比 Blackwell 提升一倍。首批芯片计划于 2027 年下半年向云服务商交付。",
-      "original_en": "Nvidia previewed its Rubin artificial intelligence platform, promising twice the performance per watt of its Blackwell generation, shipping to cloud providers in late 2027.",
+      "title_zh": "NVIDIA正式发布下一代Rubin AI架构",
+      "summary_zh": "NVIDIA在COMPUTEX前瞻中公布全新Rubin架构与Rubin NVL72平台。采用台积电3nm工艺与HBM4内存，推理能效比Blackwell提升两倍以上。",
+      "original_en": "Nvidia previewed its Rubin artificial intelligence platform, promising twice the performance per watt of its Blackwell generation for large language model training.",
       "source_platform": "Tech Media",
-      "author_handle": "@Tech and Analysis",
+      "author_handle": "@NVIDIA",
       "image_url": "https://techandanalysis.com/wp-content/uploads/2026/12/b5-techandanalysis.com-nvidia-unveils.jpg",
       "source_url": "https://techandanalysis.com/reviews/nvidia-unveils-rubin-ai-chips-with-twice-the-efficiency-of-blackwell-at-ces-preview-december-2026",
       "published_at": "2026-12-21 08:46",
@@ -352,15 +358,15 @@
         "AI Chip"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-26 16:17"
+      "collected_at": "2026-12-27 16:17"
     },
     {
       "id": "radar-20261221-16a26cc0",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "GitHub Copilot 推出含 2000 次补全的免费层",
-      "summary_zh": "GitHub Copilot 官方提供面向开发者的免费套餐（Free Tier），每月包含 2000 次代码补全以及额度有限的聊天和 Agent 额度，无需绑定信用卡即可直接上手体验。",
-      "original_en": "The Free tier gives 2,000 completions a month plus limited chat and agent use, letting every developer try it at $0.",
+      "title_zh": "GitHub Copilot提供永久免费层及额度明细",
+      "summary_zh": "GitHub Copilot推出面向开发者的免费层级，提供每月2,000次代码补全及基础聊天与代理额度，Pro版本则定价10美元/月并附赠15美元AI额度。",
+      "original_en": "The Free tier (2,000 completions a month plus a small credit allowance) lets every developer try it at $0. Pro at $10/mo includes unlimited completions.",
       "source_platform": "GitHub",
       "author_handle": "@GitHub",
       "image_url": "https://toolradar.com/api/og?tool=github-copilot&v=pppvk5",
@@ -368,11 +374,11 @@
       "published_at": "2026-12-21 08:00",
       "tags": [
         "GitHub Copilot",
-        "Free Tier",
-        "Developer Tools"
+        "Developer Welfare",
+        "Free Tier"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-25 16:17"
+      "collected_at": "2026-12-27 16:17"
     },
     {
       "id": "radar-20261220-822de617",
