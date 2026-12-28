@@ -1,8 +1,28 @@
 {
-  "updated_at": "2026-12-28 16:17 (UTC+8)",
+  "updated_at": "2026-12-29 03:09 (UTC+8)",
   "retention_days": 90,
-  "total_count": 134,
+  "total_count": 136,
   "items": [
+    {
+      "id": "radar-20261227-40abba99",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "NVIDIA Vera Rubin系统正式量产交付",
+      "summary_zh": "NVIDIA确认新一代Vera Rubin计算架构系统已于11月开始正式交付，各大云服务商如Google Cloud和微软Azure正积极部署。该平台针对下一代大模型训练与推理效率进行深度整合。",
+      "original_en": "In November, NVIDIA confirmed it had begun shipping its Vera Rubin systems, with major cloud providers including Google Cloud and Microsoft Azure adopting them.",
+      "source_platform": "Official Blog",
+      "author_handle": "@NVIDIA",
+      "image_url": "https://images.euronews.com/articles/stories/10/02/38/02/1200x675_cmsv2_fdff6abd-27c1-5778-aa83-a82e51400e40-10023802.jpg",
+      "source_url": "https://www.euronews.com/2026/12/27/nvidia-in-2026-ai-chip-breakthroughs-growing-competition-and-what-lies-ahead-in-2027",
+      "published_at": "2026-12-27 15:00",
+      "tags": [
+        "NVIDIA",
+        "Rubin",
+        "AI Chip"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-29 03:09"
+    },
     {
       "id": "radar-20261227-e30d5640",
       "category": "ai_chip",
@@ -27,29 +47,29 @@
       "id": "radar-20261226-93b378c4",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "字节跳动 TRAE AI 编程 IDE 免费额度福利",
-      "summary_zh": "字节跳动推出的 AI 原生集成开发环境 TRAE 提供永久免费的基础额度，支持多文件智能编辑与无缝 IDE 体验。",
-      "original_en": "TRAE (ByteDance) AI-native IDE offers a free baseline allowance for developers alongside Pro tiers.",
-      "source_platform": "DEV Community",
-      "author_handle": "@Jimmy Wu",
+      "title_zh": "ByteDance TRAE AI编辑器提供永久免费额度",
+      "summary_zh": "字节跳动旗下的AI原生IDE工具TRAE为开发者提供新用户免费额度与常态化免费使用策略，支持多文件协同编辑和强大的智能代理功能，大幅降低日常开发成本。",
+      "original_en": "TRAE (ByteDance) AI-native IDE provides a baseline free usage tier and credits for multi-file editing and code assistance.",
+      "source_platform": "Tech Media",
+      "author_handle": "@DEV Community",
       "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ff672eq17e4geh5esn0se.png",
       "source_url": "https://dev.to/jimmy_wu/coding-agent-rankings-2026-what-developers-actually-use-openrouter-data-pricing-2bba",
       "published_at": "2026-12-26 16:42",
       "tags": [
         "TRAE",
         "IDE",
-        "Developer Freebie"
+        "Freebie"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-28 16:17"
+      "collected_at": "2026-12-29 03:09"
     },
     {
       "id": "radar-20261226-f76e65c3",
       "category": "model_release",
       "verification": "official",
-      "title_zh": "Anthropic 发布 Claude Opus 5.6",
-      "summary_zh": "Anthropic 推出的 Claude Opus 5.6 在复杂智能体工作流和高级三维建模交互（如在 Blender 中操控）方面展现出极强的端到端操作能力。",
-      "original_en": "From Anthropic's Claude Opus 5.6 building the Golden Gate Bridge in Blender with a mouse and keyboard to advanced coding workflows.",
+      "title_zh": "Anthropic发布Claude Opus 5.6",
+      "summary_zh": "Anthropic推出Claude Opus 5.6旗舰模型，展现出极强的复杂多模态交互与专业工具操作能力。其在多项基准测试中位居前列，适用于深度智能体工作流。",
+      "original_en": "Claude Opus 5.6 showcases advanced capabilities in complex virtual tool use and agentic workflows, matching top frontier tier milestones.",
       "source_platform": "Tech Media",
       "author_handle": "@AI Shockwave",
       "image_url": "",
@@ -58,17 +78,15 @@
       "tags": [
         "Anthropic",
         "Claude",
-        "Agentic AI"
+        "Multimodal"
       ],
       "model_spec": {
         "is_open_weight": false,
-        "hf_repo": null,
-        "params_summary": null,
-        "context_window": "1M context",
-        "api_pricing": "Standard tiered",
-        "highlights": "Enhanced spatial reasoning and interactive desktop control capabilities."
+        "context_window": "1M tokens",
+        "api_pricing": "$5 / $25",
+        "highlights": "Industry-leading coding and agentic workflow orchestration."
       },
-      "collected_at": "2026-12-28 16:17"
+      "collected_at": "2026-12-29 03:09"
     },
     {
       "id": "radar-20261225-1a7be7b9",
@@ -118,21 +136,21 @@
       "id": "radar-20261224-dee23562",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "GitHub Copilot 免费层与开发者订阅方案对比",
-      "summary_zh": "GitHub Copilot 提供每月 2,000 次内联补全及基础聊天功能的免费层，同时推出面向专业开发者的 $10/月 Pro 订阅版。",
-      "original_en": "GitHub Copilot's Free tier provides 2,000 inline completions per month and limited agent access, while Pro unlocks unlimited features.",
+      "title_zh": "GitHub Copilot免费层提供每月2000次补全福利",
+      "summary_zh": "GitHub Copilot为广大开发者提供免费入门档（$0），每月包含2,000次代码内联补全以及基础的聊天与Agent访问权限，支持主流主流IDE与VS Code环境。",
+      "original_en": "GitHub Copilot Free tier ($0) provides 2,000 inline completions per month and limited agent and chat access inside major IDEs.",
       "source_platform": "Tech Media",
-      "author_handle": "@Toolify / GitHub",
+      "author_handle": "@Toolify",
       "image_url": "",
       "source_url": "https://www.toolify.ai/learn/best-programming-ai",
       "published_at": "2026-12-24 09:05",
       "tags": [
         "GitHub Copilot",
-        "Developer Tool",
+        "Developer Welfare",
         "Free Tier"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-28 16:17"
+      "collected_at": "2026-12-29 03:09"
     },
     {
       "id": "radar-20261224-b454bce3",
@@ -179,6 +197,52 @@
       "collected_at": "2026-12-28 00:23"
     },
     {
+      "id": "radar-20261223-36ba8e95",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "GLM-5.3旗舰开源模型上线",
+      "summary_zh": "智谱AI发布GLM-5.3开源旗舰模型，获得开源社区高度认可。该模型针对长文本与复杂代理任务进行了全面优化，展现出极佳的综合得分。",
+      "original_en": "GLM-5.3 from Z.ai (Zhipu AI) stands as the highest-scoring open-weight flagship, optimized for agent tasks and long contexts.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Swfte Leaderboard",
+      "image_url": "http://undefined/assets/images/og-image.png",
+      "source_url": "https://www.swfte.com/ai/leaderboard",
+      "published_at": "2026-12-23 23:00",
+      "tags": [
+        "Zhipu AI",
+        "GLM",
+        "Open Weight"
+      ],
+      "model_spec": {
+        "is_open_weight": true,
+        "hf_repo": "zai-org/glm-5.3",
+        "params_summary": "Flagship scale",
+        "context_window": "1M tokens",
+        "api_pricing": "Open Source / Hosted Plus",
+        "highlights": "Highest-scoring open-weight flagship optimized for autonomous agent workflows.",
+        "config_verified": true,
+        "is_moe": true,
+        "num_layers": 78,
+        "hidden_size": 6144,
+        "gqa_ratio": 1.0,
+        "kv_kb_per_token_bf16": 3744.0,
+        "max_context": 1048576,
+        "raw_config": {
+          "num_hidden_layers": 78,
+          "hidden_size": 6144,
+          "intermediate_size": 12288,
+          "num_attention_heads": 64,
+          "num_key_value_heads": 64,
+          "vocab_size": 154880,
+          "num_experts_per_tok": 8,
+          "max_position_embeddings": 1048576,
+          "head_dim": 192,
+          "kv_lora_rank": 512
+        }
+      },
+      "collected_at": "2026-12-29 03:09"
+    },
+    {
       "id": "radar-20261223-91975ac7",
       "category": "ai_chip",
       "verification": "official",
@@ -202,21 +266,21 @@
       "id": "radar-20261223-b86d1c88",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "英伟达 Blackwell 架构第二代 Transformer 引擎解析",
-      "summary_zh": "Blackwell 架构引入了第二代 Transformer 引擎与微缩放（microscaling）数据格式，大幅加速了超大规模混合专家模型的推理与训练。",
-      "original_en": "The second-generation Transformer Engine uses custom NVIDIA Blackwell Tensor Core technology combined with TensorRT-LLM innovations to accelerate inference and training.",
+      "title_zh": "NVIDIA黑屏架构与第二代Transformer引擎",
+      "summary_zh": "NVIDIA Blackwell架构深度整合第二代Transformer引擎与定制Tensor Core，引入全新的微缩放格式。此技术显著加速了超大规模语言模型及MoE模型的训练与推理吞吐。",
+      "original_en": "The second-generation Transformer Engine uses custom NVIDIA Blackwell Tensor Core technology combined with TensorRT-LLM to accelerate LLMs and MoE models.",
       "source_platform": "Official Blog",
       "author_handle": "@NVIDIA",
       "image_url": "https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/technologies/blackwell-architecture/nvidia-blackwell-architecture-og.jpg",
       "source_url": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture",
       "published_at": "2026-12-23 20:00",
       "tags": [
-        "NVIDIA",
         "Blackwell",
-        "Transformer Engine"
+        "Transformer Engine",
+        "TensorRT-LLM"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-28 16:17"
+      "collected_at": "2026-12-29 03:09"
     },
     {
       "id": "radar-20261223-7e183a27",
@@ -322,11 +386,11 @@
       "id": "radar-20261223-d7827aaa",
       "category": "model_release",
       "verification": "official",
-      "title_zh": "深度求索发布 DeepSeek V4.1 Flash",
-      "summary_zh": "DeepSeek V4.1 Flash 采用 MIT 开源权重，在 Terminal-Bench 4.1 与 OSWorld v2.1 等基准测试中表现显著提升，并提供极具竞争力的高性价比 API 价格。",
-      "original_en": "DeepSeek V4.1 Flash: MIT open weights, Terminal-Bench 4.1 jumped 39.2% to 61.1%, OSWorld v2.1 83.3% ($0.15 input / $0.60 output off-peak).",
+      "title_zh": "DeepSeek V4.1 Flash开源模型发布",
+      "summary_zh": "DeepSeek发布V4.1 Flash开源模型，采用MIT开源协议。在Terminal-Bench和OSWorld评测中性能大幅提升，并提供极具竞争力的API离峰价格。",
+      "original_en": "DeepSeek V4.1 Flash: MIT open weights, Terminal-Bench 4.1 jumped 39.2% to 61.1%, OSWorld v2.1 83.3% at low off-peak pricing.",
       "source_platform": "Tech Media",
-      "author_handle": "@YouTube Breakdowns",
+      "author_handle": "@End of 2026 Breakdown",
       "image_url": "",
       "source_url": "https://www.youtube.com/watch?v=w20QEwnAgwM",
       "published_at": "2026-12-23 01:00",
@@ -341,7 +405,7 @@
         "params_summary": "Not specified",
         "context_window": "Standard",
         "api_pricing": "$0.15 input / $0.60 output",
-        "highlights": "High throughput and exceptional agent benchmark performance under MIT license.",
+        "highlights": "MIT open weights with high benchmark jumps on Terminal-Bench and OSWorld.",
         "config_verified": true,
         "is_moe": true,
         "num_layers": 40,
@@ -360,36 +424,35 @@
           "head_dim": 512
         }
       },
-      "collected_at": "2026-12-28 16:17"
+      "collected_at": "2026-12-29 03:09"
     },
     {
       "id": "radar-20261223-6064d135",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "主流 LLM 推理引擎性能吞吐量与 KV 缓存对比",
-      "summary_zh": "最新基准测试对比了 vLLM、SGLang、TensorRT-LLM 和 llama.cpp 在 KV 缓存量化、前缀缓存命中率以及投机解码上的实际吞吐表现。",
-      "original_en": "Prefix-cache hit speedup for SGLang reaches 4.1x via RadixAttention, while vLLM and TensorRT-LLM optimize pooled paging and block tables.",
+      "title_zh": "vLLM与SGLang推理引擎显存优化对比",
+      "summary_zh": "最新基准测试对比了vLLM、SGLang和TensorRT-LLM等主流推理引擎。SGLang凭借RadixAttention在长前缀缓存命中和吞吐量上表现亮眼，各引擎普遍支持FP8/NVFP4等量化方案。",
+      "original_en": "Prefix-cache hit speedup for SGLang reaches 4.1x via RadixAttention, while vLLM and TensorRT-LLM deliver robust KV-cache paging and speculative decoding gains.",
       "source_platform": "Tech Media",
       "author_handle": "@DEV Community",
       "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fioqb7r8p0ohr8lg3sb6v.png",
       "source_url": "https://dev.to/grfdsasdvef/vllm-vs-tensorrt-llm-vs-sglang-serving-throughput-kv-cache-paging-speculative-decoding-2nk7",
       "published_at": "2026-12-23 00:15",
       "tags": [
-        "Inference",
         "vLLM",
         "SGLang",
-        "TensorRT-LLM"
+        "Inference Optimization"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-28 16:17"
+      "collected_at": "2026-12-29 03:09"
     },
     {
       "id": "radar-20261222-1eb7c3cc",
       "category": "ai_science",
-      "verification": "official",
-      "title_zh": "OpenAI 宣布纳维-斯托克斯方程部分难题解决方案",
-      "summary_zh": "OpenAI 宣布求解千禧年数学难题中有关纳维-斯托克斯方程流体物理行为的部分突破，并提交同行评审与形式化验证。",
-      "original_en": "In September, OpenAI announced a solution to a problem about the Navier–Stokes equations, which describe the physics of fluids, seeking verification.",
+      "verification": "unverified",
+      "title_zh": "OpenAI宣称在千禧年难题Navier-Stokes取得进展",
+      "summary_zh": "据自然期刊报道，OpenAI于2026年9月宣布针对纳维-斯托克斯方程存在性与光滑性这一千禧年数学难题取得解决方案，但由于缺乏同行评审及直接公开，学界对其宣称保持审慎核验态度。",
+      "original_en": "In September, OpenAI announced a solution to a problem about the Navier-Stokes equations, seeking verification through independent expert sharing.",
       "source_platform": "Nature",
       "author_handle": "@Nature",
       "image_url": "",
@@ -398,10 +461,10 @@
       "tags": [
         "Mathematics",
         "Navier-Stokes",
-        "OpenAI"
+        "Nature"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-28 16:17"
+      "collected_at": "2026-12-29 03:09"
     },
     {
       "id": "radar-20261222-d5ed061b",
@@ -432,9 +495,9 @@
       "id": "radar-20261222-697a0653",
       "category": "ai_science",
       "verification": "official",
-      "title_zh": "MIT FormalGen框架利用AI生成Lean验证的生物机制证明",
-      "summary_zh": "MIT学者推出FormalGen框架，基于少量文献机制由AI自动生成近6万条带有机器校验数学保证的生物物理规律演化链，大幅拓展了科学发现的边界。",
-      "original_en": "In FormalGen, AI writes Lean-verified proofs of thousands of biological mechanisms so that they can be checked with mathematical guarantees.",
+      "title_zh": "MIT利用FormalGen生成Lean验证的生物机制证明",
+      "summary_zh": "MIT团队开发FormalGen框架，利用AI从少量文献出发自动生成数万条带机器验证数学保证的生物学机制定理链，改变了传统依赖类比推理的科学发现模式。",
+      "original_en": "In FormalGen, AI writes Lean-verified proofs of thousands of biological mechanisms with machine-checked mathematical guarantees on domains of validity.",
       "source_platform": "X (Twitter)",
       "author_handle": "@ProfBuehlerMIT",
       "image_url": "",
@@ -446,7 +509,7 @@
         "Formal Verification"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-27 16:17"
+      "collected_at": "2026-12-29 03:09"
     },
     {
       "id": "radar-20261222-5a7be605",
@@ -469,6 +532,26 @@
       "collected_at": "2026-12-26 16:17"
     },
     {
+      "id": "radar-20261222-5f63905b",
+      "category": "ai_science",
+      "verification": "preprint",
+      "title_zh": "AI辅助完成非平衡统计力学子系统热化定理证明",
+      "summary_zh": "物理学预印本论文披露，研究者利用OpenAI的GPT模型成功协助建立了宏观非均匀初始状态下子系统热化定理的数学证明，并通过了论文形式化声明。",
+      "original_en": "ChatGPT (GPT-5.6 Sol Pro, GPT-6 Pro, GPT-6.2 Sol) used to establish the proofs of the main theorems in provable subsystem thermalization.",
+      "source_platform": "arXiv",
+      "author_handle": "@Naoto Shiraishi",
+      "image_url": "https://postcutoff.com/e/2026-12-22-arxiv-ai-disclosures-december-22-listing-part-3.png",
+      "source_url": "https://postcutoff.com/e/2026-12-22-arxiv-ai-disclosures-december-22-listing-part-3",
+      "published_at": "2026-12-22 08:00",
+      "tags": [
+        "Physics",
+        "arXiv",
+        "Theorem Proving"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-29 03:09"
+    },
+    {
       "id": "radar-20261222-1dc9448e",
       "category": "ai_science",
       "verification": "preprint",
@@ -487,26 +570,6 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-28 16:17"
-    },
-    {
-      "id": "radar-20261222-5f63905b",
-      "category": "ai_science",
-      "verification": "preprint",
-      "title_zh": "大模型辅助完成子系统热化定理证明",
-      "summary_zh": "物理学家在arXiv发布凝聚态统计力学预印本，宣布在宏观非均匀初始态的子系统热化严格数学证明中引入ChatGPT辅助完成核心推导。该论文正处于同行评审阶段。",
-      "original_en": "Naoto Shiraishi, 'Provable subsystem thermalization from macroscopically nonuniform initial states' - used openAI's chatGPT for establishing the proofs of main theorems.",
-      "source_platform": "arXiv",
-      "author_handle": "@PostCutoff",
-      "image_url": "https://postcutoff.com/e/2026-12-22-arxiv-ai-disclosures-december-22-listing-part-3.png",
-      "source_url": "https://postcutoff.com/e/2026-12-22-arxiv-ai-disclosures-december-22-listing-part-3",
-      "published_at": "2026-12-22 08:00",
-      "tags": [
-        "统计力学",
-        "热化证明",
-        "预印本"
-      ],
-      "model_spec": null,
-      "collected_at": "2026-12-28 00:23"
     },
     {
       "id": "radar-20261222-fc4ec845",
