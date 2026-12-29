@@ -1,8 +1,28 @@
 {
-  "updated_at": "2026-12-29 03:09 (UTC+8)",
+  "updated_at": "2026-12-29 16:17 (UTC+8)",
   "retention_days": 90,
-  "total_count": 136,
+  "total_count": 140,
   "items": [
+    {
+      "id": "radar-20261227-4f9c7b1c",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "NVIDIA Vera Rubin 系统正式启动交付",
+      "summary_zh": "NVIDIA 确认其下一代 AI 计算架构 Vera Rubin 系统已正式开始向各大主流云服务商（包括 Google Cloud、Microsoft Azure 和 Oracle 等）交付。该平台融合了全新处理器、网络及存储方案。",
+      "original_en": "In November, the company confirmed it had begun shipping its Vera Rubin systems, with major cloud providers among those expected to adopt them.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Yahoo Finance",
+      "image_url": "",
+      "source_url": "https://finance.yahoo.com/technology/ai/articles/nvidia-2026-ai-chip-breakthroughs-070017535.html",
+      "published_at": "2026-12-27 15:00",
+      "tags": [
+        "NVIDIA",
+        "Rubin",
+        "Data Center"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-29 16:17"
+    },
     {
       "id": "radar-20261227-40abba99",
       "category": "ai_chip",
@@ -67,26 +87,48 @@
       "id": "radar-20261226-f76e65c3",
       "category": "model_release",
       "verification": "official",
-      "title_zh": "Anthropic发布Claude Opus 5.6",
-      "summary_zh": "Anthropic推出Claude Opus 5.6旗舰模型，展现出极强的复杂多模态交互与专业工具操作能力。其在多项基准测试中位居前列，适用于深度智能体工作流。",
-      "original_en": "Claude Opus 5.6 showcases advanced capabilities in complex virtual tool use and agentic workflows, matching top frontier tier milestones.",
-      "source_platform": "Tech Media",
+      "title_zh": "Anthropic Claude Opus 5.6 旗舰发布",
+      "summary_zh": "Anthropic 推出了 Claude Opus 5.6，在复杂代码编写、智能体工作流以及多模态操控上实现了突破。官方测试显示其在多个长文本与科学推理任务中处于领先地位。",
+      "original_en": "Anthropic's Claude Opus 5.6 building complex digital workflows and software logic.",
+      "source_platform": "YouTube",
       "author_handle": "@AI Shockwave",
       "image_url": "",
       "source_url": "https://www.youtube.com/watch?v=actiRg3YId8",
       "published_at": "2026-12-26 08:00",
       "tags": [
         "Anthropic",
-        "Claude",
-        "Multimodal"
+        "Claude 5.6",
+        "Model Release"
       ],
       "model_spec": {
         "is_open_weight": false,
-        "context_window": "1M tokens",
-        "api_pricing": "$5 / $25",
-        "highlights": "Industry-leading coding and agentic workflow orchestration."
+        "hf_repo": null,
+        "params_summary": "Frontier Scale",
+        "context_window": "Extended Long Context",
+        "api_pricing": "Standard Tier Pricing",
+        "highlights": "Advanced coding, agentic workflows, and complex tool use."
       },
-      "collected_at": "2026-12-29 03:09"
+      "collected_at": "2026-12-29 16:17"
+    },
+    {
+      "id": "radar-20261226-d6752600",
+      "category": "ai_science",
+      "verification": "official",
+      "title_zh": "符号回归与机器科学发现的边界剖析",
+      "summary_zh": "行业分析指出，符号回归系统（如 FunSearch 和 AlphaEvolve 结果）在处理噪声数据时，输出的是能够通过自动化评估器检验的最优压缩程序，而非直接从噪声测量中提取自然定律。",
+      "original_en": "The outputs that cleared that bar - FunSearch and AlphaEvolve results - were programs verified by automated evaluators against objective criteria.",
+      "source_platform": "Tech Media",
+      "author_handle": "@LLMs Blog",
+      "image_url": "https://cms.llms.blog/content/images/2026/12/cover-16.png",
+      "source_url": "https://www.llms.blog/posts/what-is-symbolic-regression-how-ai-turns-data-into-equations-instead-of-black-boxes",
+      "published_at": "2026-12-26 03:36",
+      "tags": [
+        "Symbolic Regression",
+        "FunSearch",
+        "AI Science"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-29 16:17"
     },
     {
       "id": "radar-20261225-1a7be7b9",
@@ -133,12 +175,32 @@
       "collected_at": "2026-12-28 16:17"
     },
     {
+      "id": "radar-20261225-645c873c",
+      "category": "ai_science",
+      "verification": "preprint",
+      "title_zh": "形式化验证研究揭示 AI 数学证明现状",
+      "summary_zh": "河海大学姜畅在 arXiv 上发表论文，对 53 项知名的 AI 与数学结合研究和基准进行了系统审计。研究指出多数工作缺乏完备的失败日志和跨文献形式化校验，呼吁加强“proof-carrying science”的标准。",
+      "original_en": "Jiang Chang at Hohai University audited 53 prominent AI-for-math studies and benchmarks, highlighting reporting gaps and the need for proof-assistant checks.",
+      "source_platform": "arXiv",
+      "author_handle": "@The Convergence Horizon",
+      "image_url": "https://horizon.metaventionsai.com/horizon/media/2026-12-24-proof-carrying-science-formal-kernels-physical-reality/og-card.jpg",
+      "source_url": "https://horizon.metaventionsai.com/horizon/2026-12-24-proof-carrying-science-formal-kernels-physical-reality",
+      "published_at": "2026-12-25 06:00",
+      "tags": [
+        "AI Science",
+        "Formal Verification",
+        "Mathematics"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-29 16:17"
+    },
+    {
       "id": "radar-20261224-dee23562",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "GitHub Copilot免费层提供每月2000次补全福利",
-      "summary_zh": "GitHub Copilot为广大开发者提供免费入门档（$0），每月包含2,000次代码内联补全以及基础的聊天与Agent访问权限，支持主流主流IDE与VS Code环境。",
-      "original_en": "GitHub Copilot Free tier ($0) provides 2,000 inline completions per month and limited agent and chat access inside major IDEs.",
+      "title_zh": "GitHub Copilot 免费额度与开发者方案盘点",
+      "summary_zh": "GitHub Copilot 继续为开发者提供包含每月 2,000 次内联补全及基础聊天功能的免费层（Free Tier），同时其 Pro 订阅版本提供无限内联建议与额外 AI 额度。",
+      "original_en": "Its Free tier provides 2,000 inline completions per month and limited agent and chat access, while Pro unlocks unlimited inline suggestions.",
       "source_platform": "Tech Media",
       "author_handle": "@Toolify",
       "image_url": "",
@@ -146,11 +208,11 @@
       "published_at": "2026-12-24 09:05",
       "tags": [
         "GitHub Copilot",
-        "Developer Welfare",
+        "Developer Tool",
         "Free Tier"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-29 03:09"
+      "collected_at": "2026-12-29 16:17"
     },
     {
       "id": "radar-20261224-b454bce3",
@@ -266,21 +328,21 @@
       "id": "radar-20261223-b86d1c88",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "NVIDIA黑屏架构与第二代Transformer引擎",
-      "summary_zh": "NVIDIA Blackwell架构深度整合第二代Transformer引擎与定制Tensor Core，引入全新的微缩放格式。此技术显著加速了超大规模语言模型及MoE模型的训练与推理吞吐。",
-      "original_en": "The second-generation Transformer Engine uses custom NVIDIA Blackwell Tensor Core technology combined with TensorRT-LLM to accelerate LLMs and MoE models.",
+      "title_zh": "NVIDIA Blackwell 架构赋能 AI 工厂推理",
+      "summary_zh": "NVIDIA 深入解析了 Blackwell 架构与第二代 Transformer 引擎的底层技术。该架构通过定制化 Tensor Core 与 TensorRT-LLM 协同优化，大幅提升了大模型和混合专家模型的训练与推理吞吐量。",
+      "original_en": "The second-generation Transformer Engine uses custom NVIDIA Blackwell Tensor Core technology combined with TensorRT-LLM.",
       "source_platform": "Official Blog",
       "author_handle": "@NVIDIA",
       "image_url": "https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/technologies/blackwell-architecture/nvidia-blackwell-architecture-og.jpg",
       "source_url": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture",
       "published_at": "2026-12-23 20:00",
       "tags": [
+        "NVIDIA",
         "Blackwell",
-        "Transformer Engine",
-        "TensorRT-LLM"
+        "AI Chip"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-29 03:09"
+      "collected_at": "2026-12-29 16:17"
     },
     {
       "id": "radar-20261223-7e183a27",
@@ -323,24 +385,44 @@
       "collected_at": "2026-12-26 00:42"
     },
     {
+      "id": "radar-20261223-970c9e46",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "Kiro AI 编程助手推出多模型免费配额",
+      "summary_zh": "Kiro AI 编程工具宣布其免费层提供每月 50 点额度，支持包含 Claude Sonnet 4.5、Haiku 4.5 及多种开源模型在内的跨模型代码辅助与 IDE 集成体验。",
+      "original_en": "Kiro Free tier: 50 credits a month with Claude Sonnet 4.5, Haiku 4.5 and open-weight models.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Vibe Coding Turkey",
+      "image_url": "https://vibecodingturkey.com/og/en/home.jpg",
+      "source_url": "https://vibecodingturkey.com/en/guides/free-ai-coding-tools",
+      "published_at": "2026-12-23 08:00",
+      "tags": [
+        "Kiro",
+        "Coding Assistant",
+        "Free Tier"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-29 16:17"
+    },
+    {
       "id": "radar-20261223-40f30ab6",
       "category": "ai_science",
-      "verification": "preprint",
-      "title_zh": "杨-米尔斯规范场论的 AI 条件性证明探索",
-      "summary_zh": "科研团队结合理论物理、计算机科学与人工智能，通过大模型辅助推导并利用 Lean 形式化定理验证器完成了杨-米尔斯理论的条件性证明。",
+      "verification": "unverified",
+      "title_zh": "AI 辅助杨-Mills 理论条件性形式化证明",
+      "summary_zh": "研究人员利用大模型辅助推导并结合 Lean 形式化定理证明器，实现了对杨-Mills 这一长期理论物理难题的条件性完整数学证明。目前该数字化手稿正等待学术界进一步严格审查。",
       "original_en": "Researchers have achieved a conditional proof of this long-standing issue using AI to assist in the derivation, followed by a rigorous check using Lean.",
-      "source_platform": "arXiv",
-      "author_handle": "@Theoretical Physics Lab",
+      "source_platform": "YouTube",
+      "author_handle": "@The Million Dollar Proof",
       "image_url": "",
       "source_url": "https://www.youtube.com/watch?v=BeauCnLYTj4",
       "published_at": "2026-12-23 08:00",
       "tags": [
-        "Yang-Mills",
         "Physics",
-        "Theorem Prover"
+        "Lean",
+        "Theorem Proving"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-28 16:17"
+      "collected_at": "2026-12-29 16:17"
     },
     {
       "id": "radar-20261223-5382445b",
@@ -385,66 +467,68 @@
     {
       "id": "radar-20261223-d7827aaa",
       "category": "model_release",
-      "verification": "official",
-      "title_zh": "DeepSeek V4.1 Flash开源模型发布",
-      "summary_zh": "DeepSeek发布V4.1 Flash开源模型，采用MIT开源协议。在Terminal-Bench和OSWorld评测中性能大幅提升，并提供极具竞争力的API离峰价格。",
-      "original_en": "DeepSeek V4.1 Flash: MIT open weights, Terminal-Bench 4.1 jumped 39.2% to 61.1%, OSWorld v2.1 83.3% at low off-peak pricing.",
-      "source_platform": "Tech Media",
-      "author_handle": "@End of 2026 Breakdown",
+      "verification": "preprint",
+      "title_zh": "DeepSeek V4.1 Flash 发布：开源多模态推理",
+      "summary_zh": "DeepSeek 推出了全新开源模型 V4.1 Flash，在 Terminal-Bench 和 OSWorld 基准测试中表现优异，并在低成本云端推理上进行优化。该模型采用 MIT 开放权重协议，为开发者提供高性价比的推理选择。",
+      "original_en": "DeepSeek V4.1 Flash (1214): MIT open weights, Terminal-Bench 4.1 jumped 39.2% to 61.1%, OSWorld v2.1 83.3%.",
+      "source_platform": "YouTube",
+      "author_handle": "@Anthropic vs OpenAI vs Google vs Meta vs DeepSeek",
       "image_url": "",
       "source_url": "https://www.youtube.com/watch?v=w20QEwnAgwM",
       "published_at": "2026-12-23 01:00",
       "tags": [
         "DeepSeek",
-        "Open Weight",
-        "LLM"
+        "Model Release",
+        "Open Weights"
       ],
       "model_spec": {
         "is_open_weight": true,
-        "hf_repo": "deepseek-ai/deepseek-v4.1-flash",
-        "params_summary": "Not specified",
-        "context_window": "Standard",
-        "api_pricing": "$0.15 input / $0.60 output",
-        "highlights": "MIT open weights with high benchmark jumps on Terminal-Bench and OSWorld.",
+        "hf_repo": "deepseek-ai/DeepSeek-V3.2",
+        "params_summary": "Flash variant",
+        "context_window": "Standard frontier context",
+        "api_pricing": "$0.15 input / $0.60 output off-peak",
+        "highlights": "MIT open weights, strong performance on Terminal-Bench and OSWorld.",
         "config_verified": true,
         "is_moe": true,
-        "num_layers": 40,
-        "hidden_size": 5120,
-        "gqa_ratio": 64.0,
-        "kv_kb_per_token_bf16": 80.0,
-        "max_context": 1048576,
+        "num_layers": 61,
+        "hidden_size": 7168,
+        "gqa_ratio": 1.0,
+        "kv_kb_per_token_bf16": 1708.0,
+        "max_context": 163840,
         "raw_config": {
-          "num_hidden_layers": 40,
-          "hidden_size": 5120,
-          "num_attention_heads": 64,
-          "num_key_value_heads": 1,
+          "num_hidden_layers": 61,
+          "hidden_size": 7168,
+          "intermediate_size": 18432,
+          "num_attention_heads": 128,
+          "num_key_value_heads": 128,
           "vocab_size": 129280,
-          "num_experts_per_tok": 6,
-          "max_position_embeddings": 1048576,
-          "head_dim": 512
+          "num_experts_per_tok": 8,
+          "max_position_embeddings": 163840,
+          "kv_lora_rank": 512
         }
       },
-      "collected_at": "2026-12-29 03:09"
+      "collected_at": "2026-12-29 16:17"
     },
     {
       "id": "radar-20261223-6064d135",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "vLLM与SGLang推理引擎显存优化对比",
-      "summary_zh": "最新基准测试对比了vLLM、SGLang和TensorRT-LLM等主流推理引擎。SGLang凭借RadixAttention在长前缀缓存命中和吞吐量上表现亮眼，各引擎普遍支持FP8/NVFP4等量化方案。",
-      "original_en": "Prefix-cache hit speedup for SGLang reaches 4.1x via RadixAttention, while vLLM and TensorRT-LLM deliver robust KV-cache paging and speculative decoding gains.",
+      "title_zh": "主流大模型推理引擎 KV 缓存与吞吐量横评",
+      "summary_zh": "开发者社群针对 vLLM、SGLang 和 TensorRT-LLM 在 H100 GPU 上的服务吞吐量进行了深度压测。结果显示，各引擎在 KV 缓存分页、前缀缓存命中加速及投机解码（如 EAGLE-3）方面均有显著优化。",
+      "original_en": "| KV-cache overhead vs theoretical max | vLLM ~4% | TensorRT-LLM ~2% | SGLang ~3% |",
       "source_platform": "Tech Media",
       "author_handle": "@DEV Community",
       "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fioqb7r8p0ohr8lg3sb6v.png",
       "source_url": "https://dev.to/grfdsasdvef/vllm-vs-tensorrt-llm-vs-sglang-serving-throughput-kv-cache-paging-speculative-decoding-2nk7",
       "published_at": "2026-12-23 00:15",
       "tags": [
+        "Inference",
         "vLLM",
-        "SGLang",
-        "Inference Optimization"
+        "TensorRT-LLM",
+        "SGLang"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-29 03:09"
+      "collected_at": "2026-12-29 16:17"
     },
     {
       "id": "radar-20261222-1eb7c3cc",
@@ -469,27 +553,46 @@
     {
       "id": "radar-20261222-d5ed061b",
       "category": "model_release",
-      "verification": "official",
-      "title_zh": "OpenAI发布GPT-6.3 Astra旗舰模型",
-      "summary_zh": "OpenAI在其官方新闻源正式推出新一代旗舰模型GPT-6.3 Astra。该模型在多模态理解与高级推理能力上实现了跨越式升级。",
-      "original_en": "Introducing GPT-6.3 Astra from OpenAI News feed, raising the bar for frontier reasoning and multimodal tasks.",
-      "source_platform": "Official Blog",
-      "author_handle": "@OpenAI",
-      "image_url": "",
+      "verification": "unverified",
+      "title_zh": "Qwen4-35B-A3B 开源模型上线",
+      "summary_zh": "阿里巴巴云端及开源社区迎来了 Qwen4-35B-A3B 模型，重点优化多语言支持与轻量化本地部署。目前其在各大模型竞技场和开发者社群中受到广泛关注。",
+      "original_en": "New open-weight model repositories: Qwen41 repository: Qwen4-35B-A3B on Hugging Face.",
+      "source_platform": "GitHub",
+      "author_handle": "@Axis Intelligence",
+      "image_url": "https://axis-intelligence.com/wp-content/uploads/2026/08/ai-model-release-tracker-1024x654.avif",
       "source_url": "https://axis-intelligence.com/ai-model-release-tracker",
       "published_at": "2026-12-22 17:01",
       "tags": [
-        "OpenAI",
-        "GPT-6.3",
-        "Frontier Model"
+        "Qwen",
+        "Alibaba",
+        "Open Weight"
       ],
       "model_spec": {
-        "is_open_weight": false,
-        "context_window": "2M",
-        "api_pricing": "Standard enterprise tier",
-        "highlights": "Next-generation flagship model with advanced multimodal and reasoning engines."
+        "is_open_weight": true,
+        "hf_repo": "Qwen/Qwen4-35B-A3B",
+        "params_summary": "35B",
+        "context_window": "Standard long-context",
+        "api_pricing": "Open weights",
+        "highlights": "Multilingual optimization, localized hardware friendly.",
+        "config_verified": true,
+        "is_moe": false,
+        "num_layers": 40,
+        "hidden_size": 2048,
+        "gqa_ratio": 8.0,
+        "kv_kb_per_token_bf16": 80.0,
+        "max_context": 1048576,
+        "raw_config": {
+          "num_hidden_layers": 40,
+          "hidden_size": 2048,
+          "num_attention_heads": 16,
+          "num_key_value_heads": 2,
+          "vocab_size": 248320,
+          "num_experts_per_tok": 8,
+          "max_position_embeddings": 1048576,
+          "head_dim": 256
+        }
       },
-      "collected_at": "2026-12-27 16:17"
+      "collected_at": "2026-12-29 16:17"
     },
     {
       "id": "radar-20261222-697a0653",
