@@ -1,15 +1,14 @@
 {
-  "updated_at": "2026-12-29 16:17 (UTC+8)",
+  "updated_at": "2026-12-30 00:35 (UTC+8)",
   "retention_days": 90,
-  "total_count": 140,
+  "total_count": 144,
   "items": [
     {
       "id": "radar-20261227-4f9c7b1c",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "NVIDIA Vera Rubin 系统正式启动交付",
-      "summary_zh": "NVIDIA 确认其下一代 AI 计算架构 Vera Rubin 系统已正式开始向各大主流云服务商（包括 Google Cloud、Microsoft Azure 和 Oracle 等）交付。该平台融合了全新处理器、网络及存储方案。",
-      "original_en": "In November, the company confirmed it had begun shipping its Vera Rubin systems, with major cloud providers among those expected to adopt them.",
+      "title_zh": "NVIDIA Vera Rubin系统正式开启量产交付",
+      "summary_zh": "NVIDIA在CES上揭晓了Blackwell架构的下一代计算平台Vera Rubin，并于11月确认该系统已开始向Google Cloud、微软Azure和甲骨文等主要云服务商交付。",
       "source_platform": "Tech Media",
       "author_handle": "@Yahoo Finance",
       "image_url": "",
@@ -18,10 +17,10 @@
       "tags": [
         "NVIDIA",
         "Rubin",
-        "Data Center"
+        "数据中心"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-29 16:17"
+      "collected_at": "2026-12-30 00:35"
     },
     {
       "id": "radar-20261227-40abba99",
@@ -62,6 +61,25 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-28 16:17"
+    },
+    {
+      "id": "radar-20261227-63597591",
+      "category": "ai_science",
+      "verification": "preprint",
+      "title_zh": "AI辅助完成伯奇-斯温纳顿-戴尔秩猜想的形式化证明",
+      "summary_zh": "OpenAI利用AI生成了长达896页、210万行代码的Lean 4证明，用于推进伯奇-斯温纳顿-戴尔秩猜想的研究，并已通过麻省理工学院数学家的初步检查。",
+      "source_platform": "X (Twitter)",
+      "author_handle": "@AI Tech Channel",
+      "image_url": "",
+      "source_url": "https://www.youtube.com/watch?v=nNKkUsOgUrg",
+      "published_at": "2026-12-27 08:00",
+      "tags": [
+        "数学",
+        "Lean 4",
+        "形式化验证"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-30 00:35"
     },
     {
       "id": "radar-20261226-93b378c4",
@@ -114,21 +132,39 @@
       "id": "radar-20261226-d6752600",
       "category": "ai_science",
       "verification": "official",
-      "title_zh": "符号回归与机器科学发现的边界剖析",
-      "summary_zh": "行业分析指出，符号回归系统（如 FunSearch 和 AlphaEvolve 结果）在处理噪声数据时，输出的是能够通过自动化评估器检验的最优压缩程序，而非直接从噪声测量中提取自然定律。",
-      "original_en": "The outputs that cleared that bar - FunSearch and AlphaEvolve results - were programs verified by automated evaluators against objective criteria.",
+      "title_zh": "符号回归系统在科学发现中的自动化验证路径",
+      "summary_zh": "分析指出，科学发现中的符号回归系统必须通过自动化评估器在客观准则下进行程序级验证，而非简单依赖从含噪测量中直接提取的拟合方程。",
       "source_platform": "Tech Media",
       "author_handle": "@LLMs Blog",
       "image_url": "https://cms.llms.blog/content/images/2026/12/cover-16.png",
       "source_url": "https://www.llms.blog/posts/what-is-symbolic-regression-how-ai-turns-data-into-equations-instead-of-black-boxes",
       "published_at": "2026-12-26 03:36",
       "tags": [
-        "Symbolic Regression",
-        "FunSearch",
-        "AI Science"
+        "符号回归",
+        "科学发现",
+        "自动化验证"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-29 16:17"
+      "collected_at": "2026-12-30 00:35"
+    },
+    {
+      "id": "radar-20261225-360efb1e",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "Amazon Q Developer免费层提供每月50次智能体请求",
+      "summary_zh": "Amazon Q Developer的免费层允许通过AWS Builder ID访问，提供每月50次智能体请求、代码补全及基础安全扫描功能。",
+      "source_platform": "Tech Media",
+      "author_handle": "@Mintive Blog",
+      "image_url": "https://www.mintive.com/blog/img/mintmcp-social-card.png",
+      "source_url": "https://www.mintive.com/blog/amazon-q-developer-pricing",
+      "published_at": "2026-12-25 16:11",
+      "tags": [
+        "Amazon Q",
+        "AWS",
+        "开发者福利"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-30 00:35"
     },
     {
       "id": "radar-20261225-1a7be7b9",
@@ -195,12 +231,36 @@
       "collected_at": "2026-12-29 16:17"
     },
     {
+      "id": "radar-20261224-acc41fe5",
+      "category": "model_release",
+      "verification": "unverified",
+      "title_zh": "Llama 4 Scout与Maverick架构细节披露",
+      "summary_zh": "Meta最新推出的Llama 4系列包含Scout与Maverick两款MoE架构模型。其中Scout拥有109B参数并支持10M上下文，Maverick拥有402B参数并支持1M上下文。",
+      "original_en": "Llama 4 Scout / Maverick — Meta's latest MoE generation. Scout: 109B, 10M context. Maverick: 402B, 1M context. Native multimodal.",
+      "source_platform": "GitHub",
+      "author_handle": "@12britz",
+      "image_url": "https://opengraph.githubassets.com/65866c511cfbb5422154eb2a56ea17e383608693e550dde5685374d4753aa93e/12britz/awesome-free-models",
+      "source_url": "https://github.com/12britz/awesome-free-models",
+      "published_at": "2026-12-24 15:00",
+      "tags": [
+        "Meta",
+        "Llama 4",
+        "开源模型"
+      ],
+      "model_spec": {
+        "is_open_weight": true,
+        "hf_repo": "",
+        "params_summary": "109B / 402B MoE",
+        "context_window": "10M"
+      },
+      "collected_at": "2026-12-30 00:35"
+    },
+    {
       "id": "radar-20261224-dee23562",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "GitHub Copilot 免费额度与开发者方案盘点",
-      "summary_zh": "GitHub Copilot 继续为开发者提供包含每月 2,000 次内联补全及基础聊天功能的免费层（Free Tier），同时其 Pro 订阅版本提供无限内联建议与额外 AI 额度。",
-      "original_en": "Its Free tier provides 2,000 inline completions per month and limited agent and chat access, while Pro unlocks unlimited inline suggestions.",
+      "title_zh": "GitHub Copilot免费层提供每月2000次代码补全",
+      "summary_zh": "GitHub Copilot提供的免费层计划包含每月2,000次内联代码补全，支持VS Code、JetBrains等主流编辑器，方便开发者零成本上手AI辅助编程。",
       "source_platform": "Tech Media",
       "author_handle": "@Toolify",
       "image_url": "",
@@ -208,11 +268,11 @@
       "published_at": "2026-12-24 09:05",
       "tags": [
         "GitHub Copilot",
-        "Developer Tool",
-        "Free Tier"
+        "开发者福利",
+        "免费工具"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-29 16:17"
+      "collected_at": "2026-12-30 00:35"
     },
     {
       "id": "radar-20261224-b454bce3",
@@ -328,9 +388,9 @@
       "id": "radar-20261223-b86d1c88",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "NVIDIA Blackwell 架构赋能 AI 工厂推理",
-      "summary_zh": "NVIDIA 深入解析了 Blackwell 架构与第二代 Transformer 引擎的底层技术。该架构通过定制化 Tensor Core 与 TensorRT-LLM 协同优化，大幅提升了大模型和混合专家模型的训练与推理吞吐量。",
-      "original_en": "The second-generation Transformer Engine uses custom NVIDIA Blackwell Tensor Core technology combined with TensorRT-LLM.",
+      "title_zh": "NVIDIA发布Blackwell架构与第二代Transformer引擎",
+      "summary_zh": "NVIDIA Blackwell架构引入了第二代Transformer Engine，结合TensorRT-LLM与NeMo框架，大幅加速了大型语言模型与混合专家模型的训练和推理。",
+      "original_en": "The second-generation Transformer Engine uses custom NVIDIA Blackwell Tensor Core technology combined with NVIDIA TensorRT-LLM and NeMo Framework innovations to accelerate inference and training.",
       "source_platform": "Official Blog",
       "author_handle": "@NVIDIA",
       "image_url": "https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/technologies/blackwell-architecture/nvidia-blackwell-architecture-og.jpg",
@@ -339,10 +399,10 @@
       "tags": [
         "NVIDIA",
         "Blackwell",
-        "AI Chip"
+        "AI芯片"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-29 16:17"
+      "collected_at": "2026-12-30 00:35"
     },
     {
       "id": "radar-20261223-7e183a27",
@@ -385,6 +445,50 @@
       "collected_at": "2026-12-26 00:42"
     },
     {
+      "id": "radar-20261223-8d178cc4",
+      "category": "model_release",
+      "verification": "unverified",
+      "title_zh": "Anthropic发布Claude Opus 5.5",
+      "summary_zh": "Anthropic正式发布Claude Opus 5.5版本，官方称其在典型工作负载下的运行成本大幅降低了约40%。",
+      "original_en": "Anthropic launched Claude Opus 5.5 on September 22, saying it costs about 40% less to run on typical workloads.",
+      "source_platform": "Tech Media",
+      "author_handle": "@SoftCircles Blog",
+      "image_url": "https://softcircles.com/assets/img/blog/latest-ai-news-may-2025/desk-1.webp",
+      "source_url": "https://www.softcircles.com/blog/latest-ai-news-may-2025",
+      "published_at": "2026-12-23 08:00",
+      "tags": [
+        "Anthropic",
+        "Claude",
+        "模型发布"
+      ],
+      "model_spec": {
+        "is_open_weight": false,
+        "hf_repo": "",
+        "params_summary": "",
+        "context_window": "1M"
+      },
+      "collected_at": "2026-12-30 00:35"
+    },
+    {
+      "id": "radar-20261223-40f30ab6",
+      "category": "ai_science",
+      "verification": "preprint",
+      "title_zh": "基于形式化定理证明器的杨-米尔斯方程条件证明探索",
+      "summary_zh": "研究人员通过结合大模型辅助推导与Lean形式化定理证明器，实现了对理论物理中长期未决的杨-米尔斯问题的一项条件性完整数学论证。",
+      "source_platform": "X (Twitter)",
+      "author_handle": "@Physics AI",
+      "image_url": "",
+      "source_url": "https://www.youtube.com/watch?v=BeauCnLYTj4",
+      "published_at": "2026-12-23 08:00",
+      "tags": [
+        "物理",
+        "杨-米尔斯",
+        "形式化证明"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-30 00:35"
+    },
+    {
       "id": "radar-20261223-970c9e46",
       "category": "freebie",
       "verification": "freebie",
@@ -400,26 +504,6 @@
         "Kiro",
         "Coding Assistant",
         "Free Tier"
-      ],
-      "model_spec": null,
-      "collected_at": "2026-12-29 16:17"
-    },
-    {
-      "id": "radar-20261223-40f30ab6",
-      "category": "ai_science",
-      "verification": "unverified",
-      "title_zh": "AI 辅助杨-Mills 理论条件性形式化证明",
-      "summary_zh": "研究人员利用大模型辅助推导并结合 Lean 形式化定理证明器，实现了对杨-Mills 这一长期理论物理难题的条件性完整数学证明。目前该数字化手稿正等待学术界进一步严格审查。",
-      "original_en": "Researchers have achieved a conditional proof of this long-standing issue using AI to assist in the derivation, followed by a rigorous check using Lean.",
-      "source_platform": "YouTube",
-      "author_handle": "@The Million Dollar Proof",
-      "image_url": "",
-      "source_url": "https://www.youtube.com/watch?v=BeauCnLYTj4",
-      "published_at": "2026-12-23 08:00",
-      "tags": [
-        "Physics",
-        "Lean",
-        "Theorem Proving"
       ],
       "model_spec": null,
       "collected_at": "2026-12-29 16:17"
@@ -513,22 +597,20 @@
       "id": "radar-20261223-6064d135",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "主流大模型推理引擎 KV 缓存与吞吐量横评",
-      "summary_zh": "开发者社群针对 vLLM、SGLang 和 TensorRT-LLM 在 H100 GPU 上的服务吞吐量进行了深度压测。结果显示，各引擎在 KV 缓存分页、前缀缓存命中加速及投机解码（如 EAGLE-3）方面均有显著优化。",
-      "original_en": "| KV-cache overhead vs theoretical max | vLLM ~4% | TensorRT-LLM ~2% | SGLang ~3% |",
+      "title_zh": "三大主流推理引擎vLLM、TensorRT-LLM与SGLang吞吐与KV缓存对比",
+      "summary_zh": "最新基准测试评估了vLLM、TensorRT-LLM和SGLang在H100集群上的服务吞吐、KV缓存分页以及投机解码性能，其中SGLang在RadixAttention前缀缓存复用上展现出显著优势。",
       "source_platform": "Tech Media",
       "author_handle": "@DEV Community",
       "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fioqb7r8p0ohr8lg3sb6v.png",
       "source_url": "https://dev.to/grfdsasdvef/vllm-vs-tensorrt-llm-vs-sglang-serving-throughput-kv-cache-paging-speculative-decoding-2nk7",
       "published_at": "2026-12-23 00:15",
       "tags": [
-        "Inference",
+        "推理引擎",
         "vLLM",
-        "TensorRT-LLM",
         "SGLang"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-29 16:17"
+      "collected_at": "2026-12-30 00:35"
     },
     {
       "id": "radar-20261222-1eb7c3cc",
