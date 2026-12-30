@@ -1,54 +1,72 @@
 {
-  "updated_at": "2026-12-30 16:17 (UTC+8)",
+  "updated_at": "2026-12-31 00:13 (UTC+8)",
   "retention_days": 90,
-  "total_count": 148,
+  "total_count": 151,
   "items": [
     {
-      "id": "radar-20261229-b8921c8a",
+      "id": "radar-20261230-b8921c8a",
       "category": "ai_science",
       "verification": "preprint",
-      "title_zh": "数论学家结合Claude探讨黎曼猜想证明进展",
-      "summary_zh": "有数论学者在社媒及学术讨论中展示了结合Claude探索黎曼猜想证明的四页手记，相关形式化代码正在通过Lean语言进行机器步骤核验，但学术界对其严谨性尚存争议。",
-      "original_en": "I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis... The proof is computer code in Lean, a language where a small checker program confirms every step.",
+      "title_zh": "Anthropic 研究员利用 Claude 提交黎曼猜想 Lean 证明",
+      "summary_zh": "数论学家 Levent Alpöge 宣称与 Claude 合作发现了黎曼猜想的证明，并提交了 Lean 形式化代码。尽管 Lean 校验器确认了步骤，但部分数学家指出其自然语言说明文档存在表述不清的问题。",
+      "original_en": "Levent Alpöge posted the proof with a four-page note. The proof is computer code in Lean, a language where a small checker program confirms every step.",
       "source_platform": "arXiv",
       "author_handle": "@Aliteq",
       "image_url": "https://media.aliteq.com/media/teq/rich/claude-riemann-hypothesis-67-percent-not-solved-hero-teq-2026-12-24.jpg",
       "source_url": "https://aliteq.com/claude-riemann-hypothesis-67-percent-not-solved?v=dec28",
-      "published_at": "2026-12-29 08:03",
+      "published_at": "2026-12-30 08:03",
       "tags": [
-        "Riemann Hypothesis",
-        "Mathematics",
-        "Formal Verification"
+        "Riemann-Hypothesis",
+        "Lean-4",
+        "Mathematical-Proof"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-30 16:17"
+      "collected_at": "2026-12-31 00:13"
     },
     {
       "id": "radar-20261228-8b7672bf",
       "category": "model_release",
-      "verification": "official",
-      "title_zh": "Anthropic发布Claude Opus 5.6擅长长任务代理",
-      "summary_zh": "Anthropic推出的Claude Opus 5.6专注于代码编写和长周期代理工作流。模型在复杂逻辑推理和复杂工具交互中展现了行业领先的实力。",
-      "original_en": "Claude Opus 5.6 is the pick for coding and long-running agent work.",
+      "verification": "unverified",
+      "title_zh": "Anthropic 发布 Claude 5.6 系列模型主打智能体工作流",
+      "summary_zh": "Claude Opus 5.6 在编程和长程智能体任务中表现优异，能够通过模拟键鼠操作在 Blender 中构建复杂模型。该版本进一步强化了 Assistant prefill 等开发者功能。",
+      "original_en": "Claude Opus 5.6 is the pick for coding and long-running agent work. Anthropic's Claude Opus 5.6 building the Golden Gate Bridge in Blender with a mouse and keyboard.",
       "source_platform": "Tech Media",
-      "author_handle": "@Rerealize",
+      "author_handle": "@rerealize",
       "image_url": "https://rerealize.com/wp-content/uploads/2026/12/best-ai-models-2026-featured.jpg",
       "source_url": "https://rerealize.com/best-ai-model-2026-gpt-claude-gemini-deepseek-qwen",
       "published_at": "2026-12-28 00:00",
       "tags": [
-        "Claude",
+        "Claude-5.6",
         "Anthropic",
-        "Coding Agent"
+        "Agentic-AI"
       ],
       "model_spec": {
         "is_open_weight": false,
-        "hf_repo": null,
-        "params_summary": "Closed Frontier",
-        "context_window": "1,000,000 tokens",
-        "api_pricing": "$15 / $75 per million tokens",
-        "highlights": "Optimized for coding, agentic workflows, and long-running tasks."
+        "context_window": "1M",
+        "api_pricing": "$30 / $180 per 1M tokens",
+        "highlights": "Coding, agentic workflows, multimodal interaction"
       },
-      "collected_at": "2026-12-30 16:17"
+      "collected_at": "2026-12-31 00:13"
+    },
+    {
+      "id": "radar-20261227-8ea1b0cc",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "英伟达 Vera Rubin 架构系统正式开始向云服务商交付",
+      "summary_zh": "NVIDIA 确认已于 2026 年 11 月开始交付 Vera Rubin 系统。该架构作为 Blackwell 的继任者，集成了新型处理器、网络和存储技术，旨在大幅提升智能体 AI 的运行效率。",
+      "original_en": "In November, the company confirmed it had begun shipping its Vera Rubin systems, with major cloud providers including Google Cloud, Microsoft Azure and Oracle.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Chip Dispatch",
+      "image_url": "https://chipdispatch.com/media/e7/e763e66854df7942.1280.webp",
+      "source_url": "https://chipdispatch.com/articles/nvidia-closes-at-115-8b-a-quarter-under-export-and-scandal-pressure",
+      "published_at": "2026-12-27 15:52",
+      "tags": [
+        "NVIDIA",
+        "Vera-Rubin",
+        "AI-Hardware"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-31 00:13"
     },
     {
       "id": "radar-20261227-4f9c7b1c",
@@ -113,21 +131,47 @@
     {
       "id": "radar-20261227-63597591",
       "category": "ai_science",
-      "verification": "preprint",
-      "title_zh": "AI辅助完成伯奇-斯温纳顿-戴尔秩猜想的形式化证明",
-      "summary_zh": "OpenAI利用AI生成了长达896页、210万行代码的Lean 4证明，用于推进伯奇-斯温纳顿-戴尔秩猜想的研究，并已通过麻省理工学院数学家的初步检查。",
-      "source_platform": "X (Twitter)",
-      "author_handle": "@AI Tech Channel",
+      "verification": "official",
+      "title_zh": "OpenAI 利用 Lean 4 完成 BSD 猜想秩部分的证明",
+      "summary_zh": "OpenAI 生成了长达 210 万行的 Lean 4 代码，完成了对 Birch 和 Swinnerton-Dyer 猜想中关于秩的部分证明。该证明已通过 MIT 专家 Andrew Sutherland 的审核。",
+      "original_en": "OpenAI's 896-page, 2.1M-line Lean 4 proof of the Birch and Swinnerton-Dyer rank conjecture (checked by MIT's Andrew Sutherland).",
+      "source_platform": "YouTube",
+      "author_handle": "@Science Deep Dive",
       "image_url": "",
       "source_url": "https://www.youtube.com/watch?v=nNKkUsOgUrg",
       "published_at": "2026-12-27 08:00",
       "tags": [
-        "数学",
-        "Lean 4",
-        "形式化验证"
+        "BSD-Conjecture",
+        "Formal-Verification",
+        "OpenAI"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-30 00:35"
+      "collected_at": "2026-12-31 00:13"
+    },
+    {
+      "id": "radar-20261227-58c59ab1",
+      "category": "model_release",
+      "verification": "unverified",
+      "title_zh": "GPT-6.3 Astra 登顶 2026 年 12 月大模型竞技场榜单",
+      "summary_zh": "OpenAI 的 GPT-6.3 Astra (Max) 在 12 月以 1547 Elo 分数领跑排行榜。该模型在复杂推理和 Web 应用构建方面表现卓越，但目前仍处于受限访问状态。",
+      "original_en": "GPT-6.3 Astra (Max) leads 2026-12 at 1547 Elo. GPT-6.3 Astra is the pick for the hardest reasoning and web app building.",
+      "source_platform": "Tech Media",
+      "author_handle": "@BenchLM.ai",
+      "image_url": "https://benchlm.ai/og/20eea91220986be2.png?type=directory&description=GPT-6.3+Astra+%28Max%29+leads+2026-12+at+1547+Elo&name=LLM+Arena+Leaderboard+%26+History",
+      "source_url": "https://benchlm.ai/llm-leaderboard-history",
+      "published_at": "2026-12-27 08:00",
+      "tags": [
+        "GPT-6.3",
+        "OpenAI",
+        "LLM-Arena"
+      ],
+      "model_spec": {
+        "is_open_weight": false,
+        "context_window": "1M",
+        "api_pricing": "Unknown",
+        "highlights": "Hardest reasoning, web app building, top Elo ranking"
+      },
+      "collected_at": "2026-12-31 00:13"
     },
     {
       "id": "radar-20261226-93b378c4",
@@ -219,21 +263,63 @@
       "id": "radar-20261225-360efb1e",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "亚马逊 Q 开发者版免费层提供每月50次智能体请求",
-      "summary_zh": "Amazon Q Developer 免费层允许开发者在支持的IDE中使用基础代码建议、安全扫描，并提供每月50次代理请求配额。",
-      "original_en": "The Free Tier costs nothing and provides AI coding assistance within monthly limits, including 50 agentic requests per month and basic security scanning.",
-      "source_platform": "Tech Media",
+      "title_zh": "Amazon Q Developer 开放每月 50 次智能体请求免费额度",
+      "summary_zh": "亚马逊云科技的 AI 编程助手 Amazon Q Developer 提供免费层级，包含每月 50 次智能体请求和 1000 行 Java 代码升级额度。",
+      "original_en": "Amazon Q Developer Free Tier includes: 50 agentic requests per month, code suggestions and basic security scanning.",
+      "source_platform": "Official Blog",
       "author_handle": "@Mintive",
       "image_url": "https://www.mintive.com/blog/img/mintmcp-social-card.png",
       "source_url": "https://www.mintive.com/blog/amazon-q-developer-pricing",
       "published_at": "2026-12-25 16:11",
       "tags": [
-        "Freebie",
+        "Amazon-Q",
         "AWS",
-        "Developer Tool"
+        "Freebie"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-30 16:17"
+      "collected_at": "2026-12-31 00:13"
+    },
+    {
+      "id": "radar-20261225-1a7be7b9",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "月之暗面 Kimi K3 开源 2.8T 参数超大规模模型",
+      "summary_zh": "Kimi K3 拥有 2.8 万亿参数和 100 万上下文窗口，是 2026 年中国厂商发布的代表性超大规模开源模型，其权重已于 7 月正式释出。",
+      "original_en": "Kimi K3 Moonshot AI: 2.8T parameters, 1M context. Weights followed on 27 July.",
+      "source_platform": "Official Blog",
+      "author_handle": "@Moonshot AI",
+      "image_url": "https://www.matthewswong.com/images/blog/ai-models-released-2026-timeline.jpg?v=4",
+      "source_url": "https://www.matthewswong.com/en/blog/ai-models-released-2026-timeline",
+      "published_at": "2026-12-25 08:00",
+      "tags": [
+        "Kimi-K3",
+        "MoonshotAI",
+        "Large-Scale"
+      ],
+      "model_spec": {
+        "is_open_weight": true,
+        "hf_repo": "MoonshotAI/Kimi-K3",
+        "params_summary": "2.8T",
+        "context_window": "1M",
+        "config_verified": true,
+        "is_moe": false,
+        "num_layers": 93,
+        "hidden_size": 7168,
+        "gqa_ratio": 1.0,
+        "kv_kb_per_token_bf16": 2580.75,
+        "max_context": 1048576,
+        "raw_config": {
+          "num_hidden_layers": 93,
+          "hidden_size": 7168,
+          "intermediate_size": 33792,
+          "num_attention_heads": 96,
+          "num_key_value_heads": 96,
+          "vocab_size": 163840,
+          "max_position_embeddings": 1048576,
+          "kv_lora_rank": 512
+        }
+      },
+      "collected_at": "2026-12-31 00:13"
     },
     {
       "id": "radar-20261225-e8d97bcb",
@@ -253,50 +339,6 @@
         "Methodology"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-30 16:17"
-    },
-    {
-      "id": "radar-20261225-1a7be7b9",
-      "category": "model_release",
-      "verification": "official",
-      "title_zh": "月之暗面发布Kimi K3长文本大模型",
-      "summary_zh": "月之暗面推出拥有2.8万亿参数的Kimi K3，具备100万上下文窗口。其开源权重随后在7月发布，延续了其在大模型长文本领域的优势。",
-      "original_en": "Kimi K3 Moonshot AI: 2.8T parameters, 1M context. Weights followed on 27 July.",
-      "source_platform": "Tech Media",
-      "author_handle": "@MatthewWong",
-      "image_url": "https://www.matthewswong.com/images/blog/ai-models-released-2026-timeline.jpg?v=4",
-      "source_url": "https://www.matthewswong.com/en/blog/ai-models-released-2026-timeline",
-      "published_at": "2026-12-25 08:00",
-      "tags": [
-        "Moonshot",
-        "Kimi",
-        "Long Context"
-      ],
-      "model_spec": {
-        "is_open_weight": true,
-        "hf_repo": "MoonshotAI/Kimi-K3",
-        "params_summary": "2.8T parameters",
-        "context_window": "1,000,000 tokens",
-        "api_pricing": null,
-        "highlights": "Massive scale parameters with long-context native processing.",
-        "config_verified": true,
-        "is_moe": false,
-        "num_layers": 93,
-        "hidden_size": 7168,
-        "gqa_ratio": 1.0,
-        "kv_kb_per_token_bf16": 2580.75,
-        "max_context": 1048576,
-        "raw_config": {
-          "num_hidden_layers": 93,
-          "hidden_size": 7168,
-          "intermediate_size": 33792,
-          "num_attention_heads": 96,
-          "num_key_value_heads": 96,
-          "vocab_size": 163840,
-          "max_position_embeddings": 1048576,
-          "kv_lora_rank": 512
-        }
-      },
       "collected_at": "2026-12-30 16:17"
     },
     {
@@ -348,64 +390,67 @@
       "id": "radar-20261224-dee23562",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "GitHub Copilot免费层提供每月2000次代码补全",
-      "summary_zh": "GitHub Copilot提供的免费层计划包含每月2,000次内联代码补全，支持VS Code、JetBrains等主流编辑器，方便开发者零成本上手AI辅助编程。",
+      "title_zh": "GitHub Copilot 推出每月 2000 次补全的免费层级",
+      "summary_zh": "GitHub Copilot 调整定价策略，为个人用户提供每月 2000 次代码补全的免费额度，旨在降低 AI 辅助编程的入门门槛。",
+      "original_en": "GitHub Copilot Free tier ($0) provides 2,000 inline completions per month and limited agent and chat access.",
       "source_platform": "Tech Media",
       "author_handle": "@Toolify",
       "image_url": "",
       "source_url": "https://www.toolify.ai/learn/best-programming-ai",
       "published_at": "2026-12-24 09:05",
       "tags": [
-        "GitHub Copilot",
-        "开发者福利",
-        "免费工具"
+        "GitHub-Copilot",
+        "Free-Tier",
+        "Developer-Tools"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-30 00:35"
+      "collected_at": "2026-12-31 00:13"
     },
     {
       "id": "radar-20261224-b454bce3",
       "category": "model_release",
       "verification": "official",
-      "title_zh": "智谱发布旗舰开源模型GLM-5.3",
-      "summary_zh": "智谱AI开源GLM-5.3模型，在开源权重排行榜中位居前列。该模型提供1M长上下文窗口，针对复杂Agent工程与长文本推理任务进行专项架构优化。",
-      "original_en": "GLM-5.3 OSS: Z.ai (Zhipu AI) · Highest-scoring open-weight flagship, 1M context, $2 / $6 pricing.",
-      "source_platform": "Tech Media",
-      "author_handle": "@ZhipuAI",
+      "title_zh": "阿里发布 Qwen3.8 Max 开源模型支持百万上下文",
+      "summary_zh": "Qwen3.8 Max 在 GPQA Diamond 评测中取得 92.6 分，位列开源模型第一。该模型支持 100 万 token 上下文，并提供 Apache 2.0 协议的文本权重开源。",
+      "original_en": "Qwen3.8 Max followed in August with a 1 million token context, a 92.6 GPQA Diamond score, and a first-place finish. Text-only open weights.",
+      "source_platform": "Official Blog",
+      "author_handle": "@Alibaba Cloud",
       "image_url": "http://undefined/assets/images/og-image.png",
       "source_url": "https://www.swfte.com/models/leaderboard",
       "published_at": "2026-12-24 03:00",
       "tags": [
-        "GLM-5.3",
-        "智谱AI",
-        "长上下文"
+        "Qwen3.8",
+        "Open-Source",
+        "Long-Context"
       ],
       "model_spec": {
         "is_open_weight": true,
-        "hf_repo": "zai-org/GLM-5.3-Flash",
-        "params_summary": "多模态与长文本旗舰开源架构",
+        "hf_repo": "Qwen/Qwen3.8-Max",
+        "params_summary": "Unknown",
         "context_window": "1M",
-        "config_verified": true,
-        "is_moe": true,
-        "num_layers": 45,
-        "hidden_size": 4096,
-        "gqa_ratio": 1.0,
-        "kv_kb_per_token_bf16": 720.0,
-        "max_context": 1048576,
-        "raw_config": {
-          "num_hidden_layers": 45,
-          "hidden_size": 4096,
-          "intermediate_size": 12288,
-          "num_attention_heads": 64,
-          "num_key_value_heads": 64,
-          "vocab_size": 154880,
-          "num_experts_per_tok": 8,
-          "max_position_embeddings": 1048576,
-          "head_dim": 0,
-          "kv_lora_rank": 512
-        }
+        "config_verified": false
       },
-      "collected_at": "2026-12-28 00:23"
+      "collected_at": "2026-12-31 00:13"
+    },
+    {
+      "id": "radar-20261224-e2a2cac1",
+      "category": "ai_science",
+      "verification": "official",
+      "title_zh": "诺奖得主委员会验证 OpenAI 关于 4D 杨-米尔斯理论证明",
+      "summary_zh": "由 David Gross 领导的独立委员会验证了 OpenAI 提交的 Lean 证明，确立了四维量子杨-米尔斯理论的存在性，尽管唯一性和质量间隙问题仍待解决。",
+      "original_en": "An independent committee led by Nobel laureate David Gross validated OpenAI's Lean-verified proof establishing the existence of 4D quantum Yang–Mills theory.",
+      "source_platform": "Facebook",
+      "author_handle": "@Claude Community",
+      "image_url": "",
+      "source_url": "https://www.facebook.com/groups/claudecommunity/posts/1230417942832202",
+      "published_at": "2026-12-24 00:19",
+      "tags": [
+        "Yang-Mills",
+        "Quantum-Physics",
+        "Scientific-Discovery"
+      ],
+      "model_spec": null,
+      "collected_at": "2026-12-31 00:13"
     },
     {
       "id": "radar-20261223-36ba8e95",
@@ -686,21 +731,21 @@
       "id": "radar-20261223-6064d135",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "主流推理引擎评测：SGLang前缀缓存命中提速显着",
-      "summary_zh": "针对vLLM、SGLang与TensorRT-LLM的基准测试显示，在处理2k长度的前缀缓存复用时，SGLang凭借RadixAttention实现了4.1倍的加速吞吐表现。",
-      "original_en": "Prefix-cache hit speedup (reuse 2k-token prefix): 1.9x for vLLM, 2.4x for TensorRT-LLM, 4.1x for SGLang (RadixAttention, longest-match).",
-      "source_platform": "Tech Media",
-      "author_handle": "@DEV Community",
+      "title_zh": "SGLang 推理引擎在 H100 测试中展现 4.1 倍前缀缓存加速",
+      "summary_zh": "在针对 Llama-3.1-8B 的推理测试中，SGLang 凭借 RadixAttention 机制在 2k token 前缀重用场景下实现 4.1 倍加速，显著优于 vLLM 的 1.9 倍。",
+      "original_en": "Prefix-cache hit speedup (reuse 2k-token prefix): 4.1x (RadixAttention, longest-match) for SGLang 0.5.",
+      "source_platform": "DEV Community",
+      "author_handle": "@grfdsasdvef",
       "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fioqb7r8p0ohr8lg3sb6v.png",
       "source_url": "https://dev.to/grfdsasdvef/vllm-vs-tensorrt-llm-vs-sglang-serving-throughput-kv-cache-paging-speculative-decoding-2nk7",
       "published_at": "2026-12-23 00:15",
       "tags": [
-        "Inference",
-        "vLLM",
-        "SGLang"
+        "SGLang",
+        "Inference-Optimization",
+        "Benchmarks"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-30 16:17"
+      "collected_at": "2026-12-31 00:13"
     },
     {
       "id": "radar-20261222-1eb7c3cc",
@@ -1255,21 +1300,21 @@
       "id": "radar-20261218-d10b4fcb",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "主流LLM推理引擎技术维度全面对比",
-      "summary_zh": "业界针对vLLM、SGLang、TensorRT-LLM及llama.cpp展开系统评测。在KV缓存量化层面，四大引擎全面支持FP8及NVFP4，而在硬件适配上llama.cpp与vLLM具备最广泛的异构计算后端支持。",
-      "original_en": "How do the four inference engines compare at a glance? Hardware: NVIDIA, AMD, Intel GPUs, CPUs, TPU vs. NVIDIA GPUs only for TensorRT-LLM.",
-      "source_platform": "Tech Media",
-      "author_handle": "@DEVCommunity",
+      "title_zh": "主流推理引擎 KV Cache 量化与多硬件支持矩阵对比",
+      "summary_zh": "2026 年底主流引擎对比显示，vLLM 已支持 NVFP4 等多种量化格式，而 llama.cpp 在多平台（CPU/Metal/CUDA/MUSA）兼容性上保持领先。",
+      "original_en": "vLLM KV cache quantization: FP8, NVFP4, INT8, INT4 and more. llama.cpp supports CPU, Metal, CUDA, HIP, SYCL, Vulkan, MUSA.",
+      "source_platform": "DEV Community",
+      "author_handle": "@devtoaaron",
       "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Ffp8.co%2Fassets%2Fimages%2Farticles%2Fvllm-vs-sglang-vs-tensorrt-llm-vs-llama-cpp.webp",
       "source_url": "https://practicaldev-herokuapp-com.freetls.fastly.net/devtoaaron/vllm-vs-sglang-vs-tensorrt-llm-vs-llamacpp-compared-4jb7",
       "published_at": "2026-12-18 22:08",
       "tags": [
-        "推理引擎",
         "vLLM",
-        "SGLang"
+        "llama-cpp",
+        "Quantization"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-28 00:23"
+      "collected_at": "2026-12-31 00:13"
     },
     {
       "id": "radar-20261218-1fdb584c",
