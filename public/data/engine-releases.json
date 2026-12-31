@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 00:17 (UTC+8)",
+  "updated_at": "2027-01-01 00:30 (UTC+8)",
   "engines": [
     {
       "id": "vllm",
@@ -45,11 +45,11 @@
       "id": "llama-cpp",
       "name": "llama.cpp",
       "repo": "ggml-org/llama.cpp",
-      "latest_version": "v1.2.0",
-      "released_at": "2026-12-16",
+      "latest_version": "v1.3.0",
+      "released_at": "2026-12-31",
       "category": "端侧 / GGUF 引擎",
-      "highlights_zh": "拓展MoE缓存机制，支持草稿计算缓冲区共享，并将多模态图像解码迁移至Wuffs。",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0"
+      "highlights_zh": "llama.cpp v1.3.0新增多种模型支持，扩展MoE磁盘缓存与BF16激活，引入专用分词引擎并优化服务调度架构。",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0"
     },
     {
       "id": "nano-vllm",

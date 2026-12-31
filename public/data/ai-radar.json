@@ -1,27 +1,99 @@
 {
-  "updated_at": "2026-12-31 00:13 (UTC+8)",
+  "updated_at": "2027-01-01 00:29 (UTC+8)",
   "retention_days": 90,
-  "total_count": 151,
+  "total_count": 155,
   "items": [
+    {
+      "id": "radar-20261230-8c6235a2",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "DeepSeek发布V4.1 Flash模型",
+      "summary_zh": "DeepSeek推出V4.1 Flash模型，主打高性价比推理与多模态支持。该模型在保持极低 API 成本的同时大幅提升了吞吐性能。",
+      "original_en": "DeepSeek V4.1 Flash brings optimized pricing and benchmark metrics for high-throughput AI workloads.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Vals AI",
+      "image_url": "https://www.vals.ai/og/models/deepseek-v4-1-flash-1017-7f0f04a7195d.png",
+      "source_url": "https://www.vals.ai/models/deepseek_deepseek-v4.1-flash-1017",
+      "published_at": "2026-12-30 09:06",
+      "tags": [
+        "DeepSeek",
+        "模型发布",
+        "多模态"
+      ],
+      "model_spec": {
+        "is_open_weight": true,
+        "hf_repo": "deepseek-ai/deepseek-v4.1-flash",
+        "params_summary": "Not specified",
+        "context_window": "1M tokens",
+        "api_pricing": "$0.14 / M tokens",
+        "highlights": "Optimized for high-throughput inference and multi-modal tasks.",
+        "config_verified": true,
+        "is_moe": true,
+        "num_layers": 40,
+        "hidden_size": 5120,
+        "gqa_ratio": 64.0,
+        "kv_kb_per_token_bf16": 80.0,
+        "max_context": 1048576,
+        "raw_config": {
+          "num_hidden_layers": 40,
+          "hidden_size": 5120,
+          "num_attention_heads": 64,
+          "num_key_value_heads": 1,
+          "vocab_size": 129280,
+          "num_experts_per_tok": 6,
+          "max_position_embeddings": 1048576,
+          "head_dim": 512
+        }
+      },
+      "collected_at": "2027-01-01 00:29"
+    },
     {
       "id": "radar-20261230-b8921c8a",
       "category": "ai_science",
-      "verification": "preprint",
-      "title_zh": "Anthropic 研究员利用 Claude 提交黎曼猜想 Lean 证明",
-      "summary_zh": "数论学家 Levent Alpöge 宣称与 Claude 合作发现了黎曼猜想的证明，并提交了 Lean 形式化代码。尽管 Lean 校验器确认了步骤，但部分数学家指出其自然语言说明文档存在表述不清的问题。",
-      "original_en": "Levent Alpöge posted the proof with a four-page note. The proof is computer code in Lean, a language where a small checker program confirms every step.",
-      "source_platform": "arXiv",
+      "verification": "unverified",
+      "title_zh": "黎曼猜想证明引发数学界讨论",
+      "summary_zh": "社媒与部分科技媒体流传 Anthropic 研究人员与 Claude 协作完成黎曼猜想证明的传闻。数学界部分学者指出其形式化代码笔记仍需进一步同行严格审核。",
+      "original_en": "A four-page note posted by a researcher working with Claude claimed a proof of the Riemann Hypothesis, though peer reviewers noted it requires clearer write-ups.",
+      "source_platform": "X (Twitter)",
       "author_handle": "@Aliteq",
       "image_url": "https://media.aliteq.com/media/teq/rich/claude-riemann-hypothesis-67-percent-not-solved-hero-teq-2026-12-24.jpg",
       "source_url": "https://aliteq.com/claude-riemann-hypothesis-67-percent-not-solved?v=dec28",
       "published_at": "2026-12-30 08:03",
       "tags": [
-        "Riemann-Hypothesis",
-        "Lean-4",
-        "Mathematical-Proof"
+        "黎曼猜想",
+        "数学",
+        "AI科研"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-31 00:13"
+      "collected_at": "2027-01-01 00:29"
+    },
+    {
+      "id": "radar-20261228-09f6994a",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "阿里开源Qwen4系列35B模型",
+      "summary_zh": "阿里巴巴发布Qwen4-35B等开源模型，支持超长上下文与多模态交互。其国际定价极具竞争力，且开放权重供开发者本地部署。",
+      "original_en": "Alibaba's Qwen line-up expands with open weights for Qwen4-35B, featuring a 1M-token context window and competitive API pricing.",
+      "source_platform": "Official Blog",
+      "author_handle": "@Alibaba",
+      "image_url": "https://openai.com.tr/og/en/compare.png",
+      "source_url": "https://openai.com.tr/compare",
+      "published_at": "2026-12-28 09:00",
+      "tags": [
+        "Qwen",
+        "开源模型",
+        "阿里"
+      ],
+      "model_spec": {
+        "is_open_weight": true,
+        "hf_repo": "Qwen/Qwen4-35B",
+        "params_summary": "35B",
+        "context_window": "1M tokens",
+        "api_pricing": "$0.40 / M input tokens",
+        "highlights": "Open weights, native long context, text and vision support.",
+        "config_verified": false
+      },
+      "collected_at": "2027-01-01 00:29"
     },
     {
       "id": "radar-20261228-8b7672bf",
@@ -72,21 +144,21 @@
       "id": "radar-20261227-4f9c7b1c",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "英伟达正式宣布Vera Rubin系统开始发货",
-      "summary_zh": "英伟达确认下一代Vera Rubin计算架构系统已于11月开始正式出货。包括谷歌云、微软Azure和甲骨文在内的多家主流云服务商首批跟进采用。",
-      "original_en": "In November, the company confirmed it had begun shipping its Vera Rubin systems, with major cloud providers including Google Cloud, Microsoft Azure and Oracle among those expected to adopt the platform.",
-      "source_platform": "Official Blog",
-      "author_handle": "@NVIDIA",
+      "title_zh": "英伟达Vera Rubin架构芯片量产交付",
+      "summary_zh": "英伟达正式宣布其下一代Vera Rubin计算平台芯片进入交付阶段。各大云厂商正积极部署以支持新一代大模型训练与智能体推理。",
+      "original_en": "Nvidia confirmed that Vera Rubin systems have begun shipping, with major cloud providers adopting the new architecture.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Yahoo Finance",
       "image_url": "",
       "source_url": "https://finance.yahoo.com/technology/ai/articles/nvidia-2026-ai-chip-breakthroughs-070017535.html",
       "published_at": "2026-12-27 15:00",
       "tags": [
-        "NVIDIA",
-        "Rubin",
-        "AI Chip"
+        "Nvidia",
+        "AI芯片",
+        "Rubin"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-30 16:17"
+      "collected_at": "2027-01-01 00:29"
     },
     {
       "id": "radar-20261227-40abba99",
@@ -177,48 +249,68 @@
       "id": "radar-20261226-93b378c4",
       "category": "freebie",
       "verification": "freebie",
-      "title_zh": "字节跳动旗下TRAE AI编程 IDE 提供每月免费额度",
-      "summary_zh": "AI原生开发工具TRAE为开发者提供每月500积分的永久免费额度，支持多文件生成与智能代码补全，满足日常轻量化独立开发需求。",
-      "original_en": "TRAE (ByteDance): AI-native IDE, 500 credits/month free forever, Pro ¥99/month.",
-      "source_platform": "Tech Media",
-      "author_handle": "@JimmyWu",
+      "title_zh": "主流AI编程助手免费额度与定价盘点",
+      "summary_zh": "开发者社区盘点了 Cursor、GitHub Copilot 及国内字节 TRAE 等 AI IDE 的免费层额度。Cursor 与 Copilot 提供每月2000次免费补全，TRAE 则提供永久免费额度。",
+      "original_en": "A comparative analysis of coding agent pricing highlights free tiers including Cursor's 2,000 completions/month and TRAE's perpetual free credits.",
+      "source_platform": "GitHub",
+      "author_handle": "@DEV Community",
       "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ff672eq17e4geh5esn0se.png",
       "source_url": "https://dev.to/jimmy_wu/coding-agent-rankings-2026-what-developers-actually-use-openrouter-data-pricing-2bba",
       "published_at": "2026-12-26 16:42",
       "tags": [
-        "Freebie",
-        "Developer Tool",
-        "IDE"
+        "开发者福利",
+        "AI编程",
+        "Cursor"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-30 16:17"
+      "collected_at": "2027-01-01 00:29"
     },
     {
       "id": "radar-20261226-f76e65c3",
       "category": "model_release",
       "verification": "official",
-      "title_zh": "Anthropic Claude Opus 5.6 旗舰发布",
-      "summary_zh": "Anthropic 推出了 Claude Opus 5.6，在复杂代码编写、智能体工作流以及多模态操控上实现了突破。官方测试显示其在多个长文本与科学推理任务中处于领先地位。",
-      "original_en": "Anthropic's Claude Opus 5.6 building complex digital workflows and software logic.",
-      "source_platform": "YouTube",
-      "author_handle": "@AI Shockwave",
+      "title_zh": "Anthropic发布Claude Opus 5.6",
+      "summary_zh": "Anthropic发布Claude Opus 5.6，支持超长上下文及复杂智能体任务。实测表明其在工程建模与代码生成领域表现惊艳。",
+      "original_en": "Claude Opus 5.6 handles advanced agentic workflows and complex CAD-like tasks with native mouse and keyboard simulation.",
+      "source_platform": "Official Blog",
+      "author_handle": "@Anthropic",
       "image_url": "",
       "source_url": "https://www.youtube.com/watch?v=actiRg3YId8",
       "published_at": "2026-12-26 08:00",
       "tags": [
         "Anthropic",
         "Claude 5.6",
-        "Model Release"
+        "大模型"
       ],
       "model_spec": {
         "is_open_weight": false,
         "hf_repo": null,
-        "params_summary": "Frontier Scale",
-        "context_window": "Extended Long Context",
-        "api_pricing": "Standard Tier Pricing",
-        "highlights": "Advanced coding, agentic workflows, and complex tool use."
+        "params_summary": "Closed frontier scale",
+        "context_window": "1M tokens",
+        "api_pricing": "Standard Enterprise Tier",
+        "highlights": "Enhanced reasoning and autonomous agent capabilities."
       },
-      "collected_at": "2026-12-29 16:17"
+      "collected_at": "2027-01-01 00:29"
+    },
+    {
+      "id": "radar-20261226-260559e2",
+      "category": "ai_science",
+      "verification": "official",
+      "title_zh": "DeepMind AlphaProof数学形式化定理证明进展",
+      "summary_zh": "DeepMind 的 AlphaProof 结合 Lean 形式化语言实现了多项高级数学定理的机器验证。该研究成果已在顶刊发表，标志着 AI 辅助数学证明迈入新阶段。",
+      "original_en": "Google DeepMind's AlphaProof successfully used Lean to formally verify mathematical theorem proofs, passing strict peer review.",
+      "source_platform": "Nature",
+      "author_handle": "@Nico OS",
+      "image_url": "https://nico-os.com/assets/report-ai-science.png",
+      "source_url": "https://nico-os.com/en/report-ai-science",
+      "published_at": "2026-12-26 08:00",
+      "tags": [
+        "AlphaProof",
+        "形式化验证",
+        "数学"
+      ],
+      "model_spec": null,
+      "collected_at": "2027-01-01 00:29"
     },
     {
       "id": "radar-20261226-d6752600",
@@ -260,6 +352,26 @@
       "collected_at": "2026-12-30 16:17"
     },
     {
+      "id": "radar-20261225-12db757a",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "字节跳动TRAE与阿里Qoder免费开发福利",
+      "summary_zh": "字节 AI 原生 IDE TRAE 提供每月 500 积分的永久免费额度，阿里云 Qoder 推出社区免费计划，为开发者提供多模型聚合的日常编程支持。",
+      "original_en": "ByteDance's TRAE offers 500 free credits per month forever, and Alibaba's Qoder provides a community plan for developers.",
+      "source_platform": "Tech Media",
+      "author_handle": "@DEV Community",
+      "image_url": "https://aitrovex.com/og-default-v2.png",
+      "source_url": "https://aitrovex.com/c/ai-coding-developer-tools",
+      "published_at": "2026-12-25 18:00",
+      "tags": [
+        "开发者福利",
+        "TRAE",
+        "免费工具"
+      ],
+      "model_spec": null,
+      "collected_at": "2027-01-01 00:29"
+    },
+    {
       "id": "radar-20261225-360efb1e",
       "category": "freebie",
       "verification": "freebie",
@@ -278,6 +390,26 @@
       ],
       "model_spec": null,
       "collected_at": "2026-12-31 00:13"
+    },
+    {
+      "id": "radar-20261225-e8d97bcb",
+      "category": "ai_science",
+      "verification": "official",
+      "title_zh": "科学大模型：预训练加领域验证器的通用范式",
+      "summary_zh": "2026年的科学AI进展表明，大模型加领域特定微调与机器验证器（Verifier）构成了科学发现的核心闭环，有效避免了单纯生成式的幻觉问题。",
+      "original_en": "Successful AI-for-science systems share a common pattern of large pretrained models combined with domain-specific fine-tuning and verifier loops.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Nova AI Ops",
+      "image_url": "https://novaaiops.com/og/blog/ai-for-scientific-discovery.png",
+      "source_url": "https://novaaiops.com/blog/ai-for-scientific-discovery",
+      "published_at": "2026-12-25 08:00",
+      "tags": [
+        "AI科研",
+        "AlphaFold",
+        "科学发现"
+      ],
+      "model_spec": null,
+      "collected_at": "2027-01-01 00:29"
     },
     {
       "id": "radar-20261225-1a7be7b9",
@@ -320,26 +452,6 @@
         }
       },
       "collected_at": "2026-12-31 00:13"
-    },
-    {
-      "id": "radar-20261225-e8d97bcb",
-      "category": "ai_science",
-      "verification": "official",
-      "title_zh": "AI科学发现总结：大模型+领域微调+验证器闭环成主流范式",
-      "summary_zh": "回顾2026年AI在科学领域的进展，以AlphaFold、GNoME及AlphaProof为代表的系统表明，‘大模型预训练+领域微调+验证器循环’是实现科学突破的核心通用架构。",
-      "original_en": "Successful AI-for-science systems have a common pattern: large pretrained model + domain-specific fine-tuning + verifier loop. The verifier is what closes the loop.",
-      "source_platform": "Nature",
-      "author_handle": "@NovaAI",
-      "image_url": "https://novaaiops.com/og/blog/ai-for-scientific-discovery.png",
-      "source_url": "https://novaaiops.com/blog/ai-for-scientific-discovery",
-      "published_at": "2026-12-25 08:00",
-      "tags": [
-        "AI for Science",
-        "AlphaFold",
-        "Methodology"
-      ],
-      "model_spec": null,
-      "collected_at": "2026-12-30 16:17"
     },
     {
       "id": "radar-20261225-645c873c",
@@ -731,21 +843,21 @@
       "id": "radar-20261223-6064d135",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "SGLang 推理引擎在 H100 测试中展现 4.1 倍前缀缓存加速",
-      "summary_zh": "在针对 Llama-3.1-8B 的推理测试中，SGLang 凭借 RadixAttention 机制在 2k token 前缀重用场景下实现 4.1 倍加速，显著优于 vLLM 的 1.9 倍。",
-      "original_en": "Prefix-cache hit speedup (reuse 2k-token prefix): 4.1x (RadixAttention, longest-match) for SGLang 0.5.",
-      "source_platform": "DEV Community",
-      "author_handle": "@grfdsasdvef",
+      "title_zh": "三大主流大模型推理引擎 KV 缓存与吞吐对比",
+      "summary_zh": "开源社区针对 vLLM、SGLang 与 TensorRT-LLM 进行了最新基准测试。结果显示 SGLang 在 RadixAttention 前缀缓存命中上具有领先优势。",
+      "original_en": "A comprehensive benchmark of vLLM, TensorRT-LLM and SGLang highlights prefix-cache hit speedups and KV-cache paging efficiencies.",
+      "source_platform": "Tech Media",
+      "author_handle": "@DEV Community",
       "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fioqb7r8p0ohr8lg3sb6v.png",
       "source_url": "https://dev.to/grfdsasdvef/vllm-vs-tensorrt-llm-vs-sglang-serving-throughput-kv-cache-paging-speculative-decoding-2nk7",
       "published_at": "2026-12-23 00:15",
       "tags": [
-        "SGLang",
-        "Inference-Optimization",
-        "Benchmarks"
+        "推理引擎",
+        "vLLM",
+        "SGLang"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-31 00:13"
+      "collected_at": "2027-01-01 00:29"
     },
     {
       "id": "radar-20261222-1eb7c3cc",
