@@ -1,7 +1,7 @@
 {
-  "updated_at": "2027-01-01 00:29 (UTC+8)",
+  "updated_at": "2027-01-02 00:46 (UTC+8)",
   "retention_days": 90,
-  "total_count": 155,
+  "total_count": 161,
   "items": [
     {
       "id": "radar-20261230-8c6235a2",
@@ -51,21 +51,86 @@
       "id": "radar-20261230-b8921c8a",
       "category": "ai_science",
       "verification": "unverified",
-      "title_zh": "黎曼猜想证明引发数学界讨论",
-      "summary_zh": "社媒与部分科技媒体流传 Anthropic 研究人员与 Claude 协作完成黎曼猜想证明的传闻。数学界部分学者指出其形式化代码笔记仍需进一步同行严格审核。",
-      "original_en": "A four-page note posted by a researcher working with Claude claimed a proof of the Riemann Hypothesis, though peer reviewers noted it requires clearer write-ups.",
-      "source_platform": "X (Twitter)",
+      "title_zh": "黎曼猜想证明宣称引发数学界争议与审视",
+      "summary_zh": "有研究者发布了使用Claude辅助证明黎曼猜想的4页笔记及Lean形式化代码。主流数学家指出其表述存在晦涩和待核实之处，目前处于社区争议与同行评审阶段。",
+      "original_en": "The proof is computer code in Lean, but number theorists note the write-up is garbled and requires rigorous community verification.",
+      "source_platform": "Tech Media",
       "author_handle": "@Aliteq",
       "image_url": "https://media.aliteq.com/media/teq/rich/claude-riemann-hypothesis-67-percent-not-solved-hero-teq-2026-12-24.jpg",
       "source_url": "https://aliteq.com/claude-riemann-hypothesis-67-percent-not-solved?v=dec28",
       "published_at": "2026-12-30 08:03",
       "tags": [
-        "黎曼猜想",
-        "数学",
-        "AI科研"
+        "Riemann Hypothesis",
+        "Claude",
+        "Mathematics"
       ],
       "model_spec": null,
-      "collected_at": "2027-01-01 00:29"
+      "collected_at": "2027-01-02 00:46"
+    },
+    {
+      "id": "radar-20261229-f8bb4227",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "专用推理芯片Groq 3 LPX全面量产并接入英伟达生态",
+      "summary_zh": "Groq的语言处理单元(LPU)技术已通过NVIDIA Groq 3 LPX系统实现全面量产。该硬件专为智能体AI工作负载设计，提供极高的推理速度。",
+      "original_en": "Nvidia’s own newsroom confirmed that the NVIDIA Groq 3 LPX system entered full production as an inference accelerator built for agentic AI workloads.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Future Tweets",
+      "image_url": "https://futuretweets.com/wp-content/uploads/2026/12/tmpggsiby22.webp",
+      "source_url": "https://futuretweets.com/groq-vs-cerebras-vs-sambanova-2026",
+      "published_at": "2026-12-29 08:48",
+      "tags": [
+        "Groq",
+        "Inference",
+        "Hardware"
+      ],
+      "model_spec": null,
+      "collected_at": "2027-01-02 00:46"
+    },
+    {
+      "id": "radar-20261229-d6c2765a",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "2027年AI代码审查与智能助手工具定价方案对比",
+      "summary_zh": "对比了Claude Code、CodeRabbit、Greptile等代码审查工具的免费层与商业订阅方案，部分工具为开源项目提供免费审查额度。",
+      "original_en": "CodeRabbit offers a free tier for public repositories, while Greptile provides structured Pro plans for enterprise codebases.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Developers Digest",
+      "image_url": "https://www.developersdigest.tech/og.png",
+      "source_url": "https://www.developersdigest.tech/blog/ai-code-review-tools-compared-2027-claude-code-codex-coderabbit-greptile",
+      "published_at": "2026-12-29 08:00",
+      "tags": [
+        "Code Review",
+        "Developer Benefits",
+        "Free Tier"
+      ],
+      "model_spec": null,
+      "collected_at": "2027-01-02 00:46"
+    },
+    {
+      "id": "radar-20261229-bef86a42",
+      "category": "model_release",
+      "verification": "unverified",
+      "title_zh": "Claude 5.6与多款开源模型2027性能前瞻",
+      "summary_zh": "分析了Claude 5.6 Opus与Qwen、DeepSeek等开源模型在各大基准测试中的表现。由于缺乏官方完整技术报告，多项跑分数据仍需独立复核。",
+      "original_en": "Opus 5.6 max-effort: 65 on Artificial Analysis; Qwen3.8-27B achieves strong SWE-bench Pro scores with native context.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Developers Digest",
+      "image_url": "https://www.developersdigest.tech/og.png",
+      "source_url": "https://www.developersdigest.tech/blog/zero-data-retention-llm-apis-anthropic-openai-google-fireworks-2027",
+      "published_at": "2026-12-29 08:00",
+      "tags": [
+        "Claude 5.6",
+        "LLM",
+        "Benchmark"
+      ],
+      "model_spec": {
+        "is_open_weight": false,
+        "context_window": "262144",
+        "api_pricing": null,
+        "highlights": "Max-effort performance leading on multiple evaluation suites."
+      },
+      "collected_at": "2027-01-02 00:46"
     },
     {
       "id": "radar-20261228-09f6994a",
@@ -96,6 +161,31 @@
       "collected_at": "2027-01-01 00:29"
     },
     {
+      "id": "radar-20261228-2ae8009f",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "2026年12月十二大重磅AI模型发布盘点",
+      "summary_zh": "盘点了12月发布的旗舰模型，包括OpenAI GPT-6.3 Astra、Google Gemini Helium及Claude 5.6等。这些模型为2027年的AI竞争奠定了基础。",
+      "original_en": "12 AI model releases from December alone that set the stage for 2027: GPT-6.3 Astra, Gemini Helium, and Claude Opus 5.6.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Ksenia TuringPost",
+      "image_url": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/982967772_17965115121266447_3461658127476922461_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA2MTcxMjM4Mjk5MjI5Mjg5MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXZrcm11MUcifQ%3D%3D&_nc_ohc=ky2yoqLQ-OYQ7kNvwGs6IoJ&_nc_oc=AdpqVvzcXgfjCUiSJ37gIg0wDWSvqa897O5US0SKVtEUDSScJ8tz0iI5m57_K8kubpU&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=d8Cgb-dEfB_RPZndn98uqA&_nc_ss=7b30f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQbZ7T72Pd18Kr1Dm48ASTGBYjDX2YFftZW3e0ZbyeSnzw&oe=6B3DA4C3",
+      "source_url": "https://www.threads.com/@ksenia_turingpost/post/DheGeR4D5wa/12-ai-model-releases-from-december-alone-that-set-the-stage-for-2027-gpt-63-astr",
+      "published_at": "2026-12-28 07:24",
+      "tags": [
+        "Model Release",
+        "GPT-6.3",
+        "Gemini Helium"
+      ],
+      "model_spec": {
+        "is_open_weight": false,
+        "context_window": "1000000",
+        "api_pricing": null,
+        "highlights": "Multi-vendor flagship model drop closing 2026."
+      },
+      "collected_at": "2027-01-02 00:46"
+    },
+    {
       "id": "radar-20261228-8b7672bf",
       "category": "model_release",
       "verification": "unverified",
@@ -121,6 +211,32 @@
       "collected_at": "2026-12-31 00:13"
     },
     {
+      "id": "radar-20261227-70ab1262",
+      "category": "model_release",
+      "verification": "preprint",
+      "title_zh": "Qwen4系列新模型与开源路线图前瞻",
+      "summary_zh": "开源社区披露了Qwen4-Flash、Qwen4-27B以及大尺寸Qwen4-Coder的泄露基准与发布计划。相关参数与架构细节仍有待官方正式开源时确认。",
+      "original_en": "Qwen4-Flash and Qwen4-27B are widely expected to arrive in January, alongside a massive open-weight Qwen4-Coder.",
+      "source_platform": "X (Twitter)",
+      "author_handle": "@camperaigg",
+      "image_url": "",
+      "source_url": "https://x.com/camperaigg/status/2137160820144619627",
+      "published_at": "2026-12-27 20:17",
+      "tags": [
+        "Qwen4",
+        "Open Weight",
+        "Model Leak"
+      ],
+      "model_spec": {
+        "is_open_weight": true,
+        "hf_repo": "Qwen/Qwen4",
+        "params_summary": "27B to 400B",
+        "context_window": "131072",
+        "config_verified": false
+      },
+      "collected_at": "2027-01-02 00:46"
+    },
+    {
       "id": "radar-20261227-8ea1b0cc",
       "category": "ai_chip",
       "verification": "official",
@@ -144,21 +260,21 @@
       "id": "radar-20261227-4f9c7b1c",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "英伟达Vera Rubin架构芯片量产交付",
-      "summary_zh": "英伟达正式宣布其下一代Vera Rubin计算平台芯片进入交付阶段。各大云厂商正积极部署以支持新一代大模型训练与智能体推理。",
-      "original_en": "Nvidia confirmed that Vera Rubin systems have begun shipping, with major cloud providers adopting the new architecture.",
+      "title_zh": "英伟达Vera Rubin架构芯片进入量产交付阶段",
+      "summary_zh": "英伟达继Blackwell架构后推出了Vera Rubin计算平台，并在年底前开始向主流云服务商交付。该平台深度整合了处理器、网络与存储技术。",
+      "original_en": "In November, the company confirmed it had begun shipping its Vera Rubin systems, with major cloud providers adopting the new hardware.",
       "source_platform": "Tech Media",
       "author_handle": "@Yahoo Finance",
       "image_url": "",
       "source_url": "https://finance.yahoo.com/technology/ai/articles/nvidia-2026-ai-chip-breakthroughs-070017535.html",
       "published_at": "2026-12-27 15:00",
       "tags": [
-        "Nvidia",
-        "AI芯片",
-        "Rubin"
+        "NVIDIA",
+        "Rubin",
+        "AI Chip"
       ],
       "model_spec": null,
-      "collected_at": "2027-01-01 00:29"
+      "collected_at": "2027-01-02 00:46"
     },
     {
       "id": "radar-20261227-40abba99",
@@ -204,21 +320,21 @@
       "id": "radar-20261227-63597591",
       "category": "ai_science",
       "verification": "official",
-      "title_zh": "OpenAI 利用 Lean 4 完成 BSD 猜想秩部分的证明",
-      "summary_zh": "OpenAI 生成了长达 210 万行的 Lean 4 代码，完成了对 Birch 和 Swinnerton-Dyer 猜想中关于秩的部分证明。该证明已通过 MIT 专家 Andrew Sutherland 的审核。",
-      "original_en": "OpenAI's 896-page, 2.1M-line Lean 4 proof of the Birch and Swinnerton-Dyer rank conjecture (checked by MIT's Andrew Sutherland).",
+      "title_zh": "去伪存真：盘点近期AI科学发现中的真实突破与炒作",
+      "summary_zh": "深度剖析了近期关于超导体和高阶数学证明的病毒式传闻。剔除夸大炒作后，基于Lean验证的Birch-Swinnerton-Dyer猜想等成果被证实具有实质科学价值。",
+      "original_en": "The superconductor headline was clickbait, but the verified AI-for-science breakthroughs across December are even bigger.",
       "source_platform": "YouTube",
-      "author_handle": "@Science Deep Dive",
+      "author_handle": "@AI Science Watch",
       "image_url": "",
       "source_url": "https://www.youtube.com/watch?v=nNKkUsOgUrg",
       "published_at": "2026-12-27 08:00",
       "tags": [
-        "BSD-Conjecture",
-        "Formal-Verification",
-        "OpenAI"
+        "AI4S",
+        "Peer Review",
+        "Fact Check"
       ],
       "model_spec": null,
-      "collected_at": "2026-12-31 00:13"
+      "collected_at": "2027-01-02 00:46"
     },
     {
       "id": "radar-20261227-58c59ab1",
@@ -266,6 +382,26 @@
       "collected_at": "2027-01-01 00:29"
     },
     {
+      "id": "radar-20261226-260559e2",
+      "category": "ai_science",
+      "verification": "official",
+      "title_zh": "AI驱动数学形式化证明与前沿科学发现进展",
+      "summary_zh": "结合Lean语言进行形式化验证成为数学界借助AI取得突破的核心路径。通过机器逐行校验，多项历史难题的AI辅助证明正逐步接受同行严格审视。",
+      "original_en": "Mathematics has Lean, a language in which machines verify written proofs step by step until passing.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Nico OS",
+      "image_url": "https://nico-os.com/assets/report-ai-science.png",
+      "source_url": "https://nico-os.com/en/report-ai-science",
+      "published_at": "2026-12-26 08:00",
+      "tags": [
+        "AI for Science",
+        "Lean",
+        "Formal Verification"
+      ],
+      "model_spec": null,
+      "collected_at": "2027-01-02 00:46"
+    },
+    {
       "id": "radar-20261226-f76e65c3",
       "category": "model_release",
       "verification": "official",
@@ -293,24 +429,25 @@
       "collected_at": "2027-01-01 00:29"
     },
     {
-      "id": "radar-20261226-260559e2",
-      "category": "ai_science",
-      "verification": "official",
-      "title_zh": "DeepMind AlphaProof数学形式化定理证明进展",
-      "summary_zh": "DeepMind 的 AlphaProof 结合 Lean 形式化语言实现了多项高级数学定理的机器验证。该研究成果已在顶刊发表，标志着 AI 辅助数学证明迈入新阶段。",
-      "original_en": "Google DeepMind's AlphaProof successfully used Lean to formally verify mathematical theorem proofs, passing strict peer review.",
-      "source_platform": "Nature",
-      "author_handle": "@Nico OS",
-      "image_url": "https://nico-os.com/assets/report-ai-science.png",
-      "source_url": "https://nico-os.com/en/report-ai-science",
-      "published_at": "2026-12-26 08:00",
+      "id": "radar-20261226-0fc17270",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "主流AI编码助手与云IDE免费额度及方案对比",
+      "summary_zh": "汇总了GitHub Copilot、Cursor、Amazon Q Developer等主流开发工具的免费档位与配额限制，为开发者选择合适的AI编程助手提供参考。",
+      "original_en": "Cursor offers free tier with 2,000 completions; Amazon Q provides 50 agentic requests per month on the free tier.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Shortlist20",
+      "image_url": "",
+      "source_url": "https://shortlist20.com/l/ai-coding-assistants-free-plans",
+      "published_at": "2026-12-26 07:09",
       "tags": [
-        "AlphaProof",
-        "形式化验证",
-        "数学"
+        "Freebie",
+        "Developer Tools",
+        "Cursor",
+        "Copilot"
       ],
       "model_spec": null,
-      "collected_at": "2027-01-01 00:29"
+      "collected_at": "2027-01-02 00:46"
     },
     {
       "id": "radar-20261226-d6752600",
@@ -843,21 +980,21 @@
       "id": "radar-20261223-6064d135",
       "category": "ai_chip",
       "verification": "official",
-      "title_zh": "三大主流大模型推理引擎 KV 缓存与吞吐对比",
-      "summary_zh": "开源社区针对 vLLM、SGLang 与 TensorRT-LLM 进行了最新基准测试。结果显示 SGLang 在 RadixAttention 前缀缓存命中上具有领先优势。",
-      "original_en": "A comprehensive benchmark of vLLM, TensorRT-LLM and SGLang highlights prefix-cache hit speedups and KV-cache paging efficiencies.",
+      "title_zh": "主流推理框架性能对比与KV缓存优化评测",
+      "summary_zh": "对比了vLLM、TensorRT-LLM与SGLang在吞吐量、KV缓存分页和投机解码上的表现。SGLang凭借RadixAttention在前缀缓存命中上展现出明显优势。",
+      "original_en": "Prefix-cache hit speedup reaches 4.1x for SGLang using RadixAttention with longest-match routing.",
       "source_platform": "Tech Media",
       "author_handle": "@DEV Community",
       "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fioqb7r8p0ohr8lg3sb6v.png",
       "source_url": "https://dev.to/grfdsasdvef/vllm-vs-tensorrt-llm-vs-sglang-serving-throughput-kv-cache-paging-speculative-decoding-2nk7",
       "published_at": "2026-12-23 00:15",
       "tags": [
-        "推理引擎",
         "vLLM",
-        "SGLang"
+        "SGLang",
+        "Inference Optimization"
       ],
       "model_spec": null,
-      "collected_at": "2027-01-01 00:29"
+      "collected_at": "2027-01-02 00:46"
     },
     {
       "id": "radar-20261222-1eb7c3cc",
