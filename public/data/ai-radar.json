@@ -1,8 +1,137 @@
 {
-  "updated_at": "2027-01-02 00:46 (UTC+8)",
+  "updated_at": "2027-01-03 00:27 (UTC+8)",
   "retention_days": 90,
-  "total_count": 161,
+  "total_count": 168,
   "items": [
+    {
+      "id": "radar-20270102-4a20c120",
+      "category": "freebie",
+      "verification": "freebie",
+      "title_zh": "2027 年 AI 编程工具免费额度与定价模式分析",
+      "summary_zh": "针对当前主流 AI 编程助手（如 Cursor、GitHub Copilot、Claude Code 替代品等）的分析指出，免费层级普遍采用按月限制额度或 API 调用配额策略，开发者需注意评估潜在的配额陷阱与长期成本。",
+      "original_en": "Analysis of AI coding tools highlights free pricing trade-offs, balancing restricted usage quotas and potential forced upgrades.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Baidu Cloud",
+      "image_url": "",
+      "source_url": "https://intl.cloud.baidu.com/article/9151363",
+      "published_at": "2027-01-02 00:00",
+      "tags": [
+        "AI 编程",
+        "开发工具",
+        "免费额度",
+        "开发者福利"
+      ],
+      "model_spec": null,
+      "collected_at": "2027-01-03 00:27"
+    },
+    {
+      "id": "radar-20270101-8f5847c6",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "NVIDIA 获得 Groq 技术授权并整合 LPU",
+      "summary_zh": "NVIDIA 通过技术授权和人才吸纳将 Groq 的 LPU（语言处理单元）技术引入自身平台。此举旨在为实时 AI 任务提供超低延迟处理，重塑数据中心推理栈的性价比预期。",
+      "original_en": "NVIDIA licensed Groq’s technology and put an LPU into its own platform, broadening its toolkit for ultra-low-latency inference.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Simplico",
+      "image_url": "https://www.simplico.net/wp-content/uploads/2027/01/ai-accelerator-comparison-gpu-tpu-lpu-npu-2027.jpg",
+      "source_url": "https://www.simplico.net/2027/01/01/ai-accelerator-comparison-gpu-tpu-lpu-npu-2027",
+      "published_at": "2027-01-01 18:55",
+      "tags": [
+        "NVIDIA",
+        "Groq",
+        "LPU",
+        "芯片架构"
+      ],
+      "model_spec": null,
+      "collected_at": "2027-01-03 00:27"
+    },
+    {
+      "id": "radar-20270101-c7794d96",
+      "category": "ai_science",
+      "verification": "preprint",
+      "title_zh": "黎曼猜想证明引发数学界讨论",
+      "summary_zh": "数论学家 Levent Alpöge 与 Anthropic 合作在 Lean 形式化语言中发布了一份黎曼猜想的四页证明笔记。尽管通过了机器形式化验证系统的部分步骤，但数学界对该证明的有效性和创新性仍存在争议。",
+      "original_en": "Levent Alpöge posted a Lean-verified proof note of the Riemann Hypothesis with Claude, while mathematicians debate its validity.",
+      "source_platform": "Nature",
+      "author_handle": "@Aliteq",
+      "image_url": "https://media.aliteq.com/media/teq/rich/claude-riemann-hypothesis-67-percent-not-solved-hero-teq-2026-12-24.jpg",
+      "source_url": "https://aliteq.com/claude-riemann-hypothesis-67-percent-not-solved",
+      "published_at": "2027-01-01 08:03",
+      "tags": [
+        "黎曼猜想",
+        "数学",
+        "形式化验证",
+        "AI 证明"
+      ],
+      "model_spec": null,
+      "collected_at": "2027-01-03 00:27"
+    },
+    {
+      "id": "radar-20261231-611d224a",
+      "category": "model_release",
+      "verification": "official",
+      "title_zh": "月之暗面发布 Kimi K3.2 Flash",
+      "summary_zh": "Moonshot AI（月之暗面）发布 Kimi K3.2 Flash，主打长文本文件与图像处理的高速低成本推理。其 API 定价极具竞争力，为输入每百万 token 0.30 美元、输出 1.20 美元。",
+      "original_en": "Kimi K3.2 Flash by Moonshot AI: Fast, low-cost model for long files and images, priced at $0.30 / $1.20.",
+      "source_platform": "Tech Media",
+      "author_handle": "@ChatGBot",
+      "image_url": "",
+      "source_url": "https://claude.chatgbot.ai/en/blog/2027-ai-model-releases",
+      "published_at": "2026-12-31 17:00",
+      "tags": [
+        "Moonshot AI",
+        "Kimi",
+        "长文本"
+      ],
+      "model_spec": {
+        "is_open_weight": false,
+        "context_window": "长文本支持",
+        "api_pricing": "$0.30 / $1.20 per million tokens",
+        "highlights": "高速处理长文件和图像"
+      },
+      "collected_at": "2027-01-03 00:27"
+    },
+    {
+      "id": "radar-20261231-7c181cb3",
+      "category": "ai_science",
+      "verification": "official",
+      "title_zh": "DeepMind 发布人类基因组深度学习模型 AlphaGenome",
+      "summary_zh": "DeepMind 推出了能够系统解读人类基因组的深度学习模型 AlphaGenome。该模型支持输入最长约 100 万碱基的 DNA 序列，在单碱基分辨率下预测基因表达、染色质可及性及 RNA 剪接等数千种基因组功能信号。",
+      "original_en": "AlphaGenome by DeepMind is a deep learning model for genomic function interpretation taking up to 1M base pairs as input.",
+      "source_platform": "Tech Media",
+      "author_handle": "@网易订阅",
+      "image_url": "",
+      "source_url": "https://www.163.com/dy/article/LFFCBAJM05560B19.html",
+      "published_at": "2026-12-31 08:28",
+      "tags": [
+        "DeepMind",
+        "AlphaGenome",
+        "基因组学",
+        "AI for Science"
+      ],
+      "model_spec": null,
+      "collected_at": "2027-01-03 00:27"
+    },
+    {
+      "id": "radar-20261230-1e729b04",
+      "category": "ai_science",
+      "verification": "unverified",
+      "title_zh": "网传 AI 智能体完成纳维-斯托克斯方程突破性推导",
+      "summary_zh": "有报道称大约 1 万个 AI 智能体在 88 小时内协作完成了纳维-斯托克斯方程解在有限时间内趋于无穷大的推导。相关进展引发了学术界对机器形式化证明与人类真正理解之间关系的广泛探讨。",
+      "original_en": "Reports claim 10,000 AI agents reached a proof on Navier-Stokes equations breaking down in finite time, sparking debates on machine understanding.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Phys.org",
+      "image_url": "",
+      "source_url": "https://phys.org/news/2026-12-machines-proof.html",
+      "published_at": "2026-12-30 21:00",
+      "tags": [
+        "纳维-斯托克斯方程",
+        "流体力学",
+        "AI 科学发现"
+      ],
+      "model_spec": null,
+      "collected_at": "2027-01-03 00:27"
+    },
     {
       "id": "radar-20261230-8c6235a2",
       "category": "model_release",
@@ -133,6 +262,26 @@
       "collected_at": "2027-01-02 00:46"
     },
     {
+      "id": "radar-20261229-becc51fc",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "vLLM 与 TensorRT-LLM 生产环境 KV 缓存复用解析",
+      "summary_zh": "生产级开源模型推理指南对比了 vLLM（基于 PagedAttention 和自动前缀缓存 APC）与 TensorRT-LLM 在长文本和多轮智能体循环中的内存带宽利用率及 KV 缓存优化方案。",
+      "original_en": "vLLM with APC and TensorRT-LLM with paged KV-cache reuse provide strong memory bandwidth utilization for long contexts up to 1M tokens.",
+      "source_platform": "Tech Media",
+      "author_handle": "@DevelopersDigest",
+      "image_url": "https://www.developersdigest.tech/og.png",
+      "source_url": "https://www.developersdigest.tech/blog/vllm-vs-sglang-vs-tensorrt-llm-production-serving-guide-2027",
+      "published_at": "2026-12-29",
+      "tags": [
+        "vLLM",
+        "TensorRT-LLM",
+        "推理优化"
+      ],
+      "model_spec": null,
+      "collected_at": "2027-01-03 00:27"
+    },
+    {
       "id": "radar-20261228-09f6994a",
       "category": "model_release",
       "verification": "official",
@@ -214,27 +363,27 @@
       "id": "radar-20261227-70ab1262",
       "category": "model_release",
       "verification": "preprint",
-      "title_zh": "Qwen4系列新模型与开源路线图前瞻",
-      "summary_zh": "开源社区披露了Qwen4-Flash、Qwen4-27B以及大尺寸Qwen4-Coder的泄露基准与发布计划。相关参数与架构细节仍有待官方正式开源时确认。",
-      "original_en": "Qwen4-Flash and Qwen4-27B are widely expected to arrive in January, alongside a massive open-weight Qwen4-Coder.",
+      "title_zh": "Qwen4 系列开源新模型蓄势待发",
+      "summary_zh": "根据官方 GitHub 仓库和社媒泄露信息，Qwen4-Flash、Qwen4-27B 以及 Qwen4-Coder 等开源新模型预计将于近期发布。泄露跑分显示其性能表现强劲，引发开发者高度关注。",
+      "original_en": "Qwen4-Flash, Qwen4-27B and massive open-weight Qwen4-Coder slated for early 2027 with leaked benchmarks edging out competitors.",
       "source_platform": "X (Twitter)",
       "author_handle": "@camperaigg",
       "image_url": "",
       "source_url": "https://x.com/camperaigg/status/2137160820144619627",
       "published_at": "2026-12-27 20:17",
       "tags": [
-        "Qwen4",
-        "Open Weight",
-        "Model Leak"
+        "Qwen",
+        "开源模型",
+        "模型预告"
       ],
       "model_spec": {
         "is_open_weight": true,
         "hf_repo": "Qwen/Qwen4",
-        "params_summary": "27B to 400B",
-        "context_window": "131072",
+        "params_summary": "27B 至 400B 不等",
+        "context_window": "未知",
         "config_verified": false
       },
-      "collected_at": "2027-01-02 00:46"
+      "collected_at": "2027-01-03 00:27"
     },
     {
       "id": "radar-20261227-8ea1b0cc",
@@ -257,6 +406,26 @@
       "collected_at": "2026-12-31 00:13"
     },
     {
+      "id": "radar-20261227-40abba99",
+      "category": "ai_chip",
+      "verification": "official",
+      "title_zh": "NVIDIA 开始出货 Vera Rubin 系统",
+      "summary_zh": "NVIDIA 确认已开始向 Google Cloud 等主要云服务商出货 Vera Rubin 系列系统。该架构包含 Vera CPU、Rubin GPU 以及集成的高性能网络与存储技术，全面支持智能体 AI 工作负载。",
+      "original_en": "In November, the company confirmed it had begun shipping its Vera Rubin systems, with major cloud providers including Google Cloud.",
+      "source_platform": "Tech Media",
+      "author_handle": "@Euronews",
+      "image_url": "https://images.euronews.com/articles/stories/10/02/38/02/1200x675_cmsv2_fdff6abd-27c1-5778-aa83-a82e51400e40-10023802.jpg",
+      "source_url": "https://www.euronews.com/2026/12/27/nvidia-in-2026-ai-chip-breakthroughs-growing-competition-and-what-lies-ahead-in-2027",
+      "published_at": "2026-12-27 15:00",
+      "tags": [
+        "NVIDIA",
+        "Vera Rubin",
+        "AI 芯片"
+      ],
+      "model_spec": null,
+      "collected_at": "2027-01-03 00:27"
+    },
+    {
       "id": "radar-20261227-4f9c7b1c",
       "category": "ai_chip",
       "verification": "official",
@@ -275,26 +444,6 @@
       ],
       "model_spec": null,
       "collected_at": "2027-01-02 00:46"
-    },
-    {
-      "id": "radar-20261227-40abba99",
-      "category": "ai_chip",
-      "verification": "official",
-      "title_zh": "NVIDIA Vera Rubin系统正式量产交付",
-      "summary_zh": "NVIDIA确认新一代Vera Rubin计算架构系统已于11月开始正式交付，各大云服务商如Google Cloud和微软Azure正积极部署。该平台针对下一代大模型训练与推理效率进行深度整合。",
-      "original_en": "In November, NVIDIA confirmed it had begun shipping its Vera Rubin systems, with major cloud providers including Google Cloud and Microsoft Azure adopting them.",
-      "source_platform": "Official Blog",
-      "author_handle": "@NVIDIA",
-      "image_url": "https://images.euronews.com/articles/stories/10/02/38/02/1200x675_cmsv2_fdff6abd-27c1-5778-aa83-a82e51400e40-10023802.jpg",
-      "source_url": "https://www.euronews.com/2026/12/27/nvidia-in-2026-ai-chip-breakthroughs-growing-competition-and-what-lies-ahead-in-2027",
-      "published_at": "2026-12-27 15:00",
-      "tags": [
-        "NVIDIA",
-        "Rubin",
-        "AI Chip"
-      ],
-      "model_spec": null,
-      "collected_at": "2026-12-29 03:09"
     },
     {
       "id": "radar-20261227-e30d5640",
